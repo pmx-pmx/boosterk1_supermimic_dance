@@ -110,7 +110,7 @@ def main() -> None:
   for side in ("left", "right"):
     b = kin.bodies[kin.body_names.index(f"{side}_ankle_roll_link")]
     corners = kin.box_corners_world(poses, b.name)
-    gpos, _, half = b.boxes[0]
+    gpos, _, half = b.outline_boxes[0]  # foot mesh bounding box (sole at its bottom face)
     p, Rb = poses[b.name]
     sole = p + np.einsum("tij,j->ti", Rb, gpos - np.array([0, 0, half[2]]))
     feet[side] = (corners[..., 2].min(1), sole, Rb, half)

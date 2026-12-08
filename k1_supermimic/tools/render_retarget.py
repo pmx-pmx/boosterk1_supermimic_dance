@@ -84,7 +84,7 @@ def main():
   bodies = [b for b in kin.bodies if b.name not in SKIP_BODIES]
   r_edges = [(kin.bodies[b.parent].name, b.name) for b in bodies if b.parent >= 0]
   r_cols = [side_color(c) for _, c in r_edges]
-  boxes = {n: kin.box_corners_world(poses, n) for n in ("trunk", "left_ankle_roll_link", "right_ankle_roll_link")}
+  boxes = {n: kin.outline_corners_world(poses, n) for n in ("trunk", "left_ankle_roll_link", "right_ankle_roll_link")}
   # forearm tip for display only (K1 has no hand link): 0.15 m along link +-y
   tips = {}
   for side, s in (("left", 1.0), ("right", -1.0)):

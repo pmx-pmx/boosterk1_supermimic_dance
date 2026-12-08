@@ -1,0 +1,120 @@
+{
+  "input": "motions/nailong_laugh_v10_k1_stand.npz",
+  "output": "motions/nailong_laugh_v10_k1_stand_feetflat.npz",
+  "frames": 1073,
+  "fps": 50.0,
+  "feet": {
+    "left": {
+      "stance_segments_s": [
+        [
+          0.0,
+          17.3
+        ],
+        [
+          17.5,
+          21.46
+        ]
+      ],
+      "stance_fraction": 0.987,
+      "sole_tilt_deg_stance": {
+        "source_max": 4.448,
+        "output_max": 2.364
+      },
+      "lowest_point_z_stance_m": {
+        "source": [
+          -0.0002,
+          0.0181
+        ],
+        "output": [
+          -0.0014,
+          0.0
+        ]
+      },
+      "stance_xy_speed_max_m_s": {
+        "source": 0.1154,
+        "output": 0.0089
+      },
+      "stance_yaw_rate_max_deg_s_output": 0.092,
+      "ik_residual_max": {
+        "pos_m": 0.00072,
+        "rot_deg": 2.364
+      },
+      "ik_residual_over_2mm_or_1deg_s": [
+        [
+          17.56,
+          21.46
+        ]
+      ]
+    },
+    "right": {
+      "stance_segments_s": [
+        [
+          0.0,
+          17.3
+        ],
+        [
+          17.5,
+          21.46
+        ]
+      ],
+      "stance_fraction": 0.987,
+      "sole_tilt_deg_stance": {
+        "source_max": 6.741,
+        "output_max": 1.164
+      },
+      "lowest_point_z_stance_m": {
+        "source": [
+          -0.0002,
+          0.0063
+        ],
+        "output": [
+          -0.0007,
+          0.0
+        ]
+      },
+      "stance_xy_speed_max_m_s": {
+        "source": 0.1437,
+        "output": 0.0069
+      },
+      "stance_yaw_rate_max_deg_s_output": 0.017,
+      "ik_residual_max": {
+        "pos_m": 0.00072,
+        "rot_deg": 1.164
+      },
+      "ik_residual_over_2mm_or_1deg_s": [
+        [
+          17.7,
+          17.74
+        ]
+      ]
+    }
+  },
+  "soft_limit_violation_fraction": {
+    "source": {
+      "aahead_pitch_joint": 0.0419,
+      "left_knee_pitch_joint": 0.0913,
+      "right_knee_pitch_joint": 0.0792
+    },
+    "output": {
+      "aahead_pitch_joint": 0.0419,
+      "left_knee_pitch_joint": 0.0578,
+      "right_knee_pitch_joint": 0.055
+    }
+  },
+  "root_z_lowered_max_m": 0.02111,
+  "root_z_lowered_frames": 95,
+  "leg_joint_change_max_rad": {
+    "left_hip_pitch_joint": 0.2524,
+    "left_hip_roll_joint": 0.3243,
+    "left_hip_yaw_joint": 0.4837,
+    "left_knee_pitch_joint": 0.3178,
+    "left_ankle_pitch_joint": 0.1566,
+    "left_ankle_roll_joint": 0.0957,
+    "right_hip_pitch_joint": 0.1886,
+    "right_hip_roll_joint": 0.0545,
+    "right_hip_yaw_joint": 0.0405,
+    "right_knee_pitch_joint": 0.3084,
+    "right_ankle_pitch_joint": 0.2138,
+    "right_ankle_roll_joint": 0.0463
+  }
+}

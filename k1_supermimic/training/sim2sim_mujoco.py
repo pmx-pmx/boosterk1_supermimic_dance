@@ -64,12 +64,12 @@ def floats(x) -> np.ndarray:
   return np.asarray([float(v) for v in x], dtype=np.float64)
 
 
-def build_model(xml: Path) -> mujoco.MjModel:
+def build_model(xml: Path, friction: float = 1.0) -> mujoco.MjModel:
   spec = mujoco.MjSpec.from_file(str(xml))
   spec.option.timestep = SIM_DT
   floor = spec.worldbody.add_geom()
   floor.name, floor.type, floor.size = "floor", mujoco.mjtGeom.mjGEOM_PLANE, [0, 0, 0.05]
-  floor.friction = [1.0, 0.005, 0.0001]
+  floor.friction = [friction, 0.005, 0.0001]
   light = spec.worldbody.add_light()
   light.pos, light.dir = [0, 0, 3], [0, 0, -1]
   return spec.compile()
@@ -85,6 +85,9 @@ def main() -> None:
   ap.add_argument("--delay_steps", type=int, default=0, help="command delay in 5 ms physics steps (robot: ~2-8)")
   ap.add_argument("--gain_scale", type=float, default=1.0, help="multiply kp/kd (robustness test, e.g. 0.9 / 1.1)")
   ap.add_argument("--fall_height", type=float, default=0.25, help="trunk z below this = fall")
+  ap.add_argument("--fall_ori", type=float, default=0.8,
+                  help="|gravity_b(robot) - gravity_b(ref)| above this = fall (training's anchor_ori termination)")
+  ap.add_argument("--friction", type=float, default=1.0, help="floor friction (training DR: 0.3-1.2)")
   args = ap.parse_args()
 
   sess = ort.InferenceSession(args.onnx, providers=["CPUExecutionProvider"])
@@ -112,7 +115,7 @@ def main() -> None:
   T = len(jp)
   assert int(mot["fps"][0]) == round(1 / (SIM_DT * DECIMATION)), "motion must be 50 fps"
 
-  model = build_model(Path(args.xml))
+  model = build_model(Path(args.xml), args.friction)
   data = mujoco.MjData(model)
   qadr = np.array([model.jnt_qposadr[model.joint(n).id] for n in names])
   dadr = np.array([model.jnt_dofadr[model.joint(n).id] for n in names])
@@ -172,9 +175,11 @@ def main() -> None:
       h.append(p)
     err_j.append(np.abs(data.qpos[qadr] - jp[min(t + 1, T - 1)]).mean())
     err_root.append(np.linalg.norm(data.xpos[trunk] - rpos[min(t + 1, T - 1)]))
-    if data.xpos[trunk][2] < args.fall_height and fell is None:
+    g_robot = data.xmat[trunk].reshape(3, 3).T @ np.array([0, 0, -1.0])
+    g_ref = quat_to_mat(rquat[min(t + 1, T - 1)]).T @ np.array([0, 0, -1.0])
+    if (data.xpos[trunk][2] < args.fall_height or np.linalg.norm(g_robot - g_ref) > args.fall_ori) and fell is None:
       fell = t / 50
-      print(f"FALL at t={fell:.2f}s")
+      print(f"FALL at t={fell:.2f}s (trunk z {data.xpos[trunk][2]:.3f} m, gravity err {np.linalg.norm(g_robot - g_ref):.2f})")
       break
     if renderer is not None and t % 2 == 0:
       cam.lookat[:] = data.xpos[trunk]

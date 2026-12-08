@@ -9,7 +9,7 @@ Steps (numpy only, mirrors mjlab/scripts/csv_to_npz.py but local, no wandb):
   1. optional trim  [--start_s, --end_s]
   2. quaternion hemisphere continuity
   3. ground correction with K1 FK: one constant z-shift so that the feet's lowest
-     collision-box corner sits on z=0 in stance (keeps flight phases)
+     collision point (foot-mesh hull vertex) sits on z=0 in stance (keeps flight phases)
   4. optional zero-phase low-pass (--lowpass_hz, off by default)
   5. resample to --output_fps (50 Hz = mjlab control rate) with lerp / slerp
   6. finite-difference velocities (world-frame root twist, joint velocities)
@@ -105,7 +105,7 @@ def main():
   ap.add_argument("--ground_percentile", type=float, default=5.0,
                   help="percentile of per-frame lowest foot point mapped to z=0")
   ap.add_argument("--lowpass_hz", type=float, default=0.0)
-  ap.add_argument("--lift", type=int, default=1, help="1: lift frames whose collision boxes penetrate the floor")
+  ap.add_argument("--lift", type=int, default=1, help="1: lift frames whose collision shapes penetrate the floor")
   ap.add_argument("--soft_limit_factor", type=float, default=0.9)
   args = ap.parse_args()
 
@@ -134,7 +134,7 @@ def main():
   if args.lift:
     from scipy.ndimage import gaussian_filter1d, maximum_filter1d
     poses = kin.fk(pos, quat, dof)
-    boxed = [b.name for b in kin.bodies if b.boxes]
+    boxed = [b.name for b in kin.bodies if b.boxes or b.hull_pts]
     low_all = np.min([kin.box_corners_world(poses, n)[..., 2].min(1) for n in boxed], axis=0)
     need = np.clip(-low_all, 0, None)
     w = max(1, int(round(0.1 * fps)))
