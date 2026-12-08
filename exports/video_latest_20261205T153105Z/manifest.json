@@ -1,0 +1,7 @@
+{
+  "policy_source": "/mnt/data/cx_supermimic_k1/supermimic/logs/SuperMimic-GenCoord-K1/2026-12-02_21-46-14/policy_motion.onnx",
+  "source_mtime_utc": "2026-12-05T15:29:51.170432+00:00",
+  "snapshot_sha256": "af242e1d8f654228c7c997a9135a6dedb740fa5e1108e1d2661b60c9d5e6c37f",
+  "created_utc": "20261205T153105Z",
+  "mode": "native MuJoCo, zero command delay, gain_scale=1.0, CPU inference, EGL rendering GPU1"
+}

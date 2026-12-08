@@ -1,0 +1,34 @@
+# Nailong laugh v8 data configuration
+
+Data and launch entry only; no training was started and the existing training environment was not modified.
+
+- Training NPZ: `/home/cx/k1_supermimic/motions/nailong_laugh_v8_k1_stand.npz`
+- Booster CSV: `/home/cx/k1_supermimic/motions/nailong_laugh_v8_k1_stand.csv`
+- Original archive: `data/nailong_laugh_v8_data.zip`
+- Original extracted files: `data/nailong_laugh_v8/` (the included Python authoring file was not executed)
+- Validation report: `data/nailong_laugh_v8/validation.json`
+- Defaults: `training/nailong_laugh_v8.env`
+
+Validated: archive SHA-256, all motion fields and finite values, 923 frames at 50 Hz (18.46 seconds), 22 joint names/order identical to the existing K1 reference, unit quaternions in NPZ wxyz order, CSV matches NPZ (CSV quaternions are xyzw). The supplied motion was preserved without retargeting or resampling. No physics, collision or policy quality validation was performed.
+
+## Commands
+
+```bash
+cd /home/cx/k1_supermimic
+# Print command only, without importing simulator or starting training:
+bash training/train_nailong_laugh_v8.sh --dry-run
+# Validate data and try task imports; never starts training:
+bash training/train_nailong_laugh_v8.sh --check
+# Only after the training environment is ready, manually start:
+GPU=0 NUM_ENVS=8192 bash training/train_nailong_laugh_v8.sh
+```
+
+The launcher uses the existing Python runtime at `/home/cx/k1_supermimic_ws/supermimic/.venv/bin/python`, sets the motion path explicitly, uses proprio observations plus history length 10, and defaults to W&B offline. Variables may be overridden, for example `SUPERMIMIC_DIR=/path/to/supermimic` or `GPU=3 NUM_ENVS=2048`.
+
+## Correct existing K1 training workspace
+
+The launcher points to `/home/cx/k1_supermimic_ws/supermimic`, in the existing workspace symlinked to `/mnt/data/cx_supermimic_k1`. This workspace has K1 installed and an active `SuperMimic-GenCoord-K1` run with `dance1_subject2_k1_stand.npz`, 4096 environments, proprio observations and history length 10. Its checkpoints and ONNX exports were found. The existing dance process was not modified or stopped; no new training was started.
+
+Earlier diagnostics about missing K1 tasks and a MuJoCo loader error applied to a different workspace, `/home/cx/supermimic_ws`; they do not describe this K1 workspace. No new motion simulation or policy-quality evaluation has been performed. Check current GPU usage before manually starting any additional training.
+
+Nailong launcher defaults: `NUM_ENVS=8192`, `MAX_ITERATIONS=10000` (`--runner.max-iterations 10000`). These defaults apply when starting a new run.

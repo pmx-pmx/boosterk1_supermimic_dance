@@ -1,0 +1,53 @@
+{
+  "host": "192.168.9.11",
+  "gpu": 2,
+  "checkpoint_step": 18000,
+  "remote_folder": "/home/cx/k1_supermimic_ws/exports/nailong_laugh_v10_step18000",
+  "local_folder": "D:\\RISE\\boosterk1 supermimic_dance1\\k1_supermimic_ws\\exports\\nailong_laugh_v10_step18000",
+  "script_sha256": "9ff5c203ed1864aa7d380f020b10b33bfffbdc002855c6c196052697f3235653",
+  "video_name": "nailong_laugh_v10_step18000_full.mp4",
+  "command": [
+    "/home/cx/k1_supermimic_ws/supermimic/.venv/bin/python",
+    "-u",
+    "/home/cx/k1_supermimic_ws/exports/nailong_laugh_v10_step18000/record_training_env.py"
+  ],
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "2",
+    "MUJOCO_GL": "egl",
+    "MUJOCO_EGL_DEVICE_ID": "0"
+  },
+  "artifacts": [
+    {
+      "name": "nailong_laugh_v10_step18000_full.mp4",
+      "bytes": 3499513,
+      "sha256": "c15ae111cb76b4bf0a3c5152cc74fbf9068b88b715086606afb434f3f2dc1233"
+    },
+    {
+      "name": "nailong_laugh_v10_step18000_keyframes.jpg",
+      "bytes": 106848,
+      "sha256": "9e0c0f1cc507b731406397b6fb600d6a3a6222f45b72d206d0b75e9821ac26d8"
+    },
+    {
+      "name": "training_env_report.json",
+      "bytes": 1545,
+      "sha256": "72dbfb7a81e0007aa7e8da579cd466b373ad0346c3eba5c072e416f26668cb2f"
+    },
+    {
+      "name": "video_probe.json",
+      "bytes": 340,
+      "sha256": "0b5fc24da840fb81139106fa77b4a07f2488a6e0a2dccfb9a293a8d504bbd9ba"
+    },
+    {
+      "name": "training_env_record.log",
+      "bytes": 15670,
+      "sha256": "bdac124736153d837944f6614d292fa8762377279601e7ce6c76a2e198cd256b"
+    },
+    {
+      "name": "record_training_env.py",
+      "bytes": 7190,
+      "sha256": "9ff5c203ed1864aa7d380f020b10b33bfffbdc002855c6c196052697f3235653"
+    }
+  ],
+  "completed_full_motion": true,
+  "duration_seconds": 21.48
+}

@@ -1,0 +1,60 @@
+{
+  "case": "full_soft_limits",
+  "initial_knee_angles_rad": {
+    "left": 0.0,
+    "right": 0.0
+  },
+  "mode": "Recording initialization with the explicitly named diagnostic configuration change; seed 0",
+  "actor_sha256": "9a163bc5d9c22e59c1ffa8839610c79e90a9cc409081473c5071e92f049b474a",
+  "motion_sha256": "0aa78fee83cba52338cd4de012fff0bd565e97f6fcb83af4e84dc9153117c6e9",
+  "loaded_contact_threshold_n": 1,
+  "loaded_foot_threshold_n": 5,
+  "max_contact_distance_m": 0.002,
+  "contact_speed_definition": "Normal-force-weighted tangential speed of loaded foot-ground contact points",
+  "slow_video": "initial_2s_fixed_feet_slow4x.mp4",
+  "video_slowdown": 4,
+  "feet": {
+    "left": {
+      "geom": "robot/left_foot_collision",
+      "friction": [
+        1.141082525253296,
+        0.004999999888241291,
+        9.999999747378752e-05
+      ],
+      "xy_net_displacement_m": 0.03288308003149179,
+      "xy_max_displacement_m": 0.03288308003149179,
+      "reference_xy_net_displacement_m": 0.02473730199316041,
+      "loaded_samples": 100,
+      "total_step_samples": 100,
+      "loaded_contact_speed_mean_m_s": 0.011065462850490341,
+      "loaded_contact_speed_max_m_s": 0.04413045432783442,
+      "loaded_contact_motion_integral_m": 0.022130925700980682,
+      "loaded_samples_above_2cm_s": 25,
+      "contact_dims": [
+        3
+      ],
+      "max_friction_cone_utilization": 1.0000001192092896
+    },
+    "right": {
+      "geom": "robot/right_foot_collision",
+      "friction": [
+        1.141082525253296,
+        0.004999999888241291,
+        9.999999747378752e-05
+      ],
+      "xy_net_displacement_m": 0.007794278750993542,
+      "xy_max_displacement_m": 0.007794278750993542,
+      "reference_xy_net_displacement_m": 0.0045386915089313295,
+      "loaded_samples": 100,
+      "total_step_samples": 100,
+      "loaded_contact_speed_mean_m_s": 0.005365946005836104,
+      "loaded_contact_speed_max_m_s": 0.00757368288410923,
+      "loaded_contact_motion_integral_m": 0.010731892011672208,
+      "loaded_samples_above_2cm_s": 0,
+      "contact_dims": [
+        3
+      ],
+      "max_friction_cone_utilization": 1.0
+    }
+  }
+}

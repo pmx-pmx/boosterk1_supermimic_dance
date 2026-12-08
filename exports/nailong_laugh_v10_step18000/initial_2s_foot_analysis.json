@@ -1,0 +1,251 @@
+{
+  "method": "First two seconds, same actor checkpoint/seed/initialization as the video; foot contact normal forces and material point tangential velocities measured from the GPU physics state.",
+  "point_load_threshold_n": 1,
+  "foot_load_threshold_n": 5,
+  "contact_distance_threshold_m": 0.002,
+  "video_slowdown": 4,
+  "feet": {
+    "left": {
+      "first_second": {
+        "samples": 50,
+        "loaded_samples": 50,
+        "xy_center_net_displacement_cm": 0.5213566219220452,
+        "xy_center_max_displacement_cm": 0.5213566219220452,
+        "reference_xy_center_net_displacement_cm": 0.0021820803078796197,
+        "contact_speed_mean_cm_s": 0.3765522070213064,
+        "contact_speed_max_cm_s": 0.42836981045292194,
+        "contact_speed_integral_cm": 0.3765522070213064,
+        "loaded_samples_above_2cm_s": 0,
+        "loaded_force_min_n": 46.76572036743164,
+        "loaded_force_max_n": 159.2628345489502
+      },
+      "second_second": {
+        "samples": 50,
+        "loaded_samples": 50,
+        "xy_center_net_displacement_cm": 2.855048731846198,
+        "xy_center_max_displacement_cm": 2.855048731846198,
+        "reference_xy_center_net_displacement_cm": 2.4716782797299013,
+        "contact_speed_mean_cm_s": 2.0900346109244943,
+        "contact_speed_max_cm_s": 5.181887103714132,
+        "contact_speed_integral_cm": 2.0900346109244943,
+        "loaded_samples_above_2cm_s": 25,
+        "loaded_force_min_n": 76.19148254394531,
+        "loaded_force_max_n": 119.72125339508057
+      },
+      "full_two_seconds": {
+        "samples": 100,
+        "loaded_samples": 100,
+        "xy_center_net_displacement_cm": 3.3257446472775247,
+        "xy_center_max_displacement_cm": 3.3257446472775247,
+        "reference_xy_center_net_displacement_cm": 2.473730199316041,
+        "contact_speed_mean_cm_s": 1.2332934089729006,
+        "contact_speed_max_cm_s": 5.181887103714132,
+        "contact_speed_integral_cm": 2.4665868179458013,
+        "loaded_samples_above_2cm_s": 25,
+        "loaded_force_min_n": 46.76572036743164,
+        "loaded_force_max_n": 159.2628345489502
+      },
+      "highest_contact_speed_samples": [
+        {
+          "time_s": 1.92,
+          "side": "left",
+          "x_m": 0.1253124475479126,
+          "y_m": 0.004558829590678215,
+          "z_m": 0.01766541600227356,
+          "ref_x_m": 0.10249040322311605,
+          "ref_y_m": -0.009117420943656567,
+          "ref_z_m": 0.02538961783850135,
+          "normal_force_n": 118.26584815979004,
+          "loaded": true,
+          "force_weighted_contact_tangent_speed_m_s": 0.05181887103714132
+        },
+        {
+          "time_s": 1.78,
+          "side": "left",
+          "x_m": 0.12015416473150253,
+          "y_m": 0.003546394407749176,
+          "z_m": 0.017658984288573265,
+          "ref_x_m": 0.102494207589923,
+          "ref_y_m": -0.013059280515412042,
+          "ref_z_m": 0.024035217923883162,
+          "normal_force_n": 119.72125339508057,
+          "loaded": true,
+          "force_weighted_contact_tangent_speed_m_s": 0.04660793019654753
+        },
+        {
+          "time_s": 1.76,
+          "side": "left",
+          "x_m": 0.11940982937812805,
+          "y_m": 0.0034340526908636093,
+          "z_m": 0.017667608335614204,
+          "ref_x_m": 0.10243538052050061,
+          "ref_y_m": -0.013660429512837548,
+          "ref_z_m": 0.023831094698463288,
+          "normal_force_n": 119.15278816223145,
+          "loaded": true,
+          "force_weighted_contact_tangent_speed_m_s": 0.04406791182756839
+        },
+        {
+          "time_s": 1.66,
+          "side": "left",
+          "x_m": 0.11588796228170395,
+          "y_m": 0.0029838047921657562,
+          "z_m": 0.017646193504333496,
+          "ref_x_m": 0.10190801238889916,
+          "ref_y_m": -0.01674275857783511,
+          "ref_z_m": 0.02278990012123622,
+          "normal_force_n": 119.50988864898682,
+          "loaded": true,
+          "force_weighted_contact_tangent_speed_m_s": 0.04390584584365946
+        },
+        {
+          "time_s": 1.64,
+          "side": "left",
+          "x_m": 0.11508084833621979,
+          "y_m": 0.0029026437550783157,
+          "z_m": 0.017671998590230942,
+          "ref_x_m": 0.10175695980523745,
+          "ref_y_m": -0.017366623200029886,
+          "ref_z_m": 0.022579830291631547,
+          "normal_force_n": 116.78473281860352,
+          "loaded": true,
+          "force_weighted_contact_tangent_speed_m_s": 0.04185537710453521
+        },
+        {
+          "time_s": 1.9,
+          "side": "left",
+          "x_m": 0.12462861835956573,
+          "y_m": 0.004407485947012901,
+          "z_m": 0.01765824668109417,
+          "ref_x_m": 0.10253254820187549,
+          "ref_y_m": -0.00964574540665422,
+          "ref_z_m": 0.025205988259255508,
+          "normal_force_n": 115.72062015533447,
+          "loaded": true,
+          "force_weighted_contact_tangent_speed_m_s": 0.03804214925744558
+        }
+      ]
+    },
+    "right": {
+      "first_second": {
+        "samples": 50,
+        "loaded_samples": 50,
+        "xy_center_net_displacement_cm": 0.48627459641335324,
+        "xy_center_max_displacement_cm": 0.48627459641335324,
+        "reference_xy_center_net_displacement_cm": 0.00027600456394149875,
+        "contact_speed_mean_cm_s": 0.446186460591359,
+        "contact_speed_max_cm_s": 0.6207459566105253,
+        "contact_speed_integral_cm": 0.446186460591359,
+        "loaded_samples_above_2cm_s": 0,
+        "loaded_force_min_n": 50.92065238952637,
+        "loaded_force_max_n": 137.13212776184082
+      },
+      "second_second": {
+        "samples": 50,
+        "loaded_samples": 50,
+        "xy_center_net_displacement_cm": 0.3760317757670038,
+        "xy_center_max_displacement_cm": 0.3760317757670038,
+        "reference_xy_center_net_displacement_cm": 0.4535949180021074,
+        "contact_speed_mean_cm_s": 0.5958191667826709,
+        "contact_speed_max_cm_s": 0.6818497606529271,
+        "contact_speed_integral_cm": 0.5958191667826709,
+        "loaded_samples_above_2cm_s": 0,
+        "loaded_force_min_n": 80.0266695022583,
+        "loaded_force_max_n": 98.17343139648438
+      },
+      "full_two_seconds": {
+        "samples": 100,
+        "loaded_samples": 100,
+        "xy_center_net_displacement_cm": 0.8584615945644263,
+        "xy_center_max_displacement_cm": 0.8584615945644263,
+        "reference_xy_center_net_displacement_cm": 0.45386915089313296,
+        "contact_speed_mean_cm_s": 0.5210028136870151,
+        "contact_speed_max_cm_s": 0.6818497606529271,
+        "contact_speed_integral_cm": 1.0420056273740301,
+        "loaded_samples_above_2cm_s": 0,
+        "loaded_force_min_n": 50.92065238952637,
+        "loaded_force_max_n": 137.13212776184082
+      },
+      "highest_contact_speed_samples": [
+        {
+          "time_s": 1.82,
+          "side": "right",
+          "x_m": -0.10493676364421844,
+          "y_m": 0.0022006724029779434,
+          "z_m": 0.01760992780327797,
+          "ref_x_m": -0.0949768991340931,
+          "ref_y_m": -0.02859283393891558,
+          "ref_z_m": 0.02455562067721625,
+          "normal_force_n": 81.0633692741394,
+          "loaded": true,
+          "force_weighted_contact_tangent_speed_m_s": 0.006818497606529271
+        },
+        {
+          "time_s": 1.68,
+          "side": "right",
+          "x_m": -0.104494109749794,
+          "y_m": 0.0019762516021728516,
+          "z_m": 0.017615582793951035,
+          "ref_x_m": -0.09561840830631141,
+          "ref_y_m": -0.029190567347233763,
+          "ref_z_m": 0.02300792505275732,
+          "normal_force_n": 81.48092126846313,
+          "loaded": true,
+          "force_weighted_contact_tangent_speed_m_s": 0.006746976457307772
+        },
+        {
+          "time_s": 1.84,
+          "side": "right",
+          "x_m": -0.10500001162290573,
+          "y_m": 0.002238476648926735,
+          "z_m": 0.017605844885110855,
+          "ref_x_m": -0.0948823486005621,
+          "ref_y_m": -0.028508045897875152,
+          "ref_z_m": 0.024773333319709198,
+          "normal_force_n": 81.12028789520264,
+          "loaded": true,
+          "force_weighted_contact_tangent_speed_m_s": 0.0066678661429122365
+        },
+        {
+          "time_s": 2.0,
+          "side": "right",
+          "x_m": -0.10550529509782791,
+          "y_m": 0.002576276659965515,
+          "z_m": 0.01758732832968235,
+          "ref_x_m": -0.09413027007955041,
+          "ref_y_m": -0.027859391014160916,
+          "ref_z_m": 0.02642410852408779,
+          "normal_force_n": 83.45067596435547,
+          "loaded": true,
+          "force_weighted_contact_tangent_speed_m_s": 0.006625729511944277
+        },
+        {
+          "time_s": 1.94,
+          "side": "right",
+          "x_m": -0.10531582683324814,
+          "y_m": 0.0024437177926301956,
+          "z_m": 0.01759936846792698,
+          "ref_x_m": -0.09440872707918588,
+          "ref_y_m": -0.028094541238443058,
+          "ref_z_m": 0.025828733681181777,
+          "normal_force_n": 86.0253324508667,
+          "loaded": true,
+          "force_weighted_contact_tangent_speed_m_s": 0.006615495011561249
+        },
+        {
+          "time_s": 1.8,
+          "side": "right",
+          "x_m": -0.10487303882837296,
+          "y_m": 0.0021643880754709244,
+          "z_m": 0.017613723874092102,
+          "ref_x_m": -0.09507101462052926,
+          "ref_y_m": -0.02867800617696185,
+          "ref_z_m": 0.024336413940644647,
+          "normal_force_n": 95.40476036071777,
+          "loaded": true,
+          "force_weighted_contact_tangent_speed_m_s": 0.006610760922679469
+        }
+      ]
+    }
+  }
+}

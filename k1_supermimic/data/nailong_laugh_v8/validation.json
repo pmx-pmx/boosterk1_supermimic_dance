@@ -1,0 +1,71 @@
+{
+  "motion_file": "/home/cx/k1_supermimic/motions/nailong_laugh_v8_k1_stand.npz",
+  "sha256": "60b899bc22983af705c0e232dff08e29c9108e31e11e7fb11e5fbf539760cff2",
+  "frames": 923,
+  "fps": 50.0,
+  "duration_seconds": 18.46,
+  "joints": [
+    "aahead_yaw_joint",
+    "aahead_pitch_joint",
+    "aaleft_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_elbow_pitch_joint",
+    "left_elbow_yaw_joint",
+    "aaright_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_elbow_pitch_joint",
+    "right_elbow_yaw_joint",
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_pitch_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_pitch_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint"
+  ],
+  "all_numeric_values_finite": true,
+  "joint_order_matches_existing_K1_motion": true,
+  "csv_matches_npz": true,
+  "npz_quaternion_order": "wxyz",
+  "max_quaternion_norm_error": 5.960464477539063e-08,
+  "shapes": {
+    "root_pos_w": [
+      923,
+      3
+    ],
+    "root_quat_w": [
+      923,
+      4
+    ],
+    "root_lin_vel_w": [
+      923,
+      3
+    ],
+    "root_ang_vel_w": [
+      923,
+      3
+    ],
+    "joint_pos": [
+      923,
+      22
+    ],
+    "joint_vel": [
+      923,
+      22
+    ]
+  },
+  "validation_scope": "File integrity, format, and K1 task import only; the new motion has not been tested in simulation.",
+  "runtime_preflight": {
+    "passed": true,
+    "exit_code": 0,
+    "workspace": "/home/cx/k1_supermimic_ws/supermimic",
+    "K1_task_import": "SuperMimic-GenCoord-K1",
+    "simulation_tested": false,
+    "new_nailong_training_started": false
+  }
+}
