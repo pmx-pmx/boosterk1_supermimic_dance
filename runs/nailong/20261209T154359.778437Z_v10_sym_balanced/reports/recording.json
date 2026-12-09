@@ -1,0 +1,124 @@
+{
+  "created_utc": "20261209T171014.923211Z",
+  "run_dir": "/mnt/data/cx_supermimic_k1/supermimic/logs/SuperMimic-GenCoord-K1/2026-12-09_23-44-34",
+  "profile": "/mnt/data/cx_supermimic_k1/tools/video_profiles/nailong.json",
+  "profile_settings": {
+    "mjlab": {
+      "task": "SuperMimic-GenCoord-K1",
+      "device": "cuda:0",
+      "width": 1280,
+      "height": 720,
+      "fps": 25
+    },
+    "mujoco": {
+      "driver": "supermimic",
+      "play": "k1_supermimic/training/sim2sim_mujoco.py",
+      "xml": "mjlab_research/src/mjlab/asset_zoo/robots/booster_k1/xmls/k1_22dof_mjlab.xml",
+      "options": [
+        "--delay_steps",
+        "4",
+        "--max_drift",
+        "0.20",
+        "--max_foot_drift",
+        "0.05",
+        "--max_spacing_err",
+        "0.03"
+      ]
+    }
+  },
+  "requested_backends": [
+    "mjlab",
+    "mujoco"
+  ],
+  "backends": {
+    "mjlab": {
+      "status": "recorded",
+      "task": "SuperMimic-GenCoord-K1",
+      "inputs": {
+        "actor": {
+          "path": "/mnt/data/cx_supermimic_k1/supermimic/logs/SuperMimic-GenCoord-K1/2026-12-09_23-44-34/actor.pt",
+          "sha256": "85e806c34238dd79fa298b86d0dc87f5ef8f4b01c53f3afcc319d951d7910474",
+          "bytes": 43563853
+        },
+        "world_model": {
+          "path": "/mnt/data/cx_supermimic_k1/supermimic/logs/SuperMimic-GenCoord-K1/2026-12-09_23-44-34/world_model.pt",
+          "sha256": "4895ef6ba8efd0051f659a3de7a3e40db3621063b76e2b9985ec9dcef129b728",
+          "bytes": 34703253
+        },
+        "motion": {
+          "path": "/mnt/data/cx_supermimic_k1/motions/nailong_laugh_v10_k1_stand_feetflat_sym_balanced.npz",
+          "sha256": "95e5a7d2823609a12c949e4143d1e78fc14114aea65c58290142b55397590c3e",
+          "bytes": 249156
+        },
+        "config": {
+          "path": "/mnt/data/cx_supermimic_k1/recordings/nailong/2026-12-09_23-44-34/20261209T171014.923211Z/mjlab/config.json",
+          "sha256": "66dde042b16b70dbd2208793e255c305f6a1ca1cdf6be83f645a89da3ff65a28",
+          "bytes": 49313
+        }
+      },
+      "wandb_source": "/mnt/data/cx_supermimic_k1/supermimic/wandb/offline-run-20261209_234434-tq31b0e5/run-tq31b0e5.wandb",
+      "returncode": 0,
+      "rollout": {
+        "simulator": "mjlab (MuJoCo Warp)",
+        "play_configuration": true,
+        "seed": 0,
+        "steps": 1072,
+        "requested_steps": 1072,
+        "simulated_seconds": 21.44,
+        "reference_frames": 1073,
+        "final_reference_frame": 1072,
+        "completed_full_motion": true,
+        "termination": [],
+        "min_trunk_height_m": 0.4804273545742035,
+        "video_frames": 537,
+        "video_fps": 25
+      },
+      "videos": [
+        {
+          "path": "mjlab/mjlab.mp4",
+          "bytes": 1940651,
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "25/1",
+          "duration": "21.480000",
+          "nb_frames": "537"
+        }
+      ]
+    },
+    "mujoco": {
+      "status": "recorded",
+      "inputs": {
+        "policy": {
+          "path": "/mnt/data/cx_supermimic_k1/supermimic/logs/SuperMimic-GenCoord-K1/2026-12-09_23-44-34/policy_motion.onnx",
+          "sha256": "3a9392e23194753a223c077a5367c4833fd260d13ecf4312364f50501a4111ae",
+          "bytes": 33318540
+        },
+        "motion": {
+          "path": "/mnt/data/cx_supermimic_k1/motions/nailong_laugh_v10_k1_stand_feetflat_sym_balanced.npz",
+          "sha256": "95e5a7d2823609a12c949e4143d1e78fc14114aea65c58290142b55397590c3e",
+          "bytes": 249156
+        },
+        "xml": {
+          "path": "/mnt/data/cx_supermimic_k1/mjlab_research/src/mjlab/asset_zoo/robots/booster_k1/xmls/k1_22dof_mjlab.xml",
+          "sha256": "5f46e77116d4d2d4c314fbe717151ba3db43edb259e7ca11b35de77e16ae6184",
+          "bytes": 19135
+        }
+      },
+      "returncode": 0,
+      "evaluation": "ran 21.46s / 21.46s | mean joint err 0.115 rad | mean trunk pos err 0.029 m (max 0.059) | max xy drift 0.055 m | stance 0-17.12s: max foot drift 0.038 m (at 9.62s), max spacing err 0.019 m (at 0.28s), width 0.175-0.207 m | roll mean -0.26 deg (ref +0.00), max |roll err| 1.10 deg, leg mirror err mean 0.266 rad (ref 0.000) | end: max foot err 0.062 m | no fall",
+      "verdict": "no fall",
+      "videos": [
+        {
+          "path": "mujoco/mujoco.mp4",
+          "bytes": 415996,
+          "width": 640,
+          "height": 480,
+          "avg_frame_rate": "25/1",
+          "duration": "21.480000",
+          "nb_frames": "537"
+        }
+      ]
+    }
+  },
+  "training_job": "/mnt/data/cx_supermimic_k1/recordings/nailong/training_jobs/20261209T154359.778437Z/job.json"
+}

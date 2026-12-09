@@ -1,0 +1,18 @@
+{
+  "command": [
+    "bash",
+    "/mnt/data/cx_supermimic_k1/k1_supermimic/training/train_nailong_laugh_v8.sh"
+  ],
+  "cwd": "/mnt/data/cx_supermimic_k1",
+  "log": "/mnt/data/cx_supermimic_k1/recordings/nailong/training_jobs/20261209T154359.778437Z/train.log",
+  "status": "completed",
+  "recording_status": "completed",
+  "exit_code": 0,
+  "run_dir": "/mnt/data/cx_supermimic_k1/supermimic/logs/SuperMimic-GenCoord-K1/2026-12-09_23-44-34",
+  "updated_checkpoints": [
+    "actor.pt",
+    "policy_motion.onnx",
+    "world_model.pt"
+  ],
+  "recording_report": "/mnt/data/cx_supermimic_k1/recordings/nailong/2026-12-09_23-44-34/20261209T171014.923211Z/recording.json"
+}

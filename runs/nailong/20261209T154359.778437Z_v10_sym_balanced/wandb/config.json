@@ -1,0 +1,1763 @@
+{
+  "env_cfg": {
+    "decimation": 4,
+    "scene": {
+      "num_envs": 4096,
+      "env_spacing": 2.0,
+      "terrain": {
+        "init_state": {
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rot": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lin_vel": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ang_vel": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_pos": {
+            ".*": 0.0
+          },
+          "joint_vel": {
+            ".*": 0.0
+          }
+        },
+        "spec_fn": "mjlab.entity.entity.EntityCfg.<lambda>.<locals>.<lambda>",
+        "articulation": null,
+        "sort_actuators": false,
+        "lights": [
+          {
+            "name": "sun",
+            "body": "world",
+            "mode": "fixed",
+            "target": null,
+            "type": "directional",
+            "castshadow": true,
+            "pos": [
+              0.0,
+              0.0,
+              1.5
+            ],
+            "dir": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "cutoff": 45.0,
+            "exponent": 10.0,
+            "diffuse": null,
+            "specular": null,
+            "ambient": null,
+            "active": true,
+            "attenuation": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "cameras": [],
+        "textures": [
+          {
+            "name": "groundplane",
+            "type": "2d",
+            "builtin": "checker",
+            "rgb1": [
+              0.2,
+              0.3,
+              0.4
+            ],
+            "rgb2": [
+              0.1,
+              0.2,
+              0.3
+            ],
+            "width": 300,
+            "height": 300,
+            "mark": "edge",
+            "markrgb": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "random": 0.01,
+            "file": null,
+            "cubefiles": null,
+            "gridsize": null,
+            "gridlayout": null,
+            "nchannel": 3,
+            "hflip": false,
+            "vflip": false
+          }
+        ],
+        "materials": [
+          {
+            "name": "groundplane",
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "texuniform": true,
+            "texrepeat": [
+              4.0,
+              4.0
+            ],
+            "reflectance": 0.2,
+            "texture": "groundplane",
+            "geom_names_expr": [
+              "terrain$"
+            ]
+          }
+        ],
+        "meshes": [],
+        "geoms": [],
+        "collisions": [],
+        "terrain_type": "plane",
+        "terrain_generator": null,
+        "env_spacing": 2.0,
+        "max_init_terrain_level": null,
+        "num_envs": 4096,
+        "debug_vis": false
+      },
+      "entities": {
+        "robot": {
+          "init_state": {
+            "pos": [
+              0.0,
+              0.0,
+              0.552
+            ],
+            "rot": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "lin_vel": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ang_vel": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joint_pos": {
+              "left_shoulder_roll_joint": -1.3,
+              "right_shoulder_roll_joint": 1.3
+            },
+            "joint_vel": {
+              ".*": 0.0
+            }
+          },
+          "spec_fn": "mjlab.asset_zoo.robots.booster_k1.k1_constants.get_spec",
+          "articulation": {
+            "actuators": [
+              {
+                "target_names_expr": [
+                  "aahead_yaw_joint",
+                  "aahead_pitch_joint"
+                ],
+                "transmission_type": "JOINT",
+                "armature": 0.002,
+                "frictionloss": null,
+                "viscous_damping": null,
+                "delay_min_lag": 0,
+                "delay_max_lag": 8,
+                "delay_hold_prob": 0.0,
+                "delay_update_period": 200,
+                "delay_per_env_phase": true,
+                "stiffness": 10.0,
+                "damping": 2.0,
+                "effort_limit": 6.0
+              },
+              {
+                "target_names_expr": [
+                  ".*_shoulder_pitch_joint",
+                  ".*_shoulder_roll_joint",
+                  ".*_elbow_pitch_joint",
+                  ".*_elbow_yaw_joint"
+                ],
+                "transmission_type": "JOINT",
+                "armature": 0.001,
+                "frictionloss": null,
+                "viscous_damping": null,
+                "delay_min_lag": 0,
+                "delay_max_lag": 8,
+                "delay_hold_prob": 0.0,
+                "delay_update_period": 200,
+                "delay_per_env_phase": true,
+                "stiffness": 4.0,
+                "damping": 1.0,
+                "effort_limit": 14.0
+              },
+              {
+                "target_names_expr": [
+                  ".*_hip_pitch_joint"
+                ],
+                "transmission_type": "JOINT",
+                "armature": 0.0478125,
+                "frictionloss": null,
+                "viscous_damping": null,
+                "delay_min_lag": 0,
+                "delay_max_lag": 8,
+                "delay_hold_prob": 0.0,
+                "delay_update_period": 200,
+                "delay_per_env_phase": true,
+                "stiffness": 80.0,
+                "damping": 2.0,
+                "effort_limit": 30.0
+              },
+              {
+                "target_names_expr": [
+                  ".*_hip_roll_joint"
+                ],
+                "transmission_type": "JOINT",
+                "armature": 0.0339552,
+                "frictionloss": null,
+                "viscous_damping": null,
+                "delay_min_lag": 0,
+                "delay_max_lag": 8,
+                "delay_hold_prob": 0.0,
+                "delay_update_period": 200,
+                "delay_per_env_phase": true,
+                "stiffness": 80.0,
+                "damping": 2.0,
+                "effort_limit": 35.0
+              },
+              {
+                "target_names_expr": [
+                  ".*_hip_yaw_joint"
+                ],
+                "transmission_type": "JOINT",
+                "armature": 0.0282528,
+                "frictionloss": null,
+                "viscous_damping": null,
+                "delay_min_lag": 0,
+                "delay_max_lag": 8,
+                "delay_hold_prob": 0.0,
+                "delay_update_period": 200,
+                "delay_per_env_phase": true,
+                "stiffness": 80.0,
+                "damping": 2.0,
+                "effort_limit": 20.0
+              },
+              {
+                "target_names_expr": [
+                  ".*_knee_pitch_joint"
+                ],
+                "transmission_type": "JOINT",
+                "armature": 0.095625,
+                "frictionloss": null,
+                "viscous_damping": null,
+                "delay_min_lag": 0,
+                "delay_max_lag": 8,
+                "delay_hold_prob": 0.0,
+                "delay_update_period": 200,
+                "delay_per_env_phase": true,
+                "stiffness": 80.0,
+                "damping": 2.0,
+                "effort_limit": 40.0
+              },
+              {
+                "target_names_expr": [
+                  ".*_ankle_pitch_joint",
+                  ".*_ankle_roll_joint"
+                ],
+                "transmission_type": "JOINT",
+                "armature": 0.0565,
+                "frictionloss": null,
+                "viscous_damping": null,
+                "delay_min_lag": 0,
+                "delay_max_lag": 8,
+                "delay_hold_prob": 0.0,
+                "delay_update_period": 200,
+                "delay_per_env_phase": true,
+                "stiffness": 30.0,
+                "damping": 2.0,
+                "effort_limit": 20.0
+              }
+            ],
+            "soft_joint_pos_limit_factor": 0.9
+          },
+          "sort_actuators": false,
+          "lights": [],
+          "cameras": [],
+          "textures": [],
+          "materials": [],
+          "meshes": [],
+          "geoms": [],
+          "collisions": [
+            {
+              "geom_names_expr": [
+                ".*_collision\\d*"
+              ],
+              "contype": 1,
+              "conaffinity": 1,
+              "condim": {
+                "^(left|right)_foot_collision$": 3,
+                ".*": 1
+              },
+              "priority": {
+                "^(left|right)_foot_collision$": 1,
+                ".*": 0
+              },
+              "friction": {
+                "^(left|right)_foot_collision$": [
+                  0.6
+                ]
+              },
+              "solref": null,
+              "solimp": null,
+              "margin": null,
+              "gap": null,
+              "solmix": null,
+              "disable_other_geoms": true
+            }
+          ]
+        }
+      },
+      "sensors": [
+        {
+          "name": "self_collision",
+          "primary": {
+            "mode": "subtree",
+            "pattern": "trunk",
+            "entity": "robot",
+            "exclude": []
+          },
+          "secondary": {
+            "mode": "subtree",
+            "pattern": "trunk",
+            "entity": "robot",
+            "exclude": []
+          },
+          "fields": [
+            "found",
+            "force"
+          ],
+          "reduce": "none",
+          "num_slots": 1,
+          "secondary_policy": "first",
+          "track_air_time": false,
+          "global_frame": false,
+          "history_length": 4,
+          "debug": false
+        }
+      ],
+      "extent": null,
+      "spec_fn": null
+    },
+    "observations": {
+      "actor": {
+        "terms": {
+          "projected_gravity": {
+            "func": "mjlab.envs.mdp.observations.projected_gravity",
+            "params": {},
+            "noise": {
+              "operation": "add",
+              "_tensor_cache": {},
+              "n_min": -0.05,
+              "n_max": 0.05
+            },
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "base_ang_vel": {
+            "func": "mjlab.envs.mdp.observations.builtin_sensor",
+            "params": {
+              "sensor_name": "robot/imu_ang_vel"
+            },
+            "noise": {
+              "operation": "add",
+              "_tensor_cache": {},
+              "n_min": -0.2,
+              "n_max": 0.2
+            },
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "joint_pos": {
+            "func": "mjlab.envs.mdp.observations.joint_pos_rel",
+            "params": {
+              "biased": true
+            },
+            "noise": {
+              "operation": "add",
+              "_tensor_cache": {},
+              "n_min": -0.01,
+              "n_max": 0.01
+            },
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "joint_vel": {
+            "func": "mjlab.envs.mdp.observations.joint_vel_rel",
+            "params": {},
+            "noise": {
+              "operation": "add",
+              "_tensor_cache": {},
+              "n_min": -0.5,
+              "n_max": 0.5
+            },
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "actions": {
+            "func": "mjlab.envs.mdp.observations.last_action",
+            "params": {},
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          }
+        },
+        "concatenate_terms": true,
+        "concatenate_dim": -1,
+        "enable_corruption": false,
+        "history_length": null,
+        "flatten_history_dim": true,
+        "nan_policy": "disabled",
+        "nan_check_per_term": true
+      },
+      "critic": {
+        "terms": {
+          "command": {
+            "func": "mjlab.envs.mdp.observations.generated_commands",
+            "params": {
+              "command_name": "motion"
+            },
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "motion_anchor_pos_b": {
+            "func": "mjlab.tasks.tracking.mdp.observations.motion_anchor_pos_b",
+            "params": {
+              "command_name": "motion"
+            },
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "motion_anchor_ori_b": {
+            "func": "mjlab.tasks.tracking.mdp.observations.motion_anchor_ori_b",
+            "params": {
+              "command_name": "motion"
+            },
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "body_pos": {
+            "func": "mjlab.tasks.tracking.mdp.observations.robot_body_pos_b",
+            "params": {
+              "command_name": "motion"
+            },
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "body_ori": {
+            "func": "mjlab.tasks.tracking.mdp.observations.robot_body_ori_b",
+            "params": {
+              "command_name": "motion"
+            },
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "base_lin_vel": {
+            "func": "mjlab.envs.mdp.observations.builtin_sensor",
+            "params": {
+              "sensor_name": "robot/imu_lin_vel"
+            },
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "base_ang_vel": {
+            "func": "mjlab.envs.mdp.observations.builtin_sensor",
+            "params": {
+              "sensor_name": "robot/imu_ang_vel"
+            },
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "joint_pos": {
+            "func": "mjlab.envs.mdp.observations.joint_pos_rel",
+            "params": {},
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "joint_vel": {
+            "func": "mjlab.envs.mdp.observations.joint_vel_rel",
+            "params": {},
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "actions": {
+            "func": "mjlab.envs.mdp.observations.last_action",
+            "params": {},
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          }
+        },
+        "concatenate_terms": true,
+        "concatenate_dim": -1,
+        "enable_corruption": false,
+        "history_length": null,
+        "flatten_history_dim": true,
+        "nan_policy": "disabled",
+        "nan_check_per_term": true
+      },
+      "full_state": {
+        "terms": {
+          "root_pos": {
+            "func": "supermimic.tasks.env_cfgs._make_asset_obs_fn.<locals>.fn",
+            "params": {},
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "root_ori": {
+            "func": "supermimic.tasks.env_cfgs._make_asset_obs_fn.<locals>.fn",
+            "params": {},
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "joint_pos": {
+            "func": "supermimic.tasks.env_cfgs._make_asset_obs_fn.<locals>.fn",
+            "params": {},
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "root_lin_vel": {
+            "func": "supermimic.tasks.env_cfgs._make_asset_obs_fn.<locals>.fn",
+            "params": {},
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "root_ang_vel": {
+            "func": "supermimic.tasks.env_cfgs._make_asset_obs_fn.<locals>.fn",
+            "params": {},
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "joint_vel": {
+            "func": "supermimic.tasks.env_cfgs._make_asset_obs_fn.<locals>.fn",
+            "params": {},
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          }
+        },
+        "concatenate_terms": true,
+        "concatenate_dim": -1,
+        "enable_corruption": false,
+        "history_length": null,
+        "flatten_history_dim": true,
+        "nan_policy": "disabled",
+        "nan_check_per_term": true
+      },
+      "goal": {
+        "terms": {
+          "command": {
+            "func": "supermimic.tasks.env_cfgs.motion_command_window",
+            "params": {},
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "motion_anchor_pos_b": {
+            "func": "supermimic.tasks.env_cfgs.motion_anchor_pos_b",
+            "params": {},
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          },
+          "motion_anchor_ori_b": {
+            "func": "supermimic.tasks.env_cfgs.motion_anchor_ori_b",
+            "params": {},
+            "noise": null,
+            "clip": null,
+            "scale": null,
+            "delay_min_lag": 0,
+            "delay_max_lag": 0,
+            "delay_per_env": true,
+            "delay_hold_prob": 0.0,
+            "delay_update_period": 0,
+            "delay_per_env_phase": true,
+            "history_length": 0,
+            "flatten_history_dim": true
+          }
+        },
+        "concatenate_terms": true,
+        "concatenate_dim": -1,
+        "enable_corruption": false,
+        "history_length": null,
+        "flatten_history_dim": true,
+        "nan_policy": "disabled",
+        "nan_check_per_term": true
+      }
+    },
+    "actions": {
+      "joint_pos": {
+        "entity_name": "robot",
+        "clip": null,
+        "transmission_type": "JOINT",
+        "actuator_names": [
+          ".*"
+        ],
+        "scale": {
+          "aahead_yaw_joint": 0.15,
+          "aahead_pitch_joint": 0.15,
+          ".*_shoulder_pitch_joint": 0.875,
+          ".*_shoulder_roll_joint": 0.875,
+          ".*_elbow_pitch_joint": 0.875,
+          ".*_elbow_yaw_joint": 0.875,
+          ".*_hip_pitch_joint": 0.09375,
+          ".*_hip_roll_joint": 0.109375,
+          ".*_hip_yaw_joint": 0.0625,
+          ".*_knee_pitch_joint": 0.125,
+          ".*_ankle_pitch_joint": 0.16666666666666666,
+          ".*_ankle_roll_joint": 0.16666666666666666
+        },
+        "offset": 0.0,
+        "preserve_order": false,
+        "use_default_offset": true
+      }
+    },
+    "events": {
+      "push_robot": {
+        "func": "mjlab.envs.mdp.events.push_by_setting_velocity",
+        "params": {
+          "velocity_range": {
+            "x": [
+              -0.15,
+              0.15
+            ],
+            "y": [
+              -0.15,
+              0.15
+            ],
+            "z": [
+              -0.05,
+              0.05
+            ],
+            "roll": [
+              -0.2,
+              0.2
+            ],
+            "pitch": [
+              -0.2,
+              0.2
+            ],
+            "yaw": [
+              -0.3,
+              0.3
+            ]
+          }
+        },
+        "mode": "interval",
+        "interval_range_s": [
+          1.0,
+          3.0
+        ],
+        "is_global_time": false,
+        "min_step_count_between_reset": 0
+      },
+      "base_com": {
+        "func": "mjlab.envs.mdp.dr.body.body_com_offset",
+        "params": {
+          "asset_cfg": {
+            "name": "robot",
+            "joint_names": null,
+            "joint_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "body_names": [
+              "trunk"
+            ],
+            "body_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "geom_names": null,
+            "geom_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "site_names": null,
+            "site_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "actuator_names": null,
+            "actuator_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "tendon_names": null,
+            "tendon_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "camera_names": null,
+            "camera_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "light_names": null,
+            "light_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "material_names": null,
+            "material_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "texture_names": null,
+            "texture_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "pair_names": null,
+            "pair_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "preserve_order": false
+          },
+          "operation": "add",
+          "ranges": {
+            "0": [
+              -0.04,
+              0.04
+            ],
+            "1": [
+              -0.02,
+              0.02
+            ],
+            "2": [
+              -0.05,
+              0.05
+            ]
+          }
+        },
+        "mode": "startup",
+        "interval_range_s": null,
+        "is_global_time": false,
+        "min_step_count_between_reset": 0
+      },
+      "encoder_bias": {
+        "func": "mjlab.envs.mdp.dr.joint.encoder_bias",
+        "params": {
+          "asset_cfg": {
+            "name": "robot",
+            "joint_names": null,
+            "joint_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "body_names": null,
+            "body_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "geom_names": null,
+            "geom_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "site_names": null,
+            "site_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "actuator_names": null,
+            "actuator_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "tendon_names": null,
+            "tendon_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "camera_names": null,
+            "camera_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "light_names": null,
+            "light_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "material_names": null,
+            "material_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "texture_names": null,
+            "texture_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "pair_names": null,
+            "pair_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "preserve_order": false
+          },
+          "bias_range": [
+            -0.01,
+            0.01
+          ]
+        },
+        "mode": "startup",
+        "interval_range_s": null,
+        "is_global_time": false,
+        "min_step_count_between_reset": 0
+      },
+      "foot_friction": {
+        "func": "mjlab.envs.mdp.dr.geom.geom_friction",
+        "params": {
+          "asset_cfg": {
+            "name": "robot",
+            "joint_names": null,
+            "joint_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "body_names": null,
+            "body_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "geom_names": "^(left|right)_foot_collision$",
+            "geom_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "site_names": null,
+            "site_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "actuator_names": null,
+            "actuator_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "tendon_names": null,
+            "tendon_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "camera_names": null,
+            "camera_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "light_names": null,
+            "light_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "material_names": null,
+            "material_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "texture_names": null,
+            "texture_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "pair_names": null,
+            "pair_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "preserve_order": false
+          },
+          "operation": "abs",
+          "ranges": [
+            0.3,
+            1.2
+          ],
+          "shared_random": true
+        },
+        "mode": "startup",
+        "interval_range_s": null,
+        "is_global_time": false,
+        "min_step_count_between_reset": 0
+      },
+      "pd_gains": {
+        "func": "mjlab.envs.mdp.dr.actuator.pd_gains",
+        "params": {
+          "asset_cfg": {
+            "name": "robot",
+            "joint_names": null,
+            "joint_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "body_names": null,
+            "body_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "geom_names": null,
+            "geom_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "site_names": null,
+            "site_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "actuator_names": null,
+            "actuator_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "tendon_names": null,
+            "tendon_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "camera_names": null,
+            "camera_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "light_names": null,
+            "light_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "material_names": null,
+            "material_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "texture_names": null,
+            "texture_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "pair_names": null,
+            "pair_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "preserve_order": false
+          },
+          "kp_range": [
+            0.9,
+            1.1
+          ],
+          "kd_range": [
+            0.9,
+            1.1
+          ],
+          "operation": "scale"
+        },
+        "mode": "startup",
+        "interval_range_s": null,
+        "is_global_time": false,
+        "min_step_count_between_reset": 0
+      }
+    },
+    "seed": null,
+    "sim": {
+      "nconmax": 35,
+      "njmax": 250,
+      "contact_sensor_maxmatch": 64,
+      "broadphase": null,
+      "broadphase_filter": null,
+      "graph_conditional": null,
+      "ls_parallel": null,
+      "mujoco": {
+        "timestep": 0.005,
+        "integrator": "implicitfast",
+        "impratio": 1.0,
+        "cone": "pyramidal",
+        "jacobian": "auto",
+        "solver": "newton",
+        "iterations": 10,
+        "tolerance": 1e-08,
+        "ls_iterations": 20,
+        "ls_tolerance": 0.01,
+        "ccd_iterations": 50,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "disableflags": [],
+        "enableflags": []
+      },
+      "nan_guard": {
+        "enabled": false,
+        "buffer_size": 100,
+        "output_dir": "/tmp/mjlab/nan_dumps",
+        "max_envs_to_dump": 5
+      }
+    },
+    "viewer": {
+      "origin_type": "ASSET_BODY",
+      "height": 240,
+      "width": 320,
+      "enable_reflections": true,
+      "enable_shadows": true,
+      "geom_group": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "site_group": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "env_idx": 0,
+      "max_extra_envs": 2,
+      "reward_bar_max_terms": 20,
+      "distance": 2.0,
+      "elevation": -5.0,
+      "azimuth": 120.0,
+      "fovy": 55.0,
+      "lookat": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "entity_name": "robot",
+      "body_name": "trunk"
+    },
+    "episode_length_s": 10.0,
+    "rewards": {
+      "motion_global_root_pos": {
+        "func": "mjlab.tasks.tracking.mdp.rewards.motion_global_anchor_position_error_exp",
+        "params": {
+          "command_name": "motion",
+          "std": 0.15
+        },
+        "weight": 0.5
+      },
+      "motion_global_root_ori": {
+        "func": "mjlab.tasks.tracking.mdp.rewards.motion_global_anchor_orientation_error_exp",
+        "params": {
+          "command_name": "motion",
+          "std": 0.4
+        },
+        "weight": 0.5
+      },
+      "motion_body_pos": {
+        "func": "mjlab.tasks.tracking.mdp.rewards.motion_relative_body_position_error_exp",
+        "params": {
+          "command_name": "motion",
+          "std": 0.3
+        },
+        "weight": 1.0
+      },
+      "motion_body_ori": {
+        "func": "mjlab.tasks.tracking.mdp.rewards.motion_relative_body_orientation_error_exp",
+        "params": {
+          "command_name": "motion",
+          "std": 0.4
+        },
+        "weight": 1.0
+      },
+      "motion_body_lin_vel": {
+        "func": "mjlab.tasks.tracking.mdp.rewards.motion_relative_body_linear_velocity_error_exp",
+        "params": {
+          "command_name": "motion",
+          "std": 1.0
+        },
+        "weight": 1.0
+      },
+      "motion_body_ang_vel": {
+        "func": "mjlab.tasks.tracking.mdp.rewards.motion_relative_body_angular_velocity_error_exp",
+        "params": {
+          "command_name": "motion",
+          "std": 3.14
+        },
+        "weight": 1.0
+      },
+      "action_rate_l2": {
+        "func": "mjlab.envs.mdp.rewards.action_rate_l2",
+        "params": {},
+        "weight": -0.1
+      },
+      "joint_limit": {
+        "func": "mjlab.envs.mdp.rewards.joint_pos_limits",
+        "params": {
+          "asset_cfg": {
+            "name": "robot",
+            "joint_names": [
+              ".*"
+            ],
+            "joint_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "body_names": null,
+            "body_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "geom_names": null,
+            "geom_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "site_names": null,
+            "site_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "actuator_names": null,
+            "actuator_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "tendon_names": null,
+            "tendon_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "camera_names": null,
+            "camera_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "light_names": null,
+            "light_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "material_names": null,
+            "material_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "texture_names": null,
+            "texture_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "pair_names": null,
+            "pair_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "preserve_order": false
+          }
+        },
+        "weight": -2.0
+      },
+      "feet_lin_vel": {
+        "func": "mjlab.tasks.tracking.mdp.rewards.motion_relative_body_linear_velocity_error_exp",
+        "params": {
+          "command_name": "motion",
+          "std": 0.1,
+          "body_names": [
+            "left_ankle_roll_link",
+            "right_ankle_roll_link"
+          ]
+        },
+        "weight": 1.0
+      },
+      "root_roll": {
+        "func": "supermimic.tasks.k1_env_cfgs.root_roll_error_exp",
+        "params": {
+          "command_name": "motion",
+          "std": 0.05
+        },
+        "weight": 0.5
+      },
+      "feet_spacing": {
+        "func": "supermimic.tasks.k1_env_cfgs.feet_spacing_error_exp",
+        "params": {
+          "command_name": "motion",
+          "body_names": [
+            "left_ankle_roll_link",
+            "right_ankle_roll_link"
+          ],
+          "std": 0.05
+        },
+        "weight": 0.5
+      }
+    },
+    "terminations": {
+      "time_out": {
+        "func": "mjlab.envs.mdp.terminations.time_out",
+        "params": {},
+        "time_out": true
+      },
+      "motion_end": {
+        "func": "mjlab.tasks.tracking.mdp.terminations.motion_end",
+        "params": {
+          "command_name": "motion"
+        },
+        "time_out": true
+      },
+      "anchor_pos": {
+        "func": "mjlab.tasks.tracking.mdp.terminations.bad_anchor_pos_z_only",
+        "params": {
+          "command_name": "motion",
+          "threshold": 0.25
+        },
+        "time_out": false
+      },
+      "anchor_ori": {
+        "func": "mjlab.tasks.tracking.mdp.terminations.bad_anchor_ori",
+        "params": {
+          "asset_cfg": {
+            "name": "robot",
+            "joint_names": null,
+            "joint_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "body_names": null,
+            "body_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "geom_names": null,
+            "geom_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "site_names": null,
+            "site_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "actuator_names": null,
+            "actuator_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "tendon_names": null,
+            "tendon_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "camera_names": null,
+            "camera_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "light_names": null,
+            "light_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "material_names": null,
+            "material_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "texture_names": null,
+            "texture_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "pair_names": null,
+            "pair_ids": {
+              "slice_start": null,
+              "slice_step": null,
+              "slice_stop": null
+            },
+            "preserve_order": false
+          },
+          "command_name": "motion",
+          "threshold": 0.8
+        },
+        "time_out": false
+      }
+    },
+    "commands": {
+      "motion": {
+        "resampling_time_range": [
+          1000000000.0,
+          1000000000.0
+        ],
+        "debug_vis": true,
+        "motion_file": "/home/cx/k1_supermimic_ws/motions/nailong_laugh_v10_k1_stand_feetflat_sym_balanced.npz",
+        "anchor_body_name": "trunk",
+        "body_names": [
+          "trunk",
+          "left_hip_roll_link",
+          "left_knee_pitch_link",
+          "left_ankle_roll_link",
+          "right_hip_roll_link",
+          "right_knee_pitch_link",
+          "right_ankle_roll_link",
+          "aahead_pitch_link",
+          "left_shoulder_roll_link",
+          "left_elbow_yaw_link",
+          "right_shoulder_roll_link",
+          "right_elbow_yaw_link"
+        ],
+        "entity_name": "robot",
+        "pose_range": {
+          "x": [
+            -0.01,
+            0.01
+          ],
+          "y": [
+            -0.01,
+            0.01
+          ],
+          "z": [
+            -0.005,
+            0.005
+          ],
+          "roll": [
+            -0.03,
+            0.03
+          ],
+          "pitch": [
+            -0.03,
+            0.03
+          ],
+          "yaw": [
+            -0.1,
+            0.1
+          ]
+        },
+        "velocity_range": {
+          "x": [
+            -0.1,
+            0.1
+          ],
+          "y": [
+            -0.1,
+            0.1
+          ],
+          "z": [
+            -0.05,
+            0.05
+          ],
+          "roll": [
+            -0.15,
+            0.15
+          ],
+          "pitch": [
+            -0.15,
+            0.15
+          ],
+          "yaw": [
+            -0.2,
+            0.2
+          ]
+        },
+        "joint_position_range": [
+          -0.1,
+          0.1
+        ],
+        "adaptive_kernel_size": 1,
+        "adaptive_lambda": 0.8,
+        "adaptive_uniform_ratio": 0.1,
+        "adaptive_alpha": 0.001,
+        "sampling_mode": "external",
+        "viz": {
+          "mode": "ghost",
+          "ghost_color": [
+            0.5,
+            0.7,
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    "curriculum": {},
+    "metrics": {},
+    "recorders": {},
+    "is_finite_horizon": false,
+    "auto_reset": true,
+    "scale_rewards_by_dt": true
+  },
+  "runner_cfg": {
+    "wandb_project": "supermimic",
+    "run_name": "k1_nailong_laugh_v10_sym_balanced",
+    "wandb_run_path": null,
+    "headless": true,
+    "buffer_size": 1000,
+    "representation": "gencoord",
+    "actor_obs": "proprio",
+    "log_interval": 10,
+    "save_interval": 2000,
+    "history_length": 10,
+    "termination_softness": 0.05,
+    "dynamics_hidden_dims": [
+      2048,
+      2048,
+      2048
+    ],
+    "wm": {
+      "lr": 0.0002,
+      "num_batches": 10,
+      "batch_size": 2048,
+      "horizon": 8,
+      "nominal_error_root_pose_pos": 0.01,
+      "nominal_error_root_pose_ori": 0.02,
+      "nominal_error_joint_pos": 0.1,
+      "nominal_error_joint_vel": 3.14,
+      "nominal_error_body_pos": 0.05,
+      "nominal_error_body_rot": 0.1,
+      "nominal_error_body_vel": 1.0,
+      "nominal_error_body_avel": 3.14
+    },
+    "max_iterations": 20000,
+    "replay_ratio": 16,
+    "latent_dim": 32,
+    "actor_hidden_dims": [
+      2048,
+      1024,
+      512,
+      256
+    ],
+    "critic_hidden_dims": [
+      256,
+      128
+    ],
+    "latent_bc_weight": 0.1,
+    "tasks": {
+      "velocity": {
+        "lin_vel_x_range": [
+          -1.5,
+          1.5
+        ],
+        "lin_vel_y_range": [
+          -0.5,
+          0.5
+        ],
+        "ang_vel_z_range": [
+          -3.14,
+          3.14
+        ],
+        "window_frames": 25,
+        "command_noise": [
+          0.5,
+          0.5,
+          0.785
+        ]
+      }
+    },
+    "slot_mix": {
+      "motion": 1.0,
+      "velocity": 0.0
+    },
+    "policy": {
+      "lr": 0.0002,
+      "num_batches": 1,
+      "batch_size": 4096,
+      "horizon": 32,
+      "gamma": 0.99,
+      "survival_masking": true,
+      "beta2": 0.95,
+      "grad_clip_value": 0.1,
+      "lam": 0.95
+    },
+    "sampling_mode": "return",
+    "return_sampler": {
+      "gamma": 0.99,
+      "horizon": 20,
+      "memory": 256,
+      "steepness": 25.0,
+      "explore": 0.5,
+      "keep": 0.1
+    }
+  }
+}
