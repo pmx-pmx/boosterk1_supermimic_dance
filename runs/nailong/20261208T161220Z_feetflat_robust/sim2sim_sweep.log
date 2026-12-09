@@ -1,0 +1,16 @@
+delay=0 steps ( 0 ms)  gain=0.9 : ran 3.12s / 21.46s | mean joint err 0.423 rad | mean trunk pos err 0.120 m (max 0.367) | FELL at 3.10s
+delay=0 steps ( 0 ms)  gain=1.0 : ran 5.10s / 21.46s | mean joint err 0.132 rad | mean trunk pos err 0.159 m (max 0.251) | FELL at 5.08s
+delay=0 steps ( 0 ms)  gain=1.1 : ran 6.94s / 21.46s | mean joint err 0.180 rad | mean trunk pos err 0.252 m (max 1.132) | FELL at 6.92s
+delay=2 steps (10 ms)  gain=0.9 : ran 3.20s / 21.46s | mean joint err 0.423 rad | mean trunk pos err 0.131 m (max 0.462) | FELL at 3.18s
+delay=2 steps (10 ms)  gain=1.0 : ran 13.68s / 21.46s | mean joint err 0.113 rad | mean trunk pos err 0.639 m (max 1.533) | FELL at 13.66s
+delay=2 steps (10 ms)  gain=1.1 : ran 21.46s / 21.46s | mean joint err 0.082 rad | mean trunk pos err 0.377 m (max 0.625) | no fall
+delay=4 steps (20 ms)  gain=0.9 : ran 21.46s / 21.46s | mean joint err 0.096 rad | mean trunk pos err 0.978 m (max 2.812) | no fall
+delay=4 steps (20 ms)  gain=1.0 : ran 21.46s / 21.46s | mean joint err 0.081 rad | mean trunk pos err 0.602 m (max 0.922) | no fall
+delay=4 steps (20 ms)  gain=1.1 : ran 21.46s / 21.46s | mean joint err 0.082 rad | mean trunk pos err 0.545 m (max 1.154) | no fall
+delay=6 steps (30 ms)  gain=0.9 : ran 21.46s / 21.46s | mean joint err 0.093 rad | mean trunk pos err 0.982 m (max 2.759) | no fall
+delay=6 steps (30 ms)  gain=1.0 : ran 3.26s / 21.46s | mean joint err 0.387 rad | mean trunk pos err 0.149 m (max 0.250) | FELL at 3.24s
+delay=6 steps (30 ms)  gain=1.1 : ran 1.20s / 21.46s | mean joint err 0.225 rad | mean trunk pos err 0.157 m (max 0.578) | FELL at 1.18s
+delay=8 steps (40 ms)  gain=0.9 : ran 7.28s / 21.46s | mean joint err 0.170 rad | mean trunk pos err 0.290 m (max 0.766) | FELL at 7.26s
+delay=8 steps (40 ms)  gain=1.0 : ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.264 m (max 0.475) | no fall
+delay=8 steps (40 ms)  gain=1.1 : ran 1.18s / 21.46s | mean joint err 0.232 rad | mean trunk pos err 0.152 m (max 0.564) | FELL at 1.16s
+FAIL: 9 / 15 cases fell or errored -> do not deploy

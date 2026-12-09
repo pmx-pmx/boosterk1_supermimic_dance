@@ -1,0 +1,49 @@
+{
+  "run_name": "k1_nailong_laugh_v10_feetflat_robust",
+  "task": "SuperMimic-GenCoord-K1",
+  "run_started_utc": "2026-12-08T16:12:20Z",
+  "code_basis": "6fc630f9b4655486b59bd3ba607acc922772bf53",
+  "motion": "motions/nailong_laugh_v10_k1_stand_feetflat.npz",
+  "num_envs": 4096,
+  "max_iterations": 20000,
+  "log_interval": 10,
+  "logged_progress_rows": 2000,
+  "last_logged_iteration": 19990,
+  "elapsed_in_training_log": "01:20:26",
+  "save_interval": 2000,
+  "last_checkpoint_iteration": 18000,
+  "wandb_offline_run_id": "kfkgbbfs",
+  "replay": {
+    "seconds": 21.46,
+    "delay_ms": 20.0,
+    "fall_threshold_crossed": false,
+    "frames": 1073
+  },
+  "sim2sim_sweep": {
+    "passed": 6,
+    "cases": 15,
+    "all_passed": false
+  },
+  "files": {
+    "training.log": {
+      "bytes": 7943479,
+      "sha256": "b66e7659516720ecb47a6841bd9bc619567386e4115022f149833715b82ef561"
+    },
+    "run-kfkgbbfs.wandb": {
+      "bytes": 14220574,
+      "sha256": "9f482e60dc51b44108e4b1e512cb710f24bab76a346a2ae976d40366b312fb48"
+    },
+    "replay_analysis.json": {
+      "bytes": 3226,
+      "sha256": "a2f120e32b9d309c9de26e49b2904cb66476c275b063a1dc80fe8aa9530c28c4"
+    },
+    "replay_rollout.csv": {
+      "bytes": 263712,
+      "sha256": "95380252e2abd5fa8e679de07eabd4584e7e09104aa26a8497a8d3ae8d8116ad"
+    },
+    "sim2sim_sweep.log": {
+      "bytes": 2079,
+      "sha256": "666898c0204002f06c4eb8ac333feba9dd0c863ec54755a998104bab3c433f32"
+    }
+  }
+}
