@@ -50,7 +50,11 @@ from supermimic.utils.maxcoord_helpers import (
   reconstruct_full_from_aux_and_rep,
   world_frame_bodies,
 )
-from supermimic.utils.tracking_reward import tracking_reward
+from supermimic.utils.tracking_reward import (
+  DEFAULT_TRACKING_REWARD,
+  tracking_reward,
+  tracking_reward_params_from_env,
+)
 
 
 def create_representation(
@@ -302,6 +306,7 @@ class StateRepresentation(nn.Module, ABC):
   def bind(self, env: ManagerBasedRlEnv, sim_context: SimContext) -> None:
     """Resolve env-dependent state needed by the reward and the proprio sensor."""
     self._soft_joint_pos_limits = env.scene["robot"].data.soft_joint_pos_limits[0]
+    self._reward_params = tracking_reward_params_from_env(env)
 
   @abstractmethod
   def joint_state(self, rep_state: torch.Tensor) -> torch.Tensor:
@@ -437,6 +442,7 @@ class StateRepresentation(nn.Module, ABC):
       target_body_ang_vel_w,
       self._soft_joint_pos_limits,
       self.dt,
+      getattr(self, "_reward_params", DEFAULT_TRACKING_REWARD),
     )
 
   @abstractmethod

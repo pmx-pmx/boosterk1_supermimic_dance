@@ -9,6 +9,9 @@ Same overrides SuperMimic applies to G1 in supermimic/tasks/env_cfgs.py
     command delay 2-8 physics steps, kp/kd x U(0.9, 1.1) ("pd_gains") and random
     pushes ("push_robot", scaled to K1)
   * base_com x range widened to +-4 cm (mjlab default +-2.5 cm)
+  * anti-creep: feet linear-velocity tracking term ("feet_lin_vel") and a tighter
+    global root position kernel; SuperMimic's imagined policy reward reads these
+    from cfg.rewards (supermimic.utils.tracking_reward)
   * no self-collision reward, joint-limit weight -2, no end-effector termination
 """
 
@@ -16,6 +19,8 @@ from __future__ import annotations
 
 from mjlab.envs import ManagerBasedRlEnvCfg
 from mjlab.managers import ObservationGroupCfg, ObservationTermCfg
+from mjlab.managers.reward_manager import RewardTermCfg
+from mjlab.tasks.tracking import mdp as tracking_mdp
 from mjlab.tasks.tracking.config.k1.env_cfgs import K1_ROOT_BODY, booster_k1_flat_tracking_env_cfg
 
 from supermimic.tasks.env_cfgs import (
@@ -42,7 +47,8 @@ from supermimic.tasks.env_cfgs import (
 # base COM, encoder bias) and cannot observe these three, so its imagination gets
 # noisier. Before deploying, run training/robustness_sweep.sh (delay 0-8 steps x
 # gain 0.9 / 1.0 / 1.1): no fall in any case.
-SM_ACTUATOR_DELAY: tuple[int, int] = (2, 8)  # physics steps of 5 ms = 10-40 ms
+# 0-8 steps: the deploy gate sweeps delay 0-8, and the first run (2-8) fell at 0.
+SM_ACTUATOR_DELAY: tuple[int, int] = (0, 8)  # physics steps of 5 ms = 0-40 ms
 SM_PD_GAIN_DR: bool = True
 SM_PUSH_ROBOT: bool = True
 # Push = root velocity kick every 1-3 s. mjlab's default (+-0.5 m/s, +-0.52 rad/s
@@ -52,6 +58,18 @@ SM_PUSH_VELOCITY_RANGE: dict[str, tuple[float, float]] = {
   "roll": (-0.3, 0.3), "pitch": (-0.3, 0.3), "yaw": (-0.5, 0.5),
 }
 SM_BASE_COM_X_RANGE: tuple[float, float] = (-0.04, 0.04)  # m, trunk COM offset along x
+
+# Anti-creep. Run 20261208T161220Z (feetflat_robust) tracked the bows by taking a
+# 4-10 cm step forward at every bow peak (feet moved 22-27 cm over the clip, mean
+# global root error 14 cm): the default reward barely sees it (relative body terms
+# are re-anchored to the robot, the global root kernel std 0.3 m is loose).
+#  * feet_lin_vel: feet must move like the reference feet in the world (the
+#    reference keeps stance feet still), std in m/s; a step or slide costs reward.
+#  * global root position kernel std 0.3 -> 0.15 m (initial pose offsets are
+#    +-5 cm, so 0.15 still leaves room for them).
+FEET_BODIES: tuple[str, ...] = ("left_ankle_roll_link", "right_ankle_roll_link")
+SM_FEET_LIN_VEL: tuple[float, float] = (1.0, 0.1)  # (weight, std m/s); weight 0 disables
+SM_GLOBAL_ROOT_POS_STD: float = 0.15
 
 
 def k1_gencoord_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
@@ -85,6 +103,13 @@ def k1_gencoord_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
   base_com.params["ranges"] = {**base_com.params["ranges"], 0: SM_BASE_COM_X_RANGE}
   cfg.rewards.pop("self_collisions", None)
   cfg.rewards["joint_limit"].weight = -2.0
+  cfg.rewards["motion_global_root_pos"].params["std"] = SM_GLOBAL_ROOT_POS_STD
+  if SM_FEET_LIN_VEL[0] != 0.0:
+    cfg.rewards["feet_lin_vel"] = RewardTermCfg(
+      func=tracking_mdp.motion_relative_body_linear_velocity_error_exp,
+      weight=SM_FEET_LIN_VEL[0],
+      params={"command_name": "motion", "std": SM_FEET_LIN_VEL[1], "body_names": FEET_BODIES},
+    )
   cfg.terminations.pop("ee_body_pos", None)
   return cfg
 
