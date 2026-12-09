@@ -62,3 +62,40 @@ both the env and the imagined WM reward:
 The sim2sim gate now also fails on `FOOT DRIFT` (any foot more than 0.05 m from the
 reference foot) and on `SPACING` (foot-vector error more than 0.03 m). The width is
 printed for each case. Default run name: `k1_nailong_laugh_v10_feetflat_stance`.
+
+### Balanced reference + consistent training setup (after the 6-run review)
+
+Root cause of forward creep, feet moving inward and the degenerate stance run: at the
+bow peaks of the feet-flat reference the whole-body COM is beyond the toes (COM up to
+108 % of foot length, dynamic ZMP up to 162 %, 185 frames ZMP beyond the toe). A full
+bow and fixed feet cannot both happen. The policies chose to step forward
+(feetflat_robust), slide the feet (antistep) or bow only 29 deg (stance).
+
+1. `k1_supermimic/retarget/balance_reference.py` builds
+   `motions/nailong_laugh_v10_k1_stand_feetflat_balanced.npz` from the feet-flat file
+   (the original motion is untouched). It uses the hip strategy: the pelvis moves
+   back by up to 11 cm in bows, while trunk orientation, head, arms and both planted
+   feet stay unchanged (leg IK residual 0.01 mm).
+
+   | | feet-flat | balanced |
+   |---|---|---|
+   | COM along the foot, max | 1.08 | 0.60 |
+   | ZMP along the foot (0 = heel, 1 = toe) | -0.20 to 1.62 | 0.10 to 0.85 |
+   | ZMP frames beyond the toe | 185 | 0 |
+   | Required friction, max | 0.32 | 0.18 |
+   | Ankle pitch torque, p99 | 13.9 Nm | 9.2 Nm |
+
+   Report: `motions/nailong_laugh_v10_k1_stand_feetflat_balanced.balance_report.json`.
+2. Episode start state for K1 training was mjlab's default for dynamic motions:
+   pose +-5 cm / +-0.1 rad, velocity +-0.5 m/s, starting anywhere in the clip. That
+   start state can only be recovered by stepping, which trains stepping. Now pose
+   +-1 cm / +-0.03 rad, velocity +-0.1 m/s.
+3. Pushes: linear +-0.3 -> +-0.15 m/s.
+4. Rewards: `feet_pos` and `feet_slip` off, `feet_spacing` 0.5 / std 0.05 m (light
+   guard), global root std back to 0.15 m. `feet_lin_vel` (1.0 / 0.1) is unchanged.
+5. The run `2026-12-09_10-43-10_v10-feetflat-stance-failed` stopped on a full disk
+   (ENOSPC), not on a code error. Free space on /mnt/data before training.
+
+Defaults: `MOTION_FILE=.../nailong_laugh_v10_k1_stand_feetflat_balanced.npz`,
+`RUN_NAME=k1_nailong_laugh_v10_balanced`. Copy the npz to
+`/home/cx/k1_supermimic_ws/motions/`.
