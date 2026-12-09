@@ -54,11 +54,26 @@ from supermimic.tasks.env_cfgs import (
 SM_ACTUATOR_DELAY: tuple[int, int] = (0, 8)  # physics steps of 5 ms = 0-40 ms
 SM_PD_GAIN_DR: bool = True
 SM_PUSH_ROBOT: bool = True
-# Push = root velocity kick every 1-3 s. mjlab's default (+-0.5 m/s, +-0.52 rad/s
-# roll/pitch) is sized for G1; K1 is about half as tall, so 60 % of it.
+# Push = root velocity kick every 1-3 s. A standing dance must absorb a push with
+# ankle / hip torque, not with a step: a 0.3 m/s kick moves a 0.5 m tall robot's COM
+# beyond its 17 cm foot and so trains stepping (the forward creep / foot shuffling of
+# the earlier runs). Linear kicks reduced to +-0.15 m/s.
 SM_PUSH_VELOCITY_RANGE: dict[str, tuple[float, float]] = {
-  "x": (-0.3, 0.3), "y": (-0.3, 0.3), "z": (-0.1, 0.1),
-  "roll": (-0.3, 0.3), "pitch": (-0.3, 0.3), "yaw": (-0.5, 0.5),
+  "x": (-0.15, 0.15), "y": (-0.15, 0.15), "z": (-0.05, 0.05),
+  "roll": (-0.2, 0.2), "pitch": (-0.2, 0.2), "yaw": (-0.3, 0.3),
+}
+# Episode start state. mjlab's tracking default (pose +-5 cm / +-0.1 rad, velocity
+# +-0.5 m/s / +-0.52 rad/s, episodes start anywhere in the clip) is made for dynamic
+# motions; for a dance on fixed feet it starts episodes mid-bow tilted or moving,
+# where the only way not to fall is a step, and with the global root reward a 5 cm
+# start offset can only be cancelled by walking. Small ranges here.
+SM_START_POSE_RANGE: dict[str, tuple[float, float]] = {
+  "x": (-0.01, 0.01), "y": (-0.01, 0.01), "z": (-0.005, 0.005),
+  "roll": (-0.03, 0.03), "pitch": (-0.03, 0.03), "yaw": (-0.1, 0.1),
+}
+SM_START_VELOCITY_RANGE: dict[str, tuple[float, float]] = {
+  "x": (-0.1, 0.1), "y": (-0.1, 0.1), "z": (-0.05, 0.05),
+  "roll": (-0.15, 0.15), "pitch": (-0.15, 0.15), "yaw": (-0.2, 0.2),
 }
 SM_BASE_COM_X_RANGE: tuple[float, float] = (-0.04, 0.04)  # m, trunk COM offset along x
 
@@ -68,13 +83,12 @@ SM_BASE_COM_X_RANGE: tuple[float, float] = (-0.04, 0.04)  # m, trunk COM offset 
 # are re-anchored to the robot, the global root kernel std 0.3 m is loose).
 #  * feet_lin_vel: feet must move like the reference feet in the world (the
 #    reference keeps stance feet still), std in m/s; a step or slide costs reward.
-#  * global root position kernel std 0.3 -> 0.15 m (initial pose offsets are
-#    +-5 cm, so 0.15 still leaves room for them).
+#  * global root position kernel std 0.3 -> 0.15 m.
 FEET_BODIES: tuple[str, ...] = ("left_ankle_roll_link", "right_ankle_roll_link")
 SM_FEET_LIN_VEL: tuple[float, float] = (1.0, 0.1)  # (weight, std m/s); weight 0 disables
-SM_GLOBAL_ROOT_POS_STD: float = 0.10
+SM_GLOBAL_ROOT_POS_STD: float = 0.15
 
-# Anti feet-inward / residual creep. Run 20261209T004640Z (feetflat_antistep_10000):
+# Feet terms. Run 20261209T004640Z (feetflat_antistep_10000):
 # no more steps, but the stance narrowed monotonically from 0.193 m to 0.082 m over
 # 0-17 s (reference: constant 0.192 m) while loaded feet slid ~0.5 cm/s; the left
 # foot also ended 1-3 cm ahead of the right (stance rotation). The Gaussian
@@ -83,9 +97,15 @@ SM_GLOBAL_ROOT_POS_STD: float = 0.10
 #  * feet_pos: root-relative feet position, tight std (m)
 #  * feet_spacing: left-minus-right foot vector (xy) vs reference, std (m)
 #  * feet_slip: penalty weight on the norm of the feet xy velocity error (m/s)
-SM_FEET_POS: tuple[float, float] = (1.0, 0.05)
-SM_FEET_SPACING: tuple[float, float] = (1.0, 0.03)
-SM_FEET_SLIP: float = -2.0
+# Run 20261209T024811Z (feet_pos 1/0.05, feet_spacing 1/0.03, feet_slip -2, root std
+# 0.10) kept the feet still but stopped bowing (peak 29 deg vs 63 deg, joint error
+# 5x): with the reference's COM beyond the toes, fixed feet and a full bow are
+# mutually exclusive, and the heavy feet terms won. The real fix is the balanced
+# reference (retarget/balance_reference.py: COM <= 60 %, ZMP 10-85 % of the foot);
+# only a light stance-width guard stays.
+SM_FEET_POS: tuple[float, float] = (0.0, 0.05)
+SM_FEET_SPACING: tuple[float, float] = (0.5, 0.05)
+SM_FEET_SLIP: float = 0.0
 
 
 def _feet_rows(command, body_names: tuple[str, ...]) -> list[int]:
@@ -116,6 +136,9 @@ def k1_gencoord_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
 
   motion = cfg.commands["motion"]
   motion.anchor_body_name = K1_ROOT_BODY
+  if not play:  # play mode already starts at frame 0 without offsets
+    motion.pose_range = dict(SM_START_POSE_RANGE)
+    motion.velocity_range = dict(SM_START_VELOCITY_RANGE)
   # SuperMimic's analytic reward / IK treat tracked-body row 0 as the root.
   assert motion.body_names[0] == K1_ROOT_BODY, motion.body_names
 

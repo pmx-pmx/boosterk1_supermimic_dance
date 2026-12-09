@@ -87,7 +87,8 @@ def after_training(args, profile, command):
     directory.mkdir(parents=True, exist_ok=False)
     log_path = directory / "train.log"
     job_path = directory / "job.json"
-    job = {"command": command, "cwd": str(Path.cwd()), "log": str(log_path), "status": "running"}
+    job = {"command": command, "cwd": str(Path.cwd()), "log": str(log_path),
+           "status": "running", "recording_status": "pending"}
     write_json(job_path, job)
     print(f"Training log {log_path}", flush=True)
     env = os.environ.copy()
@@ -102,9 +103,11 @@ def after_training(args, profile, command):
                 sys.stdout.buffer.flush()
             code = proc.wait()
     except (OSError, KeyboardInterrupt) as exc:
-        write_json(job_path, {**job, "status": "interrupted" if isinstance(exc, KeyboardInterrupt) else "failed", "error": str(exc)})
+        write_json(job_path, {**job, "status": "interrupted" if isinstance(exc, KeyboardInterrupt) else "failed",
+                              "recording_status": "skipped", "error": str(exc)})
         raise
-    job.update(status="failed" if code else "completed", exit_code=code)
+    job.update(status="failed" if code else "completed", exit_code=code,
+               recording_status="skipped" if code else "pending")
     write_json(job_path, job)
     if code:
         print(f"Training exited with code {code}. See {log_path}", file=sys.stderr)
@@ -117,10 +120,12 @@ def after_training(args, profile, command):
             changed[directory] = updated
     if len(changed) != 1:
         matches = ", ".join(str(path) for path in changed) or "none"
-        write_json(job_path, {**job, "checkpoint_selection": "unresolved", "changed_run_dirs": list(map(str, changed))})
+        write_json(job_path, {**job, "checkpoint_selection": "unresolved", "recording_status": "skipped",
+                              "changed_run_dirs": list(map(str, changed))})
         raise ValueError(f"Expected one run with new or updated checkpoints, found {matches}. Use --run-dir for a specific run.")
     run_dir, updated = next(iter(changed.items()))
-    write_json(job_path, {**job, "run_dir": str(run_dir), "updated_checkpoints": updated})
+    write_json(job_path, {**job, "run_dir": str(run_dir), "updated_checkpoints": updated,
+                          "recording_status": "skipped" if args.no_video else "pending"})
     return run_dir, 0, job_path
 
 
@@ -313,13 +318,22 @@ def require_updated_checkpoint(backend, settings, run_dir, args, updated):
         raise ValueError(f"Training did not update {', '.join(sorted(required - updated))} in {run_dir}")
 
 
+def finish_recording(training_job, status, report=None):
+    if training_job:
+        job = json.loads(training_job.read_text(encoding="utf-8"))
+        job["recording_status"] = status
+        if report:
+            job["recording_report"] = str(report)
+        write_json(training_job, job)
+
+
 def record_all(args, profile, run_dir, backends, training_job):
     tag = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
     session = args.output_root / profile["name"] / run_dir.name / tag
     session.mkdir(parents=True, exist_ok=False)
     manifest_path = session / "recording.json"
     manifest = {"created_utc": tag, "run_dir": str(run_dir), "profile": str(args.profile),
-                "profile_settings": profile["backends"], "backends": {}}
+                "profile_settings": profile["backends"], "requested_backends": backends, "backends": {}}
     if training_job:
         manifest["training_job"] = str(training_job)
         updated = set(json.loads(training_job.read_text(encoding="utf-8"))["updated_checkpoints"])
@@ -365,8 +379,12 @@ def record_all(args, profile, run_dir, backends, training_job):
             raise
         finally:
             write_json(manifest_path, manifest)
+            if result["status"] == "interrupted":
+                finish_recording(training_job, "interrupted", manifest_path)
     print(f"Report {manifest_path}", flush=True)
-    return int(any(report["status"] != "recorded" for report in manifest["backends"].values()))
+    failed = any(report["status"] != "recorded" for report in manifest["backends"].values())
+    finish_recording(training_job, "failed" if failed else "completed", manifest_path)
+    return int(failed)
 
 
 def main():
@@ -387,6 +405,7 @@ def main():
     parser.add_argument("--steps", type=int, help="Isaac simulation steps; takes precedence over --seconds.")
     parser.add_argument("--output-root", type=Path, default=WORKSPACE / "recordings")
     parser.add_argument("--timeout", type=int, default=900, help="Timeout for each recording backend in seconds.")
+    parser.add_argument("--no-video", action="store_true", help="Keep the training log without recording a video after training.")
     tokens = sys.argv[1:]
     boundary = tokens.index("--") if "--" in tokens else len(tokens)
     command = tokens[boundary + 1:]
@@ -395,6 +414,8 @@ def main():
         parser.error("Use 'after ... -- <foreground training command>' or 'record ...' without a command.")
     if args.mode == "after" and args.checkpoint:
         parser.error("--checkpoint is for manual recording; use --run-dir with 'after'.")
+    if args.no_video and args.mode != "after":
+        parser.error("--no-video requires 'after'.")
     if args.timeout < 1 or (args.steps is not None and args.steps < 1) or (args.gpu is not None and args.gpu < 0):
         parser.error("Check --timeout, --steps, and --gpu for valid positive values (GPU may be 0).")
     if args.seconds is not None and (not math.isfinite(args.seconds) or args.seconds < 0):
@@ -403,8 +424,9 @@ def main():
         value = getattr(args, attr)
         if value is not None:
             setattr(args, attr, value.expanduser().resolve())
-    if not shutil.which("ffprobe"):
+    if args.mode == "record" and not shutil.which("ffprobe"):
         parser.error("Install ffprobe (provided by FFmpeg) before recording.")
+    training_job = None
     try:
         profile = json.loads(args.profile.read_text(encoding="utf-8"))
         if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*", profile["name"]):
@@ -413,10 +435,9 @@ def main():
         if not requested or requested - (profile["backends"].keys() & set(BACKEND_ORDER)):
             raise ValueError("Selected backend is not defined by the profile.")
         backends = [backend for backend in BACKEND_ORDER if backend in requested]
-        training_job = None
         if command:
             run_dir, code, training_job = after_training(args, profile, command)
-            if code:
+            if code or args.no_video:
                 return code
         else:
             run_dir = args.run_dir or (args.checkpoint.parent if args.checkpoint else None)
@@ -424,6 +445,7 @@ def main():
                 raise ValueError("Select an existing --run-dir or an Isaac --checkpoint.")
         return record_all(args, profile, run_dir, backends, training_job)
     except (OSError, ValueError, KeyError) as exc:
+        finish_recording(training_job, "failed")
         parser.exit(2, f"{exc}\n")
 
 

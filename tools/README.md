@@ -30,7 +30,7 @@ python3 tools/record_training_video.py record \
 
 ## 训练结束后自动录制
 
-Nailong 用原来的启动器，加 `RECORD_VIDEO=1`。可用 `RECORD_GPU` 单独选择回放 GPU，用 `RECORD_PROFILE` 指向自己的录制配置。
+Nailong 的原启动器会记录每次训练的日志，成功结束后自动录制两路视频。可用 `RECORD_GPU` 单独选择回放 GPU，用 `RECORD_PROFILE` 指向自己的录制配置。设置 `RECORD_VIDEO=0` 时只保留训练日志和任务状态。
 
 ```bash
 RECORD_VIDEO=1 GPU=0 bash train_nailong_laugh_v8.sh
@@ -45,6 +45,18 @@ python3 tools/record_training_video.py after \
 ```
 
 `after` 会把控制台输出同时保存到 `recordings/<配置名>/training_jobs/<UTC 时间>/train.log`。训练成功退出且本次更新了所需权重后才会录制。SuperMimic 现在会在最后一轮额外保存一次，只要该轮还未按原间隔保存。训练启动器将 Torch、Triton 和 W&B 产物缓存放到工作区 `cache/training/`。
+
+## 自动同步到 GitHub
+
+Windows 上的 `Nailong Training GitHub Sync` 计划任务每 5 分钟检查一次训练机。发布时使用本机 Git 登录，把已结束训练的日志、离线 W&B 指标、录制报告和视频追加到 `pmx-pmx/boosterk1_supermimic_dance` 的 `main`。训练失败或跳过录像时，照常发布训练状态与已有日志。训练机和 GitHub 可达后，积压结果会在下一次检查补传。每个训练任务只发布一次。
+
+也可以在本地项目目录运行一次同步。
+
+```powershell
+python .\tools\sync_nailong_runs.py
+```
+
+发布的入口是 [Nailong 训练档案](../runs/nailong/README.md)。同步运行记录在 Windows 任务计划程序的任务历史和 `cache/github_sync.log`。
 
 ## 配置与产物
 
