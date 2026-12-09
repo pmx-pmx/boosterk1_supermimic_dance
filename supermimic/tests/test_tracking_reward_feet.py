@@ -126,3 +126,36 @@ def test_slip_penalty_has_gradient_at_slow_slide():
 def test_slip_zero_at_rest():
   err = TR.feet_slip_error(torch.zeros(B, 2, 3), torch.zeros(B, 2, 3))
   torch.testing.assert_close(err, torch.zeros(B))
+
+
+def _roll_quat(angle: float) -> torch.Tensor:
+  return torch.tensor([float(torch.cos(torch.tensor(angle / 2))), float(torch.sin(torch.tensor(angle / 2))), 0.0, 0.0])
+
+
+def test_root_roll_parsed_and_penalizes_side_lean():
+  p = _params(root_roll=_Term(0.5, {"std": 0.05}))
+  assert p.root_roll == (0.5, 0.05)
+  only = TR.TrackingRewardParams(
+    root_pos=(0.0, 1.0), root_ori=(0.0, 1.0), body_pos=(0.0, 1.0), body_ori=(0.0, 1.0),
+    body_lin_vel=(0.0, 1.0), body_ang_vel=(0.0, 1.0), root_roll=p.root_roll,
+  )
+  args = _identity_args()
+  upright = TR.tracking_reward(**args, params=only)
+  torch.testing.assert_close(upright, torch.full((B,), 0.02 * 0.5))
+  lean = TR.matrix_from_quat(_roll_quat(0.05).expand(B, 4))  # ~3 deg side lean of the root
+  args["pred_rot_mat"] = args["pred_rot_mat"].clone()
+  args["pred_rot_mat"][:, 0] = lean
+  leaned = TR.tracking_reward(**args, params=only)
+  assert torch.all(leaned < 0.7 * upright)  # exp(-(sin 0.05)^2 / 0.05^2) ~ 0.37
+
+
+def test_root_roll_ignores_pitch():
+  only = TR.TrackingRewardParams(
+    root_pos=(0.0, 1.0), root_ori=(0.0, 1.0), body_pos=(0.0, 1.0), body_ori=(0.0, 1.0),
+    body_lin_vel=(0.0, 1.0), body_ang_vel=(0.0, 1.0), root_roll=(0.5, 0.05),
+  )
+  args = _identity_args()
+  pitch = torch.tensor([float(torch.cos(torch.tensor(0.4))), 0.0, float(torch.sin(torch.tensor(0.4))), 0.0])
+  args["pred_rot_mat"] = args["pred_rot_mat"].clone()
+  args["pred_rot_mat"][:, 0] = TR.matrix_from_quat(pitch.expand(B, 4))
+  torch.testing.assert_close(TR.tracking_reward(**args, params=only), torch.full((B,), 0.02 * 0.5))

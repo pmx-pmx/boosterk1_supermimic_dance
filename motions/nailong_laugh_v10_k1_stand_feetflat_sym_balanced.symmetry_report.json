@@ -1,0 +1,39 @@
+{
+  "input": "../../motions/nailong_laugh_v10_k1_stand_feetflat.npz",
+  "output": "(intermediate, fed to balance_reference.py)",
+  "symmetric_frames_s": [
+    0.0,
+    17.02
+  ],
+  "blend_end_s": 17.32,
+  "source": {
+    "trunk_roll_deg": {
+      "mean": 1.275,
+      "max_abs": 1.691
+    },
+    "leg_mirror_err_max_rad": {
+      "hip_pitch": 0.0757,
+      "hip_roll": 0.1041,
+      "hip_yaw": 0.0701,
+      "knee_pitch": 0.1348,
+      "ankle_pitch": 0.0591,
+      "ankle_roll": 0.0597
+    }
+  },
+  "output_stats": {
+    "trunk_roll_deg": {
+      "mean": 0.0,
+      "max_abs": 0.0
+    },
+    "leg_mirror_err_max_rad": {
+      "hip_pitch": 0.0,
+      "hip_roll": 0.0,
+      "hip_yaw": 0.0,
+      "knee_pitch": 0.0,
+      "ankle_pitch": 0.0,
+      "ankle_roll": 0.0
+    }
+  },
+  "foot_ik_residual_max_m": 0.00021,
+  "feet_moved_by_symmetrization_m": 0.0
+}

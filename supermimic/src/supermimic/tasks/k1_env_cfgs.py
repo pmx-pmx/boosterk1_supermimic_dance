@@ -76,6 +76,12 @@ SM_START_VELOCITY_RANGE: dict[str, tuple[float, float]] = {
   "roll": (-0.15, 0.15), "pitch": (-0.15, 0.15), "yaw": (-0.2, 0.2),
 }
 SM_BASE_COM_X_RANGE: tuple[float, float] = (-0.04, 0.04)  # m, trunk COM offset along x
+# Lateral trunk COM offset: mjlab's +-5 cm (G1-sized) is a quarter of K1's 19 cm stance;
+# the proprio policy cannot see it, so it learns a per-episode side lean / asymmetric
+# stance. +-2 cm.
+SM_BASE_COM_Y_RANGE: tuple[float, float] = (-0.02, 0.02)
+# Side lean: lateral gravity component in the trunk frame vs reference, (weight, std).
+SM_ROOT_ROLL: tuple[float, float] = (0.5, 0.05)  # std 0.05 ~ 3 deg
 
 # Anti-creep. Run 20261208T161220Z (feetflat_robust) tracked the bows by taking a
 # 4-10 cm step forward at every bow peak (feet moved 22-27 cm over the clip, mean
@@ -121,6 +127,16 @@ def feet_spacing_error_exp(env, command_name: str, std: float, body_names: tuple
   return torch.exp(-torch.sum((rob - ref) ** 2, dim=-1) / std**2)
 
 
+def root_roll_error_exp(env, command_name: str, std: float) -> torch.Tensor:
+  """exp(-(lean_robot - lean_ref)^2 / std^2), lean = R[2,1] of the anchor (trunk)."""
+  from mjlab.utils.lab_api.math import matrix_from_quat
+
+  command = env.command_manager.get_term(command_name)
+  ref = matrix_from_quat(command.anchor_quat_w)[:, 2, 1]
+  rob = matrix_from_quat(command.robot_anchor_quat_w)[:, 2, 1]
+  return torch.exp(-((rob - ref) ** 2) / std**2)
+
+
 def feet_slip_norm(env, command_name: str, body_names: tuple[str, ...]) -> torch.Tensor:
   """Mean smoothed norm of the feet xy velocity error vs the reference (m/s)."""
   from supermimic.utils.tracking_reward import feet_slip_error
@@ -162,7 +178,7 @@ def k1_gencoord_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
   if "push_robot" in cfg.events:  # absent in play mode
     cfg.events["push_robot"].params["velocity_range"] = dict(SM_PUSH_VELOCITY_RANGE)
   base_com = cfg.events["base_com"]
-  base_com.params["ranges"] = {**base_com.params["ranges"], 0: SM_BASE_COM_X_RANGE}
+  base_com.params["ranges"] = {**base_com.params["ranges"], 0: SM_BASE_COM_X_RANGE, 1: SM_BASE_COM_Y_RANGE}
   cfg.rewards.pop("self_collisions", None)
   cfg.rewards["joint_limit"].weight = -2.0
   cfg.rewards["motion_global_root_pos"].params["std"] = SM_GLOBAL_ROOT_POS_STD
@@ -171,6 +187,10 @@ def k1_gencoord_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
       func=tracking_mdp.motion_relative_body_linear_velocity_error_exp,
       weight=SM_FEET_LIN_VEL[0],
       params={"command_name": "motion", "std": SM_FEET_LIN_VEL[1], "body_names": FEET_BODIES},
+    )
+  if SM_ROOT_ROLL[0] != 0.0:
+    cfg.rewards["root_roll"] = RewardTermCfg(
+      func=root_roll_error_exp, weight=SM_ROOT_ROLL[0], params={"command_name": "motion", "std": SM_ROOT_ROLL[1]}
     )
   feet = {"command_name": "motion", "body_names": FEET_BODIES}
   if SM_FEET_POS[0] != 0.0:

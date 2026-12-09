@@ -57,6 +57,9 @@ class TrackingRewardParams:
   * ``feet_spacing``: horizontal left-minus-right foot vector vs the reference
     (std m); invariant to the root anchor, keeps stance width and relative
     fore-aft offset (anti feet-inward / stance-rotation creep);
+  * ``root_roll``: lateral component of gravity in the root frame (sin of the
+    side lean, R[2,1]) vs the reference root, own tight std. The full-orientation
+    kernels (std 0.4 rad) hardly see a 2-3 deg side lean.
   * ``feet_slip``: penalty weight on the norm of the horizontal feet velocity
     error (m/s). Unlike a Gaussian kernel it has a constant gradient at small
     errors, so slow sub-cm/s slides that ratchet over a clip are still pushed back.
@@ -75,6 +78,7 @@ class TrackingRewardParams:
   feet_pos: tuple[float, float] = (0.0, 0.05)
   feet_spacing: tuple[float, float] = (0.0, 0.03)
   feet_slip: float = 0.0
+  root_roll: tuple[float, float] = (0.0, 0.05)
 
 
 DEFAULT_TRACKING_REWARD = TrackingRewardParams()
@@ -93,6 +97,7 @@ FEET_POS_TERM = "feet_pos"
 FEET_SPACING_TERM = "feet_spacing"
 FEET_SLIP_TERM = "feet_slip"
 _FEET_KERNEL_TERMS = (FEET_LIN_VEL_TERM, FEET_POS_TERM, FEET_SPACING_TERM)
+ROOT_ROLL_TERM = "root_roll"
 SLIP_EPS = 1e-3  # m/s, smooths the norm at zero
 
 
@@ -109,6 +114,9 @@ def tracking_reward_params_from_env(env) -> TrackingRewardParams:
     kw["action_rate"] = -float(rewards["action_rate_l2"].weight)
   if "joint_limit" in rewards:
     kw["joint_limit"] = -float(rewards["joint_limit"].weight)
+  roll = rewards.get(ROOT_ROLL_TERM)
+  if roll is not None and roll.weight != 0.0:
+    kw["root_roll"] = (float(roll.weight), float(roll.params["std"]))
   feet_idx: tuple[int, ...] | None = None
   for name in (*_FEET_KERNEL_TERMS, FEET_SLIP_TERM):
     term = rewards.get(name)
@@ -187,6 +195,10 @@ def tracking_reward(
     feet = list(p.feet_idx)
     err = torch.sum((pred_lin_vel[..., feet, :] - tgt_lin_vel[..., feet, :]) ** 2, dim=-1)
     terms.append((err.mean(-1), *p.feet_lin_vel))
+  if p.root_roll[0] != 0.0:
+    pred_lean = pred_rot_mat[..., 0, 2, 1]
+    tgt_lean = matrix_from_quat(target_quat[..., 0, :])[..., 2, 1]
+    terms.append(((pred_lean - tgt_lean) ** 2, *p.root_roll))
   feet = list(p.feet_idx)
   if feet and p.feet_pos[0] != 0.0:
     err = torch.sum((pred_pos[..., feet, :] - tgt_pos[..., feet, :]) ** 2, dim=-1)

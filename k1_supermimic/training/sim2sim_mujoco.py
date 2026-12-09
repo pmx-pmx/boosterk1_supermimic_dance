@@ -198,7 +198,10 @@ def main() -> None:
     cam.distance, cam.elevation, cam.azimuth = 2.5, -15, 120
 
   err_j, err_root, drift, fell = [], [], [], None
-  foot_drift, spacing_err, width, rows = [], [], [], []
+  foot_drift, spacing_err, width, rows, lean = [], [], [], [], []
+  leg_pairs = [(names.index(f"left_{j}_joint"), names.index(f"right_{j}_joint"), sg) for j, sg in
+               (("hip_pitch", 1), ("hip_roll", -1), ("hip_yaw", -1), ("knee_pitch", 1), ("ankle_pitch", 1), ("ankle_roll", -1))]
+  mirror_err = []
   for t in range(steps):
     x = np.concatenate([np.concatenate(h) for h in hist] + [goal(t)]).astype(np.float32)[None]
     assert x.shape[1] == n_in, f"obs width {x.shape[1]} != onnx input {n_in}"
@@ -220,11 +223,18 @@ def main() -> None:
     foot_drift.append(np.linalg.norm(fp[:, :2] - fr[:, :2], axis=-1).max())
     spacing_err.append(np.linalg.norm((fp[0, :2] - fp[1, :2]) - (fr[0, :2] - fr[1, :2])))
     width.append((np.linalg.norm(fp[0, :2] - fp[1, :2]), np.linalg.norm(fr[0, :2] - fr[1, :2])))
+    Rt_, Rr_ = data.xmat[trunk].reshape(3, 3), quat_to_mat(rquat[min(t + 1, T - 1)])
+    roll_of = lambda R: np.degrees(np.arctan2(R[2, 1], R[2, 2]))  # noqa: E731
+    lean.append((roll_of(Rt_), roll_of(Rr_)))
+    ql, qr_ = data.qpos[qadr], jp[min(t + 1, T - 1)]
+    mirror_err.append((max(abs(ql[a] - sg * ql[b]) for a, b, sg in leg_pairs),
+                       max(abs(qr_[a] - sg * qr_[b]) for a, b, sg in leg_pairs)))
     if args.csv:
       Rt, Rr = data.xmat[trunk].reshape(3, 3), quat_to_mat(rquat[min(t + 1, T - 1)])
       pitch = lambda R: np.degrees(np.arctan2(-R[2, 0], np.hypot(R[0, 0], R[1, 0])))  # noqa: E731
       rows.append([(t + 1) / 50, int(t + 1 < stance_end), drift[-1], pitch(Rt), pitch(Rr), *fp[0, :2], *fp[1, :2],
-                   *fr[0, :2], *fr[1, :2], width[-1][0], width[-1][1], foot_drift[-1], spacing_err[-1]])
+                   *fr[0, :2], *fr[1, :2], width[-1][0], width[-1][1], foot_drift[-1], spacing_err[-1],
+                   lean[-1][0], lean[-1][1], mirror_err[-1][0], mirror_err[-1][1]])
     g_robot = data.xmat[trunk].reshape(3, 3).T @ np.array([0, 0, -1.0])
     g_ref = quat_to_mat(rquat[min(t + 1, T - 1)]).T @ np.array([0, 0, -1.0])
     if (data.xpos[trunk][2] < args.fall_height or np.linalg.norm(g_robot - g_ref) > args.fall_ori) and fell is None:
@@ -250,15 +260,20 @@ def main() -> None:
              else "SPACING %.3f m > %.3f m" % (max_spacing, args.max_spacing_err) if max_spacing > args.max_spacing_err
              else "END FOOT ERR %.3f m > %.3f m" % (end_foot, args.max_end_foot_err) if end_foot > args.max_end_foot_err
              else "no fall")
+  ln, me = np.array(lean), np.array(mirror_err)
+  st_roll = (f"roll mean {ln[:n_st, 0].mean():+.2f} deg (ref {ln[:n_st, 1].mean():+.2f}), "
+             f"max |roll err| {np.abs(ln[:n_st, 0] - ln[:n_st, 1]).max():.2f} deg, "
+             f"leg mirror err mean {me[:n_st, 0].mean():.3f} rad (ref {me[:n_st, 1].mean():.3f})") if n_st else ""
   st_w = f"{w[:n_st, 0].min():.3f}-{w[:n_st, 0].max():.3f}" if n_st else "-"
   print(f"ran {len(err_j) / 50:.2f}s / {T / 50:.2f}s | mean joint err {np.mean(err_j):.3f} rad | "
         f"mean trunk pos err {np.mean(err_root):.3f} m (max {np.max(err_root):.3f}) | "
         f"max xy drift {max_drift:.3f} m | stance 0-{stance_end / 50:.2f}s: max foot drift {max_foot:.3f} m "
         f"(at {t_foot / 50:.2f}s), max spacing err {max_spacing:.3f} m (at {k / 50:.2f}s), width {st_w} m | "
-        f"end: max foot err {end_foot:.3f} m | {verdict}")
+        f"{st_roll} | end: max foot err {end_foot:.3f} m | {verdict}")
   if args.csv:
     hdr = ("t_s,stance,trunk_xy_drift_m,pitch_deg,ref_pitch_deg,left_x,left_y,right_x,right_y,"
-           "ref_left_x,ref_left_y,ref_right_x,ref_right_y,width_m,ref_width_m,foot_drift_m,spacing_err_m")
+           "ref_left_x,ref_left_y,ref_right_x,ref_right_y,width_m,ref_width_m,foot_drift_m,spacing_err_m,"
+           "roll_deg,ref_roll_deg,leg_mirror_err_rad,ref_leg_mirror_err_rad")
     np.savetxt(args.csv, np.array(rows), delimiter=",", header=hdr, comments="", fmt="%.5f")
     print("csv ->", args.csv)
   if frames:

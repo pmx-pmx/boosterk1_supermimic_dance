@@ -84,3 +84,33 @@ bow and fixed feet cannot both happen. The policies chose to step forward
 Defaults: `MOTION_FILE=.../nailong_laugh_v10_k1_stand_feetflat_balanced.npz`,
 `RUN_NAME=k1_nailong_laugh_v10_balanced`. Copy the npz to
 `/home/cx/k1_supermimic_ws/motions/`.
+
+### Roll lean / left-right symmetry (sym_balanced)
+
+The retargeted legs were not mirror images, while the arms are exact mirrors (error
+< 0.01 rad). In the source, left hip yaw goes up to 0.49 rad and left hip roll to
+0.30 rad, with the right side near 0. After feet-flat, the trunk still leaned
+1.1-1.7 deg in roll and the pelvis sat 6-8 mm off the feet midline for the whole dance.
+The orientation kernels (std 0.4 rad) cost only ~2 % for a 3 deg lean, so the policy
+copied the lean and never corrected it.
+
+- `retarget/symmetrize_reference.py` (run on the feet-flat file, before
+  `balance_reference.py`). Up to the final step it sets trunk roll to 0, centres the
+  pelvis on the feet midline, places the feet symmetrically and re-solves the legs
+  from mirror-averaged joints, with mirrored IK bounds. Leg mirror error goes from
+  up to 0.135 rad to 0, trunk roll from 1.7 deg to 0, foot IK residual 0.2 mm.
+  It blends back to the input over 0.3 s before the final step.
+- Result: `motions/nailong_laugh_v10_k1_stand_feetflat_sym_balanced.npz`. ZMP stays at
+  10-85 % of the foot. This is the new default motion; run name
+  `k1_nailong_laugh_v10_sym_balanced`.
+- New reward `root_roll` (WM + env): weight 0.5, std 0.05. It compares the lateral
+  gravity component in the trunk frame with the reference (std 0.05 is about 3 deg).
+- Lateral trunk COM randomization: +-5 cm -> +-2 cm. The proprio policy cannot see
+  it, and at +-5 cm it learns a per-episode side lean.
+- sim2sim now prints the mean trunk roll against the reference, the max roll error and
+  the leg mirror error for the stance phase. These are also columns in the CSV.
+
+Rebuild the motion:
+`python symmetrize_reference.py --input motions/nailong_laugh_v10_k1_stand_feetflat.npz --robot_xml <xml> --output /tmp/sym.npz`
+then
+`python balance_reference.py --input /tmp/sym.npz --robot_xml <xml> --output motions/nailong_laugh_v10_k1_stand_feetflat_sym_balanced.npz --passes 12`.
