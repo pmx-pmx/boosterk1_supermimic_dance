@@ -1,0 +1,141 @@
+{
+  "created_utc": "2026-12-09T07:01:18+00:00",
+  "simulator": "MuJoCo 3.3.3",
+  "python": "3.11.15",
+  "torch": "2.7.0+cu128",
+  "task": "k1_backflip",
+  "torque_speed_curve": true,
+  "policy_model": "/mnt/data/cx_supermimic_k1/recordings/k1-backflip/2026-12-07_14-29-23_20261207T062911Z_softlanding/20261209T065845.297904Z/isaac/exported/policy.pt",
+  "policy_model_sha256": "4f4aa53d330ce8cd8012fc6196156a578aa199f52e6917c673282423b40d9bae",
+  "motion_file": "/home/cx/k1_backflip/deps/booster_deploy/tasks/beyond_mimic/../../../booster_assets/motions/K1/k1_backflip_full_vlim_hold.npz",
+  "motion_sha256": "0fc9da99f0ac7af6b249859c96e8de31449054ed2ef1d4af80a1241f310309ac",
+  "policy_dt_s": 0.02,
+  "physics_dt_s": 0.005,
+  "decimation": 4,
+  "evaluation_protocol": {
+    "episodes": 1,
+    "profiles": [
+      {
+        "name": "baseline",
+        "seed": 202612030,
+        "roll_deg": 0.0,
+        "pitch_deg": 0.0,
+        "joint_pos_std_rad": 0.0,
+        "joint_vel_std_rad_s": 0.0,
+        "base_lin_vel_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "base_ang_vel_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "push_time_s": null,
+        "push_delta_velocity_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "success_definition": "completed the full motion without safety stop or non-finite state, final trunk upright dot > 0.8, final height above threshold, and absolute pitch-rotation error < 45.0 degrees"
+  },
+  "aggregate": {
+    "successes": 1,
+    "success_rate": 1.0,
+    "completion_rate": 1.0,
+    "final_upright_rate": 1.0,
+    "mean_rotation_error_deg": 6.247730893017831,
+    "max_rotation_error_deg": 6.247730893017831,
+    "mean_final_height_m": 0.5482669399188548,
+    "mean_anchor_position_error_m": 0.1124562598528194,
+    "mean_anchor_orientation_error_rad": 0.12584866020460464,
+    "mean_joint_position_error_rad": 0.12919424812133423,
+    "worst_peak_joint_velocity_over_limit": 1.2994657417571398,
+    "worst_peak_torque_over_limit": 1.0,
+    "worst_peak_ground_contact_force_body_weights": 23.462572704767183,
+    "worst_peak_foot_contact_force_body_weights": 23.462572704767183,
+    "worst_peak_20ms_average_ground_contact_force_body_weights": 10.652703036437646,
+    "worst_peak_20ms_average_foot_contact_force_body_weights": 10.652703036437646
+  },
+  "episodes": [
+    {
+      "episode": 1,
+      "profile": {
+        "name": "baseline",
+        "seed": 202612030,
+        "roll_deg": 0.0,
+        "pitch_deg": 0.0,
+        "joint_pos_std_rad": 0.0,
+        "joint_vel_std_rad_s": 0.0,
+        "base_lin_vel_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "base_ang_vel_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "push_time_s": null,
+        "push_delta_velocity_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "success": true,
+      "completed_motion": true,
+      "stopped_early": false,
+      "finite": true,
+      "steps_completed": 344,
+      "expected_steps": 344,
+      "duration_s": 6.88,
+      "reference_rotation_deg": -358.2368606142445,
+      "achieved_rotation_deg": -351.9891297212267,
+      "rotation_error_deg": 6.247730893017831,
+      "rotation_tolerance_deg": 45.0,
+      "final_upright": true,
+      "final_upright_dot": 0.9997351081470598,
+      "standing_height_passed": true,
+      "standing_height_threshold_m": 0.41050122678279877,
+      "initial_height_m": 0.57,
+      "minimum_height_m": 0.3489982947964988,
+      "maximum_height_m": 0.6690473896168261,
+      "final_height_m": 0.5482669399188548,
+      "final_xy_displacement_m": 0.20635450494270846,
+      "mean_anchor_position_error_m": 0.1124562598528194,
+      "mean_anchor_orientation_error_rad": 0.12584866020460464,
+      "mean_joint_position_error_rad": 0.12919424812133423,
+      "peak_joint_velocity_over_limit": 1.2994657417571398,
+      "peak_joint_velocity_over_limit_time_s": 2.935,
+      "peak_joint_velocity_over_limit_joint": "left_ankle_roll_joint",
+      "peak_torque_over_limit": 1.0,
+      "peak_torque_over_limit_time_s": 2.405,
+      "peak_torque_over_limit_joint": "left_hip_roll_joint",
+      "max_joint_limit_violation_rad": 0.07370112288603331,
+      "max_joint_limit_violation_joint": "left_ankle_pitch_joint",
+      "max_joint_limit_violation_side": "upper",
+      "max_joint_limit_violation_time_s": 2.52,
+      "torque_speed_curve": true,
+      "peak_ground_contact_force_N": 4526.480706705243,
+      "peak_ground_contact_force_body_weights": 23.462572704767183,
+      "peak_ground_contact_force_time_s": 2.94,
+      "peak_foot_contact_force_N": 4526.480706705243,
+      "peak_foot_contact_force_body_weights": 23.462572704767183,
+      "peak_foot_contact_force_time_s": 2.94,
+      "peak_20ms_average_ground_contact_force_N": 2055.1563281420567,
+      "peak_20ms_average_ground_contact_force_body_weights": 10.652703036437646,
+      "peak_20ms_average_ground_contact_force_time_s": 2.94,
+      "peak_20ms_average_foot_contact_force_N": 2055.1563281420567,
+      "peak_20ms_average_foot_contact_force_body_weights": 10.652703036437646,
+      "peak_20ms_average_foot_contact_force_time_s": 2.94,
+      "push_applied": false,
+      "video": "/mnt/data/cx_supermimic_k1/recordings/k1-backflip/2026-12-07_14-29-23_20261207T062911Z_softlanding/20261209T065845.297904Z/mujoco/episodes/episode_01_baseline.mp4"
+    }
+  ],
+  "combined_video": "/mnt/data/cx_supermimic_k1/recordings/k1-backflip/2026-12-07_14-29-23_20261207T062911Z_softlanding/20261209T065845.297904Z/mujoco/episodes/k1_backflip_sim2sim_all_episodes.mp4"
+}

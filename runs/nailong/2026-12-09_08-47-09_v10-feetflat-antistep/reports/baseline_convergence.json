@@ -1,0 +1,24 @@
+{
+  "Metrics/motion/error_anchor_pos": {
+    "converged_iteration": 10080,
+    "final_value": 0.13891513428464533,
+    "start_value": 0.27572175085544587,
+    "range": 0.6802606454491615,
+    "tail_slope_per_1k_iter": -0.010763416192257205,
+    "tail_drift": -0.021419198222591838,
+    "still_moving": false,
+    "last_iteration": 19990,
+    "points": 2000
+  },
+  "Train/mean_reward": {
+    "converged_iteration": 7880,
+    "final_value": 46.390194259960325,
+    "start_value": 1.2254806850497113,
+    "range": 45.73835817031223,
+    "tail_slope_per_1k_iter": 0.06626638906682386,
+    "tail_drift": 0.13120745035231124,
+    "still_moving": false,
+    "last_iteration": 19990,
+    "points": 1998
+  }
+}

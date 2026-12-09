@@ -9,8 +9,13 @@ Edits (kinematics, inertias and joint ranges are untouched):
   * drop skybox / ground plane / lights (mjlab adds its own terrain)
   * drop <actuator> (mjlab adds BuiltinPositionActuators from the robot cfg)
   * name every geom: visual ones "<body>_visual<k>", collision ones
-    "<body>_collision<k>", feet boxes "left_foot_collision" / "right_foot_collision"
+    "<body>_collision<k>", feet "left_foot_collision" / "right_foot_collision"
     (mjlab's CollisionCfg / foot-friction DR select geoms by regex on names)
+  * feet: the official file collides with a stand-in box (0.18 x 0.07 x 0.036 m).
+    It is replaced by the original foot mesh (Left_Foot.STL / Right_Foot.STL, the
+    collision geom that is commented out in the official file). MuJoCo collides a
+    mesh through its convex hull; maxhullvert caps the hull size so the GPU
+    narrow phase stays cheap (the shoe sole is flat, so the hull keeps its shape).
   * IMU sensors with mjlab's names on the existing "imu" site:
     imu_ang_vel (gyro), imu_lin_vel (velocimeter), imu_lin_acc, imu_upvector
   * <contact><exclude> for every body pair two joints apart (links sharing a joint
@@ -26,6 +31,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 FOOT_BODIES = {"left_ankle_roll_link": "left_foot_collision", "right_ankle_roll_link": "right_foot_collision"}
+FOOT_MESH_MAXHULLVERT = "256"  # 64 loses the heel (robot tips forward); 256 ~ full hull
 
 
 def main(src: str, dst: str) -> None:
@@ -41,6 +47,7 @@ def main(src: str, dst: str) -> None:
   for el in list(asset):
     if el.tag in ("texture", "material"):
       asset.remove(el)
+  foot_meshes = {}
 
   wb = root.find("worldbody")
   for el in list(wb):
@@ -60,13 +67,26 @@ def main(src: str, dst: str) -> None:
         n_vis += 1
         continue
       if bname in FOOT_BODIES and g.get("type") == "box":
-        g.set("name", FOOT_BODIES[bname])
-      else:
-        g.set("name", f"{bname}_collision{k_col}")
-        k_col += 1
+        body.remove(g)  # stand-in box -> original foot mesh (added below)
+        foot_meshes[bname] = None
+        continue
+      g.set("name", f"{bname}_collision{k_col}")
+      k_col += 1
       if g.get("rgba", "").endswith(" 0.0"):
         g.set("rgba", g.get("rgba")[:-3] + "0.3")  # make hidden collision boxes visible
       n_col += 1
+    if bname in FOOT_BODIES:
+      vis = [g for g in body.findall("geom") if g.get("type") == "mesh" and g.get("contype") == "0"]
+      assert len(vis) == 1, f"{bname}: expected one foot visual mesh"
+      mesh = vis[0].get("mesh")
+      ET.SubElement(body, "geom", type="mesh", mesh=mesh, rgba="0.75294 0.75294 0.75294 0.3",
+                    name=FOOT_BODIES[bname])
+      foot_meshes[bname] = mesh
+      n_col += 1
+  assert set(foot_meshes) == set(FOOT_BODIES), foot_meshes
+  for el in asset.findall("mesh"):
+    if el.get("name") in foot_meshes.values():
+      el.set("maxhullvert", FOOT_MESH_MAXHULLVERT)
 
   # bodies two joints apart -> exclude (joint housings)
   parent = {}

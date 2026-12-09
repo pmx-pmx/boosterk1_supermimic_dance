@@ -1,0 +1,24 @@
+["/mnt/data/cx/k1_backflip/venv/bin/python", "/mnt/data/cx_supermimic_k1/tools/record_backflip_mujoco.py", "--evaluator", "/home/cx/k1_backflip/project/k1_backflip_train/scripts/mujoco_backflip_eval.py", "--policy", "/mnt/data/cx_supermimic_k1/recordings/k1-backflip/2026-12-07_14-29-23_20261207T062911Z_softlanding/20261209T065845.297904Z/isaac/exported/policy.pt", "--motion", "/home/cx/k1_backflip/deps/booster_assets/motions/K1/k1_backflip_full_vlim_hold.npz", "--output-dir", "/mnt/data/cx_supermimic_k1/recordings/k1-backflip/2026-12-07_14-29-23_20261207T062911Z_softlanding/20261209T065845.297904Z/mujoco/episodes", "--episodes", "1", "--width", "640", "--height", "360", "--video-fps", "50", "--torque-speed-curve"]
+[sim2sim] output: /mnt/data/cx_supermimic_k1/recordings/k1-backflip/2026-12-07_14-29-23_20261207T062911Z_softlanding/20261209T065845.297904Z/mujoco/episodes
+[sim2sim] episode 1/1: baseline
+[sim2sim] episode=1 success=True rotation=-351.99deg error=6.25deg final_height=0.548m
+{
+  "successes": 1,
+  "success_rate": 1.0,
+  "completion_rate": 1.0,
+  "final_upright_rate": 1.0,
+  "mean_rotation_error_deg": 6.247730893017831,
+  "max_rotation_error_deg": 6.247730893017831,
+  "mean_final_height_m": 0.5482669399188548,
+  "mean_anchor_position_error_m": 0.1124562598528194,
+  "mean_anchor_orientation_error_rad": 0.12584866020460464,
+  "mean_joint_position_error_rad": 0.12919424812133423,
+  "worst_peak_joint_velocity_over_limit": 1.2994657417571398,
+  "worst_peak_torque_over_limit": 1.0,
+  "worst_peak_ground_contact_force_body_weights": 23.462572704767183,
+  "worst_peak_foot_contact_force_body_weights": 23.462572704767183,
+  "worst_peak_20ms_average_ground_contact_force_body_weights": 10.652703036437646,
+  "worst_peak_20ms_average_foot_contact_force_body_weights": 10.652703036437646
+}
+[sim2sim] summary: /mnt/data/cx_supermimic_k1/recordings/k1-backflip/2026-12-07_14-29-23_20261207T062911Z_softlanding/20261209T065845.297904Z/mujoco/episodes/summary.json
+[sim2sim] combined video: /mnt/data/cx_supermimic_k1/recordings/k1-backflip/2026-12-07_14-29-23_20261207T062911Z_softlanding/20261209T065845.297904Z/mujoco/episodes/k1_backflip_sim2sim_all_episodes.mp4

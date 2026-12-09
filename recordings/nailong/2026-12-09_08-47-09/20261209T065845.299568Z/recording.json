@@ -1,0 +1,119 @@
+{
+  "created_utc": "20261209T065845.299568Z",
+  "run_dir": "/mnt/data/cx_supermimic_k1/supermimic/logs/SuperMimic-GenCoord-K1/2026-12-09_08-47-09",
+  "profile": "/mnt/data/cx_supermimic_k1/tools/video_profiles/nailong.json",
+  "profile_settings": {
+    "mjlab": {
+      "task": "SuperMimic-GenCoord-K1",
+      "device": "cuda:0",
+      "width": 1280,
+      "height": 720,
+      "fps": 25
+    },
+    "mujoco": {
+      "driver": "supermimic",
+      "play": "k1_supermimic/training/sim2sim_mujoco.py",
+      "xml": "mjlab_research/src/mjlab/asset_zoo/robots/booster_k1/xmls/k1_22dof_mjlab.xml",
+      "options": [
+        "--delay_steps",
+        "4",
+        "--max_drift",
+        "0.20",
+        "--max_foot_drift",
+        "0.05",
+        "--max_spacing_err",
+        "0.03"
+      ]
+    }
+  },
+  "backends": {
+    "mjlab": {
+      "status": "recorded",
+      "task": "SuperMimic-GenCoord-K1",
+      "inputs": {
+        "actor": {
+          "path": "/mnt/data/cx_supermimic_k1/supermimic/logs/SuperMimic-GenCoord-K1/2026-12-09_08-47-09/actor.pt",
+          "sha256": "560ce8dd477ebb241bec23654409818464bd8ea552fa7cba4e1a309511262b0c",
+          "bytes": 43563853
+        },
+        "world_model": {
+          "path": "/mnt/data/cx_supermimic_k1/supermimic/logs/SuperMimic-GenCoord-K1/2026-12-09_08-47-09/world_model.pt",
+          "sha256": "377dff950f697fa4b3432de681294705cde50c0f61780e05e352ea4570416e75",
+          "bytes": 34703253
+        },
+        "motion": {
+          "path": "/mnt/data/cx_supermimic_k1/motions/nailong_laugh_v10_k1_stand_feetflat.npz",
+          "sha256": "3784442c34802cb4a79550741511dc2ab3f8b19e4de6bbdd79403e4a4acd0a04",
+          "bytes": 249156
+        },
+        "config": {
+          "path": "/mnt/data/cx_supermimic_k1/recordings/nailong/2026-12-09_08-47-09/20261209T065845.299568Z/mjlab/config.json",
+          "sha256": "96b0d81b2ecba03d9a99b1a9bd3252e8c5f48d7eab5fae63230ef30bf9c22511",
+          "bytes": 48764
+        }
+      },
+      "wandb_source": "/mnt/data/cx_supermimic_k1/supermimic/wandb/offline-run-20261209_084709-zl5f0ca0/run-zl5f0ca0.wandb",
+      "returncode": 0,
+      "rollout": {
+        "simulator": "mjlab (MuJoCo Warp)",
+        "play_configuration": true,
+        "seed": 0,
+        "steps": 1072,
+        "requested_steps": 1072,
+        "simulated_seconds": 21.44,
+        "reference_frames": 1073,
+        "final_reference_frame": 1072,
+        "completed_full_motion": true,
+        "termination": [],
+        "min_trunk_height_m": 0.48112690448760986,
+        "video_frames": 537,
+        "video_fps": 25
+      },
+      "videos": [
+        {
+          "path": "mjlab/mjlab.mp4",
+          "bytes": 1889652,
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "25/1",
+          "duration": "21.480000",
+          "nb_frames": "537"
+        }
+      ]
+    },
+    "mujoco": {
+      "status": "recorded",
+      "inputs": {
+        "policy": {
+          "path": "/mnt/data/cx_supermimic_k1/supermimic/logs/SuperMimic-GenCoord-K1/2026-12-09_08-47-09/policy_motion.onnx",
+          "sha256": "348de0822409ee0b26b839b2857ba16741a8441663e75d5746c99332c335d14c",
+          "bytes": 33318551
+        },
+        "motion": {
+          "path": "/mnt/data/cx_supermimic_k1/motions/nailong_laugh_v10_k1_stand_feetflat.npz",
+          "sha256": "3784442c34802cb4a79550741511dc2ab3f8b19e4de6bbdd79403e4a4acd0a04",
+          "bytes": 249156
+        },
+        "xml": {
+          "path": "/mnt/data/cx_supermimic_k1/mjlab_research/src/mjlab/asset_zoo/robots/booster_k1/xmls/k1_22dof_mjlab.xml",
+          "sha256": "5f46e77116d4d2d4c314fbe717151ba3db43edb259e7ca11b35de77e16ae6184",
+          "bytes": 19135
+        }
+      },
+      "returncode": 0,
+      "evaluation": "ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.053 m (max 0.105) | max xy drift 0.104 m | max foot drift 0.121 m | max spacing err 0.172 m (width 0.125 vs ref 0.297 at 17.38s) | FOOT DRIFT 0.121 m > 0.050 m",
+      "verdict": "FOOT DRIFT 0.121 m > 0.050 m",
+      "videos": [
+        {
+          "path": "mujoco/mujoco.mp4",
+          "bytes": 397823,
+          "width": 640,
+          "height": 480,
+          "avg_frame_rate": "25/1",
+          "duration": "21.480000",
+          "nb_frames": "537"
+        }
+      ]
+    }
+  }
+}

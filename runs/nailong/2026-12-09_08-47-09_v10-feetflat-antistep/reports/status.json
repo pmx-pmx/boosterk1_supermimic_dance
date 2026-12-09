@@ -1,0 +1,385 @@
+{
+  "run_name": "k1_nailong_laugh_v10_feetflat_antistep_10000",
+  "phase": "complete",
+  "train_log": "/home/cx/k1_supermimic_ws/runlogs/k1_nailong_laugh_v10_feetflat_antistep_10000_20261209T004640Z.log",
+  "job_dir": "/mnt/data/cx_supermimic_k1/runlogs/antistep_jobs/20261209T004640Z",
+  "code_commit": "24f07593fa090fec1cc7d997c0cd4d1b66faf9f2",
+  "gpu": 0,
+  "num_envs": 4096,
+  "max_iterations": 10000,
+  "save_interval": 1111,
+  "started_utc": "2026-12-09T00:46:42.626324+00:00",
+  "pid": 1380031,
+  "train_exit": 0,
+  "training_finished_utc": "2026-12-09T01:32:44.046987+00:00",
+  "checkpoint_directory": "/home/cx/k1_supermimic_ws/supermimic/logs/SuperMimic-GenCoord-K1/2026-12-09_08-47-09",
+  "last_checkpoint_index": 9999,
+  "convergence": {
+    "source": "/home/cx/k1_supermimic_ws/supermimic/wandb/offline-run-20261209_084709-zl5f0ca0/run-zl5f0ca0.wandb",
+    "metrics": {
+      "Episode_Reward/feet_lin_vel": {
+        "converged_iteration": 5980,
+        "final_value": 0.6622195963144303,
+        "start_value": 0.0072923616061598305,
+        "range": 0.6769848462452501,
+        "tail_slope_per_1k_iter": 0.013981435017796211,
+        "tail_drift": 0.01384162066761825,
+        "still_moving": false,
+        "last_iteration": 9990,
+        "points": 1000
+      },
+      "Metrics/motion/error_anchor_pos": {
+        "converged_iteration": 4370,
+        "final_value": 0.19783767234981064,
+        "start_value": 0.26834911137819295,
+        "range": 0.5318369486927986,
+        "tail_slope_per_1k_iter": -0.014447774974176056,
+        "tail_drift": -0.014303297224434295,
+        "still_moving": false,
+        "last_iteration": 9990,
+        "points": 1000
+      },
+      "Train/mean_reward": {
+        "converged_iteration": 5240,
+        "final_value": 52.428122637920026,
+        "start_value": 1.1370316573321817,
+        "range": 51.57016559404563,
+        "tail_slope_per_1k_iter": 0.34269524469085944,
+        "tail_drift": 0.3358413397970422,
+        "still_moving": false,
+        "last_iteration": 9990,
+        "points": 998
+      }
+    }
+  },
+  "replay": {
+    "inputs": {
+      "actor": {
+        "path": "/home/cx/k1_supermimic_ws/supermimic/logs/SuperMimic-GenCoord-K1/2026-12-09_08-47-09/actor.pt",
+        "sha256": "560ce8dd477ebb241bec23654409818464bd8ea552fa7cba4e1a309511262b0c"
+      },
+      "motion": {
+        "path": "/home/cx/k1_supermimic_ws/motions/nailong_laugh_v10_k1_stand_feetflat.npz",
+        "sha256": "3784442c34802cb4a79550741511dc2ab3f8b19e4de6bbdd79403e4a4acd0a04"
+      }
+    },
+    "checkpoint_iteration": 9999,
+    "mode": "MuJoCo-Warp play configuration, fixed camera, seed 0, no random external pushes",
+    "delay_ms": 20.0,
+    "foot_friction": {
+      "left": 1.0,
+      "right": 1.0
+    },
+    "reference_frames": 1073,
+    "reference_seconds": 21.46,
+    "video_frames": 537,
+    "video_seconds": 21.48,
+    "first_fall_threshold_crossing": null,
+    "maximum_nonfoot_ground_load_n": 0.0,
+    "whole_clip": {
+      "samples": 1073,
+      "trunk_height_min_m": 0.48459115624427795,
+      "peak_policy_pitch": 60.73759078979492,
+      "peak_policy_pitch_time_s": 14.82,
+      "peak_reference_pitch": 63.29975983475691,
+      "feet": {
+        "left": {
+          "loaded_samples": 1069,
+          "center_net_displacement_cm": 13.88102135723687,
+          "center_max_displacement_cm": 13.88102135723687,
+          "loaded_slip_median_cm_s": 0.45841762107109485,
+          "loaded_slip_p95_cm_s": 0.9318805472500474
+        },
+        "right": {
+          "loaded_samples": 1071,
+          "center_net_displacement_cm": 2.9946466589821203,
+          "center_max_displacement_cm": 7.003751882994195,
+          "loaded_slip_median_cm_s": 0.4757639951182798,
+          "loaded_slip_p95_cm_s": 1.3714221844581032
+        }
+      }
+    },
+    "first_2s": {
+      "samples": 101,
+      "trunk_height_min_m": 0.5460363626480103,
+      "peak_policy_pitch": 2.110337495803833,
+      "peak_policy_pitch_time_s": 0.08,
+      "peak_reference_pitch": 2.2106354002143243,
+      "feet": {
+        "left": {
+          "loaded_samples": 101,
+          "center_net_displacement_cm": 0.560335048460114,
+          "center_max_displacement_cm": 0.5628681933881281,
+          "loaded_slip_median_cm_s": 0.3311923486496105,
+          "loaded_slip_p95_cm_s": 0.5346471449914859
+        },
+        "right": {
+          "loaded_samples": 101,
+          "center_net_displacement_cm": 0.26118294770855843,
+          "center_max_displacement_cm": 0.3273136771116859,
+          "loaded_slip_median_cm_s": 0.21206191244610365,
+          "loaded_slip_p95_cm_s": 0.4756253870774931
+        }
+      }
+    },
+    "first_bow_2_8_to_4_5s": {
+      "samples": 86,
+      "trunk_height_min_m": 0.4919595420360565,
+      "peak_policy_pitch": 60.51992416381836,
+      "peak_policy_pitch_time_s": 3.64,
+      "peak_reference_pitch": 63.271965272356425,
+      "feet": {
+        "left": {
+          "loaded_samples": 86,
+          "center_net_displacement_cm": 1.0308260661591244,
+          "center_max_displacement_cm": 1.0308260661591244,
+          "loaded_slip_median_cm_s": 0.7104710132769289,
+          "loaded_slip_p95_cm_s": 1.0667915922571325
+        },
+        "right": {
+          "loaded_samples": 86,
+          "center_net_displacement_cm": 1.3676201922234998,
+          "center_max_displacement_cm": 1.3676201922234998,
+          "loaded_slip_median_cm_s": 0.7542619476841446,
+          "loaded_slip_p95_cm_s": 1.2363582084560139
+        }
+      }
+    }
+  },
+  "baseline_sweep": {
+    "checkpoint": "/home/cx/k1_supermimic_ws/supermimic/logs/SuperMimic-GenCoord-K1/2026-12-09_00-12-45/policy_motion.onnx",
+    "exit": 1,
+    "counts": {
+      "pass": 6,
+      "drift": 9,
+      "fall": 0
+    },
+    "cases": [
+      {
+        "delay_steps": 0,
+        "gain": 0.9,
+        "result": "pass",
+        "max_xy_drift_m": 0.177,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.052 rad | mean trunk pos err 0.075 m (max 0.177) | max xy drift 0.177 m | no fall"
+      },
+      {
+        "delay_steps": 0,
+        "gain": 1.0,
+        "result": "pass",
+        "max_xy_drift_m": 0.124,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.052 rad | mean trunk pos err 0.046 m (max 0.124) | max xy drift 0.124 m | no fall"
+      },
+      {
+        "delay_steps": 0,
+        "gain": 1.1,
+        "result": "pass",
+        "max_xy_drift_m": 0.091,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.051 rad | mean trunk pos err 0.036 m (max 0.092) | max xy drift 0.091 m | no fall"
+      },
+      {
+        "delay_steps": 2,
+        "gain": 0.9,
+        "result": "pass",
+        "max_xy_drift_m": 0.159,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.051 rad | mean trunk pos err 0.094 m (max 0.159) | max xy drift 0.159 m | no fall"
+      },
+      {
+        "delay_steps": 2,
+        "gain": 1.0,
+        "result": "drift",
+        "max_xy_drift_m": 0.23,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.050 rad | mean trunk pos err 0.102 m (max 0.230) | max xy drift 0.230 m | DRIFT 0.23 m > 0.20 m"
+      },
+      {
+        "delay_steps": 2,
+        "gain": 1.1,
+        "result": "pass",
+        "max_xy_drift_m": 0.088,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.052 rad | mean trunk pos err 0.031 m (max 0.088) | max xy drift 0.088 m | no fall"
+      },
+      {
+        "delay_steps": 4,
+        "gain": 0.9,
+        "result": "drift",
+        "max_xy_drift_m": 0.215,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.052 rad | mean trunk pos err 0.118 m (max 0.215) | max xy drift 0.215 m | DRIFT 0.21 m > 0.20 m"
+      },
+      {
+        "delay_steps": 4,
+        "gain": 1.0,
+        "result": "pass",
+        "max_xy_drift_m": 0.16,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.051 rad | mean trunk pos err 0.078 m (max 0.160) | max xy drift 0.160 m | no fall"
+      },
+      {
+        "delay_steps": 4,
+        "gain": 1.1,
+        "result": "drift",
+        "max_xy_drift_m": 0.22,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.053 rad | mean trunk pos err 0.084 m (max 0.220) | max xy drift 0.220 m | DRIFT 0.22 m > 0.20 m"
+      },
+      {
+        "delay_steps": 6,
+        "gain": 0.9,
+        "result": "drift",
+        "max_xy_drift_m": 0.339,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.054 rad | mean trunk pos err 0.172 m (max 0.342) | max xy drift 0.339 m | DRIFT 0.34 m > 0.20 m"
+      },
+      {
+        "delay_steps": 6,
+        "gain": 1.0,
+        "result": "drift",
+        "max_xy_drift_m": 0.217,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.052 rad | mean trunk pos err 0.110 m (max 0.217) | max xy drift 0.217 m | DRIFT 0.22 m > 0.20 m"
+      },
+      {
+        "delay_steps": 6,
+        "gain": 1.1,
+        "result": "drift",
+        "max_xy_drift_m": 0.241,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.053 rad | mean trunk pos err 0.125 m (max 0.241) | max xy drift 0.241 m | DRIFT 0.24 m > 0.20 m"
+      },
+      {
+        "delay_steps": 8,
+        "gain": 0.9,
+        "result": "drift",
+        "max_xy_drift_m": 0.426,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.057 rad | mean trunk pos err 0.207 m (max 0.426) | max xy drift 0.426 m | DRIFT 0.43 m > 0.20 m"
+      },
+      {
+        "delay_steps": 8,
+        "gain": 1.0,
+        "result": "drift",
+        "max_xy_drift_m": 0.283,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.053 rad | mean trunk pos err 0.148 m (max 0.287) | max xy drift 0.283 m | DRIFT 0.28 m > 0.20 m"
+      },
+      {
+        "delay_steps": 8,
+        "gain": 1.1,
+        "result": "drift",
+        "max_xy_drift_m": 0.263,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.054 rad | mean trunk pos err 0.151 m (max 0.265) | max xy drift 0.263 m | DRIFT 0.26 m > 0.20 m"
+      }
+    ],
+    "finished_utc": "2026-12-09T00:47:04.928640+00:00"
+  },
+  "new_sweep": {
+    "checkpoint": "/home/cx/k1_supermimic_ws/supermimic/logs/SuperMimic-GenCoord-K1/2026-12-09_08-47-09/policy_motion.onnx",
+    "exit": 0,
+    "counts": {
+      "pass": 15,
+      "drift": 0,
+      "fall": 0
+    },
+    "cases": [
+      {
+        "delay_steps": 0,
+        "gain": 0.9,
+        "result": "pass",
+        "max_xy_drift_m": 0.105,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.077 rad | mean trunk pos err 0.053 m (max 0.106) | max xy drift 0.105 m | no fall"
+      },
+      {
+        "delay_steps": 0,
+        "gain": 1.0,
+        "result": "pass",
+        "max_xy_drift_m": 0.108,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.077 rad | mean trunk pos err 0.050 m (max 0.109) | max xy drift 0.108 m | no fall"
+      },
+      {
+        "delay_steps": 0,
+        "gain": 1.1,
+        "result": "pass",
+        "max_xy_drift_m": 0.11,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.079 rad | mean trunk pos err 0.052 m (max 0.111) | max xy drift 0.110 m | no fall"
+      },
+      {
+        "delay_steps": 2,
+        "gain": 0.9,
+        "result": "pass",
+        "max_xy_drift_m": 0.1,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.077 rad | mean trunk pos err 0.051 m (max 0.101) | max xy drift 0.100 m | no fall"
+      },
+      {
+        "delay_steps": 2,
+        "gain": 1.0,
+        "result": "pass",
+        "max_xy_drift_m": 0.104,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.076 rad | mean trunk pos err 0.049 m (max 0.105) | max xy drift 0.104 m | no fall"
+      },
+      {
+        "delay_steps": 2,
+        "gain": 1.1,
+        "result": "pass",
+        "max_xy_drift_m": 0.106,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.050 m (max 0.107) | max xy drift 0.106 m | no fall"
+      },
+      {
+        "delay_steps": 4,
+        "gain": 0.9,
+        "result": "pass",
+        "max_xy_drift_m": 0.099,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.077 rad | mean trunk pos err 0.051 m (max 0.100) | max xy drift 0.099 m | no fall"
+      },
+      {
+        "delay_steps": 4,
+        "gain": 1.0,
+        "result": "pass",
+        "max_xy_drift_m": 0.104,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.053 m (max 0.105) | max xy drift 0.104 m | no fall"
+      },
+      {
+        "delay_steps": 4,
+        "gain": 1.1,
+        "result": "pass",
+        "max_xy_drift_m": 0.143,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.068 m (max 0.143) | max xy drift 0.143 m | no fall"
+      },
+      {
+        "delay_steps": 6,
+        "gain": 0.9,
+        "result": "pass",
+        "max_xy_drift_m": 0.101,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.055 m (max 0.102) | max xy drift 0.101 m | no fall"
+      },
+      {
+        "delay_steps": 6,
+        "gain": 1.0,
+        "result": "pass",
+        "max_xy_drift_m": 0.098,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.077 rad | mean trunk pos err 0.050 m (max 0.100) | max xy drift 0.098 m | no fall"
+      },
+      {
+        "delay_steps": 6,
+        "gain": 1.1,
+        "result": "pass",
+        "max_xy_drift_m": 0.128,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.065 m (max 0.128) | max xy drift 0.128 m | no fall"
+      },
+      {
+        "delay_steps": 8,
+        "gain": 0.9,
+        "result": "pass",
+        "max_xy_drift_m": 0.099,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.054 m (max 0.101) | max xy drift 0.099 m | no fall"
+      },
+      {
+        "delay_steps": 8,
+        "gain": 1.0,
+        "result": "pass",
+        "max_xy_drift_m": 0.135,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.077 rad | mean trunk pos err 0.068 m (max 0.135) | max xy drift 0.135 m | no fall"
+      },
+      {
+        "delay_steps": 8,
+        "gain": 1.1,
+        "result": "pass",
+        "max_xy_drift_m": 0.142,
+        "detail": "ran 21.46s / 21.46s | mean joint err 0.081 rad | mean trunk pos err 0.067 m (max 0.142) | max xy drift 0.142 m | no fall"
+      }
+    ],
+    "finished_utc": "2026-12-09T01:33:06.845562+00:00"
+  },
+  "errors": {},
+  "finished_utc": "2026-12-09T01:33:32.318952+00:00"
+}

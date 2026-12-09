@@ -1,0 +1,9 @@
+{
+  "simulator": "Isaac Sim",
+  "task": "Booster-K1-Backflip-SoftLanding-v0-Play",
+  "video_frames": 500,
+  "video_fps": 50.0,
+  "step_dt": 0.02,
+  "episode_resets": 4,
+  "seed": 42
+}

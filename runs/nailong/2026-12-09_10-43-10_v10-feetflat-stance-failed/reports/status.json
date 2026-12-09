@@ -1,0 +1,17 @@
+{
+  "run_name": "k1_nailong_laugh_v10_feetflat_stance",
+  "phase": "failed",
+  "train_log": "/home/cx/k1_supermimic_ws/runlogs/k1_nailong_laugh_v10_feetflat_stance_20261209T024241Z.log",
+  "job_dir": "/mnt/data/cx_supermimic_k1/runlogs/stance_jobs/20261209T024241Z",
+  "code_commit": "265a944d3ebcaf7719b2a57227a7850a3778b729",
+  "gpu": 0,
+  "num_envs": 4096,
+  "max_iterations": 10000,
+  "save_interval": 1111,
+  "started_utc": "2026-12-09T02:42:43.088678+00:00",
+  "pid": 1478732,
+  "train_exit": 1,
+  "training_finished_utc": "2026-12-09T02:45:49.349771+00:00",
+  "error": "Training exited 1",
+  "finished_utc": "2026-12-09T02:45:49.350909+00:00"
+}

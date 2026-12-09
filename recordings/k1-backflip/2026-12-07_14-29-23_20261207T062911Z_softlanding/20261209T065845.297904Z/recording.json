@@ -1,0 +1,131 @@
+{
+  "created_utc": "20261209T065845.297904Z",
+  "run_dir": "/mnt/data/Haron_Projects/k1_backflip/logs/rsl_rl/k1_backflip/2026-12-07_14-29-23_20261207T062911Z_softlanding",
+  "profile": "/mnt/data/cx_supermimic_k1/tools/video_profiles/k1_backflip.json",
+  "profile_settings": {
+    "isaac": {
+      "task": "Booster-K1-Backflip-SoftLanding-v0-Play",
+      "task_module": "booster_train.tasks",
+      "workdir": "/home/cx/k1_backflip/deps/booster_train",
+      "server_env": "/home/cx/k1_backflip/server.env",
+      "motion": "/home/cx/k1_backflip/deps/booster_assets/motions/K1/k1_backflip_full_vlim_hold.npz",
+      "overrides": [
+        "env.commands.motion.debug_vis=false",
+        "env.commands.motion.start_frame_prob=1.0"
+      ],
+      "steps": 500,
+      "control_hz": 50,
+      "width": 1280,
+      "height": 720
+    },
+    "mujoco": {
+      "driver": "backflip",
+      "python": "/mnt/data/cx/k1_backflip/venv/bin/python",
+      "workdir": "/home/cx/k1_backflip/deps/booster_deploy",
+      "evaluator": "/home/cx/k1_backflip/project/k1_backflip_train/scripts/mujoco_backflip_eval.py",
+      "motion": "/home/cx/k1_backflip/deps/booster_assets/motions/K1/k1_backflip_full_vlim_hold.npz",
+      "episodes": 1,
+      "width": 640,
+      "height": 360,
+      "fps": 50,
+      "options": [
+        "--torque-speed-curve"
+      ]
+    }
+  },
+  "backends": {
+    "isaac": {
+      "status": "recorded",
+      "task": "Booster-K1-Backflip-SoftLanding-v0-Play",
+      "requested_steps": 500,
+      "inputs": {
+        "checkpoint": {
+          "path": "/mnt/data/Haron_Projects/k1_backflip/logs/rsl_rl/k1_backflip/2026-12-07_14-29-23_20261207T062911Z_softlanding/model_21999.pt",
+          "sha256": "52f4427bc81013d0b68cd0ed7e47fe5d64b4c53868fe1c4260f4cb3452ad4063",
+          "bytes": 6290631
+        },
+        "motion": {
+          "path": "/home/cx/k1_backflip/deps/booster_assets/motions/K1/k1_backflip_full_vlim_hold.npz",
+          "sha256": "0fc9da99f0ac7af6b249859c96e8de31449054ed2ef1d4af80a1241f310309ac",
+          "bytes": 480588
+        }
+      },
+      "returncode": 0,
+      "rollout": {
+        "simulator": "Isaac Sim",
+        "task": "Booster-K1-Backflip-SoftLanding-v0-Play",
+        "video_frames": 500,
+        "video_fps": 50.0,
+        "step_dt": 0.02,
+        "episode_resets": 4,
+        "seed": 42
+      },
+      "videos": [
+        {
+          "path": "isaac/isaac.mp4",
+          "bytes": 917333,
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "50/1",
+          "duration": "10.000000",
+          "nb_frames": "500"
+        }
+      ]
+    },
+    "mujoco": {
+      "status": "recorded",
+      "inputs": {
+        "policy": {
+          "path": "/mnt/data/cx_supermimic_k1/recordings/k1-backflip/2026-12-07_14-29-23_20261207T062911Z_softlanding/20261209T065845.297904Z/isaac/exported/policy.pt",
+          "sha256": "4f4aa53d330ce8cd8012fc6196156a578aa199f52e6917c673282423b40d9bae",
+          "bytes": 929874
+        },
+        "motion": {
+          "path": "/home/cx/k1_backflip/deps/booster_assets/motions/K1/k1_backflip_full_vlim_hold.npz",
+          "sha256": "0fc9da99f0ac7af6b249859c96e8de31449054ed2ef1d4af80a1241f310309ac",
+          "bytes": 480588
+        }
+      },
+      "returncode": 0,
+      "policy_from_isaac_export": true,
+      "evaluation": {
+        "successes": 1,
+        "success_rate": 1.0,
+        "completion_rate": 1.0,
+        "final_upright_rate": 1.0,
+        "mean_rotation_error_deg": 6.247730893017831,
+        "max_rotation_error_deg": 6.247730893017831,
+        "mean_final_height_m": 0.5482669399188548,
+        "mean_anchor_position_error_m": 0.1124562598528194,
+        "mean_anchor_orientation_error_rad": 0.12584866020460464,
+        "mean_joint_position_error_rad": 0.12919424812133423,
+        "worst_peak_joint_velocity_over_limit": 1.2994657417571398,
+        "worst_peak_torque_over_limit": 1.0,
+        "worst_peak_ground_contact_force_body_weights": 23.462572704767183,
+        "worst_peak_foot_contact_force_body_weights": 23.462572704767183,
+        "worst_peak_20ms_average_ground_contact_force_body_weights": 10.652703036437646,
+        "worst_peak_20ms_average_foot_contact_force_body_weights": 10.652703036437646
+      },
+      "videos": [
+        {
+          "path": "mujoco/episodes/episode_01_baseline.mp4",
+          "bytes": 262008,
+          "width": 640,
+          "height": 360,
+          "avg_frame_rate": "50/1",
+          "duration": "8.380000",
+          "nb_frames": "419"
+        },
+        {
+          "path": "mujoco/episodes/k1_backflip_sim2sim_all_episodes.mp4",
+          "bytes": 262084,
+          "width": 640,
+          "height": 360,
+          "avg_frame_rate": "50/1",
+          "duration": "8.380000",
+          "nb_frames": "419"
+        }
+      ]
+    }
+  }
+}

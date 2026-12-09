@@ -1,0 +1,14 @@
+source: /home/cx/k1_supermimic_ws/supermimic/wandb/offline-run-20261209_084709-zl5f0ca0/run-zl5f0ca0.wandb  (W&B), iteration = logged step x 10
+smoothing 50 points, converged value = last 10%, band = 5% of range
+
+metric                                                    start      final  conv. iter  tail slope/1k it  status
+----------------------------------------------------------------------------------------------------------------
+Episode_Reward/feet_lin_vel                            0.007292     0.6622        5980             0.014  converged
+Metrics/motion/error_anchor_pos                          0.2683     0.1978        4370           -0.0144  converged
+Train/mean_reward                                         1.137      52.43        5240             0.343  converged
+
+Train/mean_reward: converged around iteration 5240 of 9990
+Metrics/motion/error_anchor_pos: converged around iteration 4370 of 9990
+
+=> reward / tracking metrics all flat from about iteration 5240; later checkpoints mainly cost time.
+saved /mnt/data/cx_supermimic_k1/runlogs/antistep_jobs/20261209T004640Z/convergence.json

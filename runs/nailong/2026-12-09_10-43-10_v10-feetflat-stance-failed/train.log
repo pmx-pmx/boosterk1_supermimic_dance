@@ -1,0 +1,554 @@
+Motion file OK: 1073 frames, 22 joints, 50 Hz
+/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Task import OK: SuperMimic-GenCoord-K1. Simulation and training have not been tested.
+/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[INFO] Loading environment: SuperMimic-GenCoord-K1
+[INFO] Using local motion file: /home/cx/k1_supermimic_ws/motions/nailong_laugh_v10_k1_stand_feetflat.npz
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA RTX A6000" (47 GiB, sm_86, mempool enabled)
+   Kernel cache:
+     /home/cx/.cache/warp/1.19.0
+Module mujoco_warp._src.smooth 368b5b3 load on device 'cuda:0' took 1.54 ms  (cached)
+Module _nxn_broadphase__locals__kernel_9b43d028 9b43d02 load on device 'cuda:0' took 0.69 ms  (cached)
+Module _nxn_broadphase__locals__kernel_9b43d028 8a73436 load on device 'cuda:0' took 0.76 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_9c8e1741 9c8e174 load on device 'cuda:0' took 1.02 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_bf094551 bf09455 load on device 'cuda:0' took 2.52 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_65651c1d 65651c1 load on device 'cuda:0' took 1.68 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_971e8c7e 971e8c7 load on device 'cuda:0' took 2.25 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_86dd1b96 86dd1b9 load on device 'cuda:0' took 1.79 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_64d1ac04 64d1ac0 load on device 'cuda:0' took 1.69 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_66c400ff 66c400f load on device 'cuda:0' took 2.73 ms  (cached)
+Module mujoco_warp._src.constraint 9feb269 load on device 'cuda:0' took 1.57 ms  (cached)
+Module _friction_dof__locals__kernel_a671f892 a671f89 load on device 'cuda:0' took 1.78 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_b16a8fba b16a8fb load on device 'cuda:0' took 0.92 ms  (cached)
+Module _efc_contact_init__locals__kernel_d9678d2d d9678d2 load on device 'cuda:0' took 2.23 ms  (cached)
+Module _efc_contact_jac_dense__locals__kernel_0f33cc6d 58a7318 load on device 'cuda:0' took 1.39 ms  (cached)
+Module _efc_contact_update__locals__kernel_4bc19592 4bc1959 load on device 'cuda:0' took 2.07 ms  (cached)
+Module _transmission__locals__kernel_dea7390e dea7390 load on device 'cuda:0' took 1.52 ms  (cached)
+Module mujoco_warp._src.sensor 1d54d75 load on device 'cuda:0' took 1.38 ms  (cached)
+Module _contact_match_builder__locals___contact_match_59c1d3f7 59c1d3f load on device 'cuda:0' took 2.10 ms  (cached)
+Module _contact_sort__locals__contact_sort_1dbb9fb1 e520e9c load on device 'cuda:0' took 1.22 ms  (cached)
+Module mujoco_warp._src.forward 3460a44 load on device 'cuda:0' took 2.25 ms  (cached)
+Module mujoco_warp._src.passive f8d2cbe load on device 'cuda:0' took 2.18 ms  (cached)
+Module _qfrc_passive_kernel__locals__kernel_b4e42e33 b4e42e3 load on device 'cuda:0' took 1.59 ms  (cached)
+Module _qfrc_actuator__locals__kernel_cc8a1793 cc8a179 load on device 'cuda:0' took 0.78 ms  (cached)
+Module _qfrc_smooth__locals__kernel_4258d405 4258d40 load on device 'cuda:0' took 0.62 ms  (cached)
+Module _apply_ft_scatter__locals__kernel_7fdf9176 7fdf917 load on device 'cuda:0' took 0.61 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_a181105b 5bcaed0 load on device 'cuda:0' took 48.81 ms  (cached)
+Module _solve_init_dof__locals__kernel_4325d1f1 4325d1f load on device 'cuda:0' took 0.86 ms  (cached)
+Module mujoco_warp._src.solver 9038ac5 load on device 'cuda:0' took 0.85 ms  (cached)
+Module _solve_init_jaref_kernel__locals__kernel_223fa1c3 223fa1c load on device 'cuda:0' took 0.66 ms  (cached)
+Module mul_m_kernel__locals___mul_m_9ad4deba 9ad4deb load on device 'cuda:0' took 1.17 ms  (cached)
+Module _update_constraint_efc__locals__kernel_c81c55ec c81c55e load on device 'cuda:0' took 0.98 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_dense__locals__kernel_6c991556 6c99155 load on device 'cuda:0' took 1.25 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_ac53feb7 ac53feb load on device 'cuda:0' took 0.96 ms  (cached)
+Module _update_gradient_grad__locals__kernel_6b3af6f7 6b3af6f load on device 'cuda:0' took 1.39 ms  (cached)
+Module _update_gradient_JTDAJ_dense_tiled__locals__kernel_d4cceb28 c397e03 load on device 'cuda:0' took 3.59 ms  (cached)
+Module _update_gradient_cholesky__locals__kernel_48a553c3 6881b51 load on device 'cuda:0' took 55.34 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_f85a518f c272034 load on device 'cuda:0' took 1.87 ms  (cached)
+Module _update_constraint_efc__locals__kernel_00702e1f 00702e1 load on device 'cuda:0' took 1.41 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_dense__locals__kernel_172acb34 172acb3 load on device 'cuda:0' took 1.52 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_d748dfc6 d748dfc load on device 'cuda:0' took 1.47 ms  (cached)
+Module _update_gradient_grad__locals__kernel_1403d5a7 1403d5a load on device 'cuda:0' took 1.62 ms  (cached)
+Module _update_gradient_cholesky__locals__kernel_88e87c14 814e1e6 load on device 'cuda:0' took 51.62 ms  (cached)
+Module _solve_done__locals__kernel_3c8d4e70 3c8d4e7 load on device 'cuda:0' took 2.48 ms  (cached)
+Module _cfrc_ext_contact__locals__kernel_b7525636 b752563 load on device 'cuda:0' took 2.13 ms  (cached)
+Module mujoco_warp._src.derivative ec9c82d load on device 'cuda:0' took 2.49 ms  (cached)
+Module _qderiv_actuator_passive_actuation_sparse__locals__kernel_5819db2b 5819db2 load on device 'cuda:0' took 0.97 ms  (cached)
+Module _next_time_builder__locals___next_time_362dd14b 362dd14 load on device 'cuda:0' took 2.54 ms  (cached)
+Module reset_data__locals__reset_xfrc_applied_fa66aaf1 fa66aaf load on device 'cuda:0' took 0.81 ms  (cached)
+Module reset_data__locals__reset_M_a63080fa a63080f load on device 'cuda:0' took 2.17 ms  (cached)
+Module reset_data__locals__reset_mocap_3106e936 3106e93 load on device 'cuda:0' took 2.24 ms  (cached)
+Module reset_data__locals__reset_contact_960ffeb8 960ffeb load on device 'cuda:0' took 2.25 ms  (cached)
+Module reset_data__locals__reset_sleep_f1d78fb1 f1d78fb load on device 'cuda:0' took 2.21 ms  (cached)
+Module reset_data__locals__reset_nworld_95181980 9518198 load on device 'cuda:0' took 2.20 ms  (cached)
+
++---------------------------------+
+|         Base Environment        |
++------------------------+--------+
+| Property               | Value  |
++------------------------+--------+
+| Number of environments | 4096   |
+| Environment device     | cuda:0 |
+| Environment seed       | None   |
+| Physics step-size      | 0.005  |
+| Environment step-size  | 0.02   |
++------------------------+--------+
+
+[INFO] <EventManager> contains 2 active terms.
++----------------------------------------------+
+|    Active Event Terms in Mode: 'interval'    |
++-------+------------+-------------------------+
+| Index | Name       | Interval time range (s) |
++-------+------------+-------------------------+
+|   0   | push_robot |        (1.0, 3.0)       |
++-------+------------+-------------------------+
++---------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++-----------+---------------------------+
+|   Index   | Name                      |
++-----------+---------------------------+
+|     0     | base_com                  |
+|     1     | encoder_bias              |
+|     2     | foot_friction             |
+|     3     | pd_gains                  |
++-----------+---------------------------+
++-----------------------------+
+| Domain Randomization Fields |
++-------+---------------------+
+| Index | Field Name          |
++-------+---------------------+
+|   0   | body_ipos           |
+|   1   | tendon_length0      |
+|   2   | eq_data             |
+|   3   | cam_pos0            |
+|   4   | cam_poscom0         |
+|   5   | cam_mat0            |
+|   6   | light_pos0          |
+|   7   | light_poscom0       |
+|   8   | light_dir0          |
+|   9   | dof_invweight0      |
+|   10  | body_invweight0     |
+|   11  | tendon_invweight0   |
+|   12  | actuator_acc0       |
+|   13  | geom_friction       |
+|   14  | actuator_gainprm    |
+|   15  | actuator_biasprm    |
++-------+---------------------+
+
+Module repeat_array_kernel_bf2974d2 5bebf3d load on device 'cuda:0' took 2.41 ms  (cached)
+Module repeat_array_kernel_bf2974d2 ce66a27 load on device 'cuda:0' took 1.66 ms  (cached)
+Module repeat_array_kernel_bf2974d2 7df1082 load on device 'cuda:0' took 1.55 ms  (cached)
+Module repeat_array_kernel_bf2974d2 a5b914f load on device 'cuda:0' took 0.84 ms  (cached)
+/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[INFO] <CommandManager> contains 1 active terms.
++--------------------------------+
+|      Active Command Terms      |
++-------+--------+---------------+
+| Index | Name   |      Type     |
++-------+--------+---------------+
+|   0   | motion | MotionCommand |
++-------+--------+---------------+
+
+[INFO] <ActionManager> contains 1 active terms.
++---------------------------------+
+| Active Action Terms (shape: 22) |
++-------+-----------+-------------+
+| Index | Name      |   Dimension |
++-------+-----------+-------------+
+|   0   | joint_pos |          22 |
++-------+-----------+-------------+
+
+[INFO] <ObservationManager> contains 4 groups.
++-----------------------------------------------------------+
+| Active Observation Terms in Group: 'actor' (shape: (72,)) |
++-----------+----------------------------------+------------+
+|   Index   | Name                             |   Shape    |
++-----------+----------------------------------+------------+
+|     0     | projected_gravity                |    (3,)    |
+|     1     | base_ang_vel                     |    (3,)    |
+|     2     | joint_pos                        |   (22,)    |
+|     3     | joint_vel                        |   (22,)    |
+|     4     | actions                          |   (22,)    |
++-----------+----------------------------------+------------+
++-------------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (233,)) |
++-----------+------------------------------------+------------+
+|   Index   | Name                               |   Shape    |
++-----------+------------------------------------+------------+
+|     0     | command                            |   (44,)    |
+|     1     | motion_anchor_pos_b                |    (3,)    |
+|     2     | motion_anchor_ori_b                |    (6,)    |
+|     3     | body_pos                           |   (36,)    |
+|     4     | body_ori                           |   (72,)    |
+|     5     | base_lin_vel                       |    (3,)    |
+|     6     | base_ang_vel                       |    (3,)    |
+|     7     | joint_pos                          |   (22,)    |
+|     8     | joint_vel                          |   (22,)    |
+|     9     | actions                            |   (22,)    |
++-----------+------------------------------------+------------+
++----------------------------------------------------------------+
+| Active Observation Terms in Group: 'full_state' (shape: (57,)) |
++--------------+--------------------------------+----------------+
+|    Index     | Name                           |     Shape      |
++--------------+--------------------------------+----------------+
+|      0       | root_pos                       |      (3,)      |
+|      1       | root_ori                       |      (4,)      |
+|      2       | joint_pos                      |     (22,)      |
+|      3       | root_lin_vel                   |      (3,)      |
+|      4       | root_ang_vel                   |      (3,)      |
+|      5       | joint_vel                      |     (22,)      |
++--------------+--------------------------------+----------------+
++-----------------------------------------------------------+
+| Active Observation Terms in Group: 'goal' (shape: (530,)) |
++----------+----------------------------------+-------------+
+|  Index   | Name                             |    Shape    |
++----------+----------------------------------+-------------+
+|    0     | command                          |    (440,)   |
+|    1     | motion_anchor_pos_b              |    (30,)    |
+|    2     | motion_anchor_ori_b              |    (60,)    |
++----------+----------------------------------+-------------+
+
+[INFO] <TerminationManager> contains 4 active terms.
++-------------------------------+
+|    Active Termination Terms   |
++-------+------------+----------+
+| Index | Name       | Time Out |
++-------+------------+----------+
+|   0   | time_out   |   True   |
+|   1   | motion_end |   True   |
+|   2   | anchor_pos |  False   |
+|   3   | anchor_ori |  False   |
++-------+------------+----------+
+
+[INFO] <RewardManager> contains 12 active terms.
++-----------------------------------------+
+|           Active Reward Terms           |
++-------+------------------------+--------+
+| Index | Name                   | Weight |
++-------+------------------------+--------+
+|   0   | motion_global_root_pos |    0.5 |
+|   1   | motion_global_root_ori |    0.5 |
+|   2   | motion_body_pos        |    1.0 |
+|   3   | motion_body_ori        |    1.0 |
+|   4   | motion_body_lin_vel    |    1.0 |
+|   5   | motion_body_ang_vel    |    1.0 |
+|   6   | action_rate_l2         |   -0.1 |
+|   7   | joint_limit            |   -2.0 |
+|   8   | feet_lin_vel           |    1.0 |
+|   9   | feet_pos               |    1.0 |
+|   10  | feet_spacing           |    1.0 |
+|   11  | feet_slip              |   -2.0 |
++-------+------------------------+--------+
+
+[INFO] <NullCurriculumManager> (inactive)
+[INFO] <NullMetricsManager> (inactive)
+[INFO] <NullRecorderManager> (inactive)
+Module mujoco_warp._src.set_const 7e4804e load on device 'cuda:0' took 2.92 ms  (cached)
+Module _tile_cholesky_factorize_block__locals__kernel_c9b63cb8 5a0375c load on device 'cuda:0' took 33.48 ms  (cached)
+Module _tile_cholesky_solve_block__locals__kernel_e99857bf 44b4471 load on device 'cuda:0' took 38.06 ms  (cached)
+[INFO] State Dim: 57, Goal Dim: 530
+[INFO] Sim Context: 26 dim (['foot_friction', 'base_com', 'encoder_bias'])
+[INFO] WM tracking reward: TrackingRewardParams(root_pos=(0.5, 0.1), root_ori=(0.5, 0.4), body_pos=(1.0, 0.3), body_ori=(1.0, 0.4), body_lin_vel=(1.0, 1.0), body_ang_vel=(1.0, 3.14), action_rate=0.1, joint_limit=2.0, feet_idx=(3, 6), feet_lin_vel=(1.0, 0.1), feet_pos=(1.0, 0.05), feet_spacing=(1.0, 0.03), feet_slip=2.0)
+[INFO] Representation: gencoord (full=57, rep=54, pred=28)
+[INFO] Sim slot ranges:
+  motion: [0, 4096) — goal_dim=500
+  velocity: [4096, 4096) — goal_dim=3
+[INFO] Logging to logs/SuperMimic-GenCoord-K1/2026-12-09_10-43-10
+wandb: Loading settings from /home/cx/.config/wandb/settings
+wandb: Tracking run with wandb version 0.24.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /mnt/data/cx_supermimic_k1/supermimic/wandb/offline-run-20261209_104310-gje7hx5o
+[INFO] Starting training loop for 10000 iterations...
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+solver iterations limit reached - please increase iterations beyond 10
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+################################################################################
+[1m                           Learning iteration 0/1000                            [0m 
+
+                               Run name: k1_nailong_laugh_v10_feetflat_stance
+                            Total steps: 4096 
+                       Steps per second: 1016 
+                        Collection time: 4.028s 
+                       WM Learning time: 0.000s 
+                   Policy Learning time: 0.000s 
+  Episode_Reward/motion_global_root_pos: 0.0009
+  Episode_Reward/motion_global_root_ori: 0.0008
+         Episode_Reward/motion_body_pos: 0.0020
+         Episode_Reward/motion_body_ori: 0.0018
+     Episode_Reward/motion_body_lin_vel: 0.0016
+     Episode_Reward/motion_body_ang_vel: 0.0011
+          Episode_Reward/action_rate_l2: -0.0005
+             Episode_Reward/joint_limit: -0.0000
+            Episode_Reward/feet_lin_vel: 0.0000
+                Episode_Reward/feet_pos: 0.0009
+            Episode_Reward/feet_spacing: 0.0002
+               Episode_Reward/feet_slip: -0.0011
+        Metrics/motion/error_anchor_pos: 0.0297
+        Metrics/motion/error_anchor_rot: 0.1625
+    Metrics/motion/error_anchor_lin_vel: 0.3738
+    Metrics/motion/error_anchor_ang_vel: 0.5247
+          Metrics/motion/error_body_pos: 0.1274
+          Metrics/motion/error_body_rot: 0.9355
+         Metrics/motion/error_joint_pos: 0.2765
+         Metrics/motion/error_joint_vel: 0.0000
+        Metrics/motion/sampling_entropy: 1.0000
+      Metrics/motion/sampling_top1_prob: 0.0093
+       Metrics/motion/sampling_top1_bin: 0.0000
+      Metrics/motion/error_body_lin_vel: 0.3859
+      Metrics/motion/error_body_ang_vel: 0.5247
+           Episode_Termination/time_out: 0.0000
+         Episode_Termination/motion_end: 7.0000
+         Episode_Termination/anchor_pos: 0.0000
+         Episode_Termination/anchor_ori: 0.0000
+--------------------------------------------------------------------------------
+                         Iteration time: 4.03s
+                           Time elapsed: 00:00:04
+                                    ETA: 01:07:04
+
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+wandb: [wandb.Api()] Loaded credentials for https://api.forge.coreweave.com from /home/cx/.netrc.
+[WARN] Checkpoint artifact log/prune failed: AuthenticationError: An error occurred while verifying the API key.
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1] failed to eagerly compile backwards for dynamic, suppressing in case backwards not needed
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1] Traceback (most recent call last):
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2466, in _aot_stage2b_bw_compile
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     compiled_bw_func = bw_compiler(bw_module_copy, placeholder_list)
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/schemas.py", line 1504, in __call__
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     output_code = self.compiler_fn(gm, example_inputs)
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_dynamo/backends/common.py", line 114, in _wrapped_bw_compiler
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     disable(
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     ~~~~~~~~
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]         bw_compiler_fn, reason="do not trace backward compiler function"
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     )(*args, **kwargs),  # type: ignore[misc]
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     ~^^^^^^^^^^^^^^^^^
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     return fn(*args, **kwargs)
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_utils_internal.py", line 114, in wrapper_function
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     return function(*args, **kwargs)
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/compile_fx.py", line 3435, in bw_compiler
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     return compile_fx_backward(
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]         gm,
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     ...<2 lines>...
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]         inner_compile=inner_compile,
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     )
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/compile_fx.py", line 3049, in compile_fx_backward
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     return inner_compile(
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]         gm,
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     ...<5 lines>...
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]         boxed_forward_device_index=compiler_config_extra.forward_device_index,
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     )
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/compile_fx.py", line 1096, in compile_fx_inner
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     compiled_graph = wrap_compiler_debug(
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]         _compile_fx_inner, compiler_name="inductor"
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     )(
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]         gm,
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     ...<2 lines>...
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]         **kwargs,
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     )
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_dynamo/repro/after_aot.py", line 329, in debug_wrapper
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     inner_compiled_fn = compiler_fn(gm, example_inputs)
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/compile_fx.py", line 1369, in _compile_fx_inner
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     raise InductorError(e, currentframe()).with_traceback(
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]         e.__traceback__
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     ) from None
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/compile_fx.py", line 1346, in _compile_fx_inner
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     mb_compiled_graph = fx_codegen_and_compile(
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]         gm,
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     ...<3 lines>...
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]         **graph_kwargs,
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     )
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/compile_fx.py", line 2189, in fx_codegen_and_compile
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     return scheme.codegen_and_compile(gm, example_inputs, inputs_to_check, graph_kwargs)
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]            ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/compile_fx.py", line 1937, in codegen_and_compile
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     compiled_module = graph.compile_to_module()
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/graph.py", line 3112, in compile_to_module
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     return self._compile_to_module()
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]            ~~~~~~~~~~~~~~~~~~~~~~~^^
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/graph.py", line 3122, in _compile_to_module
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     mod = self._compile_to_module_lines(wrapper_code)
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/graph.py", line 3198, in _compile_to_module_lines
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     mod = PyCodeCache.load_by_key_path(
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]         key,
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     ...<6 lines>...
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]         },
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     )
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/codecache.py", line 4970, in load_by_key_path
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     mod = _reload_python_module(key, path, set_sys_modules=set_sys_modules)
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/runtime/compile_tasks.py", line 37, in _reload_python_module
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     exec(code, mod.__dict__, mod.__dict__)
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/tmp/torchinductor_cx/tc/ctcrday5o5rnbqucewk4uapnwppjqc7o7og34reyl74pcldvhgdm.py", line 22563, in <module>
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     async_compile.wait(globals())
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/async_compile.py", line 1046, in wait
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     self._wait_futures(scope)
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     ~~~~~~~~~~~~~~~~~~^^^^^^^
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/async_compile.py", line 1076, in _wait_futures
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     kernel = result.result(timeout=wait_timeout)
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/codecache.py", line 5658, in result
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     return self.result_fn()
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]            ~~~~~~~~~~~~~~^^
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/async_compile.py", line 612, in get_result
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     raise e.with_name(kernel_name) from e
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1] torch._inductor.exc.InductorError: SubprocException: An exception occurred in a subprocess:
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1] 
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1] Name=triton_per_fused_add_cos_div_index_mul_neg_new_zeros_select_sin_sub_sum_11
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1] Traceback (most recent call last):
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/compile_worker/subproc_pool.py", line 928, in do_job
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     result = job()
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/runtime/compile_tasks.py", line 230, in _worker_compile_triton
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     kernel.precompile(warm_cache_only=True)
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/runtime/triton_heuristics.py", line 813, in precompile
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     self._precompile_worker()
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     ~~~~~~~~~~~~~~~~~~~~~~~^^
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/runtime/triton_heuristics.py", line 853, in _precompile_worker
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     compile_results.append(self._precompile_config(c))
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]                            ~~~~~~~~~~~~~~~~~~~~~~~^^^
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/runtime/triton_heuristics.py", line 1442, in _precompile_config
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     binary = triton.compile(*compile_args, **compile_kwargs)
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/triton/compiler/compiler.py", line 339, in compile
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     metadata_group[ir_filename] = fn_cache_manager.put(next_module, ir_filename)
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]                                   ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]   File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/triton/runtime/cache.py", line 122, in put
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     f.write(data)
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1]     ~~~~~~~^^^^^^
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1] OSError: [Errno 28] No space left on device
+W1209 10:45:39.273000 1478732 /mnt/data/cx_supermimic_k1/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_compile.py:2484] [7/1] 
+Traceback (most recent call last):
+  File "/home/cx/k1_supermimic_ws/supermimic/src/supermimic/scripts/train.py", line 100, in <module>
+    main()
+    ~~~~^^
+  File "/home/cx/k1_supermimic_ws/supermimic/src/supermimic/scripts/train.py", line 96, in main
+    runner.run()
+    ~~~~~~~~~~^^
+  File "/mnt/data/cx_supermimic_k1/supermimic/src/supermimic/runners/supermimic_runner.py", line 623, in run
+    policy_logs = self.policy_learner.update(starts)
+  File "/mnt/data/cx_supermimic_k1/supermimic/src/supermimic/learners/policy_learner.py", line 88, in update
+    return self._captured_update(torch.stack(list(starts)))
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/cx_supermimic_k1/supermimic/src/supermimic/learners/learner_utils.py", line 124, in __call__
+    outputs = self._fn(self._inputs)
+  File "/mnt/data/cx_supermimic_k1/supermimic/src/supermimic/learners/policy_learner.py", line 93, in _update_from
+    for k, v in self._train_batch(start).items():
+                ~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/mnt/data/cx_supermimic_k1/supermimic/src/supermimic/learners/policy_learner.py", line 108, in _train_batch
+    next_obs, reward, term_prob = self.wm_env.step(actions)
+                                  ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1265, in compile_wrapper
+    result = fn(*args, **kwargs)
+  File "/mnt/data/cx_supermimic_k1/supermimic/src/supermimic/envs/world_model_env.py", line 84, in step
+    def step(
+  File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+    return fn(*args, **kwargs)
+  File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/aot_autograd.py", line 1289, in forward
+    return compiled_fn(full_args)
+  File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1204, in runtime_wrapper
+    result = _codegen_runtime_wrapper(
+        _inner_compiled_fn,
+    ...<2 lines>...
+        args,
+    )
+  File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 11, in _runtime_wrapper
+  File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/utils.py", line 118, in g
+    return f(*args)
+  File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3541, in forward
+    return CompiledFunction._fwd_fn(
+           ~~~~~~~~~~~~~~~~~~~~~~~~^
+        ctx,
+        ^^^^
+    ...<4 lines>...
+        CompiledFunction.compiled_fw,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_forward)", line 2, in _compiled_forward
+  File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/output_code.py", line 830, in __call__
+    return self.current_callable(inputs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/tmp/torchinductor_cx/m7/cm737s42amjomtv5d4aytvrahteysyk4aeo26kmduv6h5vs4za2d.py", line 16115, in call
+    triton_per_fused_mean_mul_pow_select_split_with_sizes_sub_sum_unsqueeze_view_57.run(buf229, buf275, buf293, 4096, 12, stream=raw_stream0)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/runtime/triton_heuristics.py", line 2553, in run
+    self.autotune_to_one_config(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/runtime/triton_heuristics.py", line 1976, in autotune_to_one_config
+    self.save_cache_hook(
+    ~~~~~~~~~~~~~~~~~~~~^
+        launcher.config,
+        ^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        triton_cache_hash=launcher.cache_hash,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/runtime/autotune_cache.py", line 363, in save
+    cache.put(key, data)
+    ~~~~~~~~~^^^^^^^^^^^
+  File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/remote_cache.py", line 218, in put
+    self._put(key, value, sample)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/remote_cache.py", line 253, in _put
+    self._backend_put(key, data)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/remote_cache.py", line 259, in _backend_put
+    self.backend.put(key, data)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/remote_cache.py", line 95, in put
+    self._put(key, data)
+    ~~~~~~~~~^^^^^^^^^^^
+  File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/remote_cache.py", line 152, in _put
+    codecache.write_atomic(key, data)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/cx/k1_supermimic_ws/supermimic/.venv/lib/python3.13/site-packages/torch/_inductor/codecache.py", line 628, in write_atomic
+    with tmp_path.open(write_mode, encoding="utf-8" if encode_utf_8 else None) as f:
+         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device
+[1;34mwandb[0m: 
+[1;34mwandb[0m: You can sync this run to the cloud by running:
+[1;34mwandb[0m: [1mwandb sync /mnt/data/cx_supermimic_k1/supermimic/wandb/offline-run-20261209_104310-gje7hx5o[0m
+[1;34mwandb[0m: Find logs at: [1;35m../../../../mnt/data/cx_supermimic_k1/supermimic/wandb/offline-run-20261209_104310-gje7hx5o/logs[0m

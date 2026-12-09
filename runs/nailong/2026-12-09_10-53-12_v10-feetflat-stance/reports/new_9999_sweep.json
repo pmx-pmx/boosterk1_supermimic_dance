@@ -1,0 +1,149 @@
+{
+  "checkpoint": "/home/cx/k1_supermimic_ws/supermimic/logs/SuperMimic-GenCoord-K1/2026-12-09_10-53-12/policy_motion.onnx",
+  "exit": 1,
+  "counts": {
+    "pass": 0,
+    "trunk_drift": 0,
+    "foot_drift": 8,
+    "spacing": 7,
+    "fall": 0
+  },
+  "cases": [
+    {
+      "delay_steps": 0,
+      "gain": 0.9,
+      "result": "spacing",
+      "max_xy_drift_m": 0.062,
+      "max_foot_drift_m": 0.032,
+      "max_spacing_err_m": 0.042,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.207 rad | mean trunk pos err 0.040 m (max 0.090) | max xy drift 0.062 m | max foot drift 0.032 m | max spacing err 0.042 m (width 0.257 vs ref 0.297 at 17.38s) | SPACING 0.042 m > 0.030 m"
+    },
+    {
+      "delay_steps": 0,
+      "gain": 1.0,
+      "result": "spacing",
+      "max_xy_drift_m": 0.062,
+      "max_foot_drift_m": 0.031,
+      "max_spacing_err_m": 0.031,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.206 rad | mean trunk pos err 0.041 m (max 0.093) | max xy drift 0.062 m | max foot drift 0.031 m | max spacing err 0.031 m (width 0.233 vs ref 0.264 at 17.36s) | SPACING 0.031 m > 0.030 m"
+    },
+    {
+      "delay_steps": 0,
+      "gain": 1.1,
+      "result": "spacing",
+      "max_xy_drift_m": 0.065,
+      "max_foot_drift_m": 0.032,
+      "max_spacing_err_m": 0.033,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.206 rad | mean trunk pos err 0.042 m (max 0.094) | max xy drift 0.065 m | max foot drift 0.032 m | max spacing err 0.033 m (width 0.376 vs ref 0.399 at 18.18s) | SPACING 0.033 m > 0.030 m"
+    },
+    {
+      "delay_steps": 2,
+      "gain": 0.9,
+      "result": "spacing",
+      "max_xy_drift_m": 0.062,
+      "max_foot_drift_m": 0.047,
+      "max_spacing_err_m": 0.064,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.208 rad | mean trunk pos err 0.040 m (max 0.090) | max xy drift 0.062 m | max foot drift 0.047 m | max spacing err 0.064 m (width 0.236 vs ref 0.297 at 17.38s) | SPACING 0.064 m > 0.030 m"
+    },
+    {
+      "delay_steps": 2,
+      "gain": 1.0,
+      "result": "spacing",
+      "max_xy_drift_m": 0.06,
+      "max_foot_drift_m": 0.04,
+      "max_spacing_err_m": 0.052,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.206 rad | mean trunk pos err 0.041 m (max 0.092) | max xy drift 0.060 m | max foot drift 0.040 m | max spacing err 0.052 m (width 0.246 vs ref 0.297 at 17.38s) | SPACING 0.052 m > 0.030 m"
+    },
+    {
+      "delay_steps": 2,
+      "gain": 1.1,
+      "result": "spacing",
+      "max_xy_drift_m": 0.064,
+      "max_foot_drift_m": 0.04,
+      "max_spacing_err_m": 0.041,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.206 rad | mean trunk pos err 0.042 m (max 0.094) | max xy drift 0.064 m | max foot drift 0.040 m | max spacing err 0.041 m (width 0.379 vs ref 0.399 at 18.52s) | SPACING 0.041 m > 0.030 m"
+    },
+    {
+      "delay_steps": 4,
+      "gain": 0.9,
+      "result": "foot_drift",
+      "max_xy_drift_m": 0.061,
+      "max_foot_drift_m": 0.064,
+      "max_spacing_err_m": 0.091,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.208 rad | mean trunk pos err 0.040 m (max 0.090) | max xy drift 0.061 m | max foot drift 0.064 m | max spacing err 0.091 m (width 0.244 vs ref 0.331 at 17.40s) | FOOT DRIFT 0.064 m > 0.050 m"
+    },
+    {
+      "delay_steps": 4,
+      "gain": 1.0,
+      "result": "foot_drift",
+      "max_xy_drift_m": 0.06,
+      "max_foot_drift_m": 0.057,
+      "max_spacing_err_m": 0.075,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.206 rad | mean trunk pos err 0.042 m (max 0.092) | max xy drift 0.060 m | max foot drift 0.057 m | max spacing err 0.075 m (width 0.258 vs ref 0.331 at 17.40s) | FOOT DRIFT 0.057 m > 0.050 m"
+    },
+    {
+      "delay_steps": 4,
+      "gain": 1.1,
+      "result": "spacing",
+      "max_xy_drift_m": 0.063,
+      "max_foot_drift_m": 0.048,
+      "max_spacing_err_m": 0.064,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.207 rad | mean trunk pos err 0.043 m (max 0.094) | max xy drift 0.063 m | max foot drift 0.048 m | max spacing err 0.064 m (width 0.235 vs ref 0.297 at 17.38s) | SPACING 0.064 m > 0.030 m"
+    },
+    {
+      "delay_steps": 6,
+      "gain": 0.9,
+      "result": "foot_drift",
+      "max_xy_drift_m": 0.063,
+      "max_foot_drift_m": 0.074,
+      "max_spacing_err_m": 0.106,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.208 rad | mean trunk pos err 0.041 m (max 0.093) | max xy drift 0.063 m | max foot drift 0.074 m | max spacing err 0.106 m (width 0.230 vs ref 0.331 at 17.40s) | FOOT DRIFT 0.074 m > 0.050 m"
+    },
+    {
+      "delay_steps": 6,
+      "gain": 1.0,
+      "result": "foot_drift",
+      "max_xy_drift_m": 0.06,
+      "max_foot_drift_m": 0.07,
+      "max_spacing_err_m": 0.093,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.207 rad | mean trunk pos err 0.043 m (max 0.091) | max xy drift 0.060 m | max foot drift 0.070 m | max spacing err 0.093 m (width 0.241 vs ref 0.331 at 17.40s) | FOOT DRIFT 0.070 m > 0.050 m"
+    },
+    {
+      "delay_steps": 6,
+      "gain": 1.1,
+      "result": "foot_drift",
+      "max_xy_drift_m": 0.061,
+      "max_foot_drift_m": 0.065,
+      "max_spacing_err_m": 0.08,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.207 rad | mean trunk pos err 0.044 m (max 0.094) | max xy drift 0.061 m | max foot drift 0.065 m | max spacing err 0.080 m (width 0.252 vs ref 0.331 at 17.40s) | FOOT DRIFT 0.065 m > 0.050 m"
+    },
+    {
+      "delay_steps": 8,
+      "gain": 0.9,
+      "result": "foot_drift",
+      "max_xy_drift_m": 0.071,
+      "max_foot_drift_m": 0.129,
+      "max_spacing_err_m": 0.139,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.212 rad | mean trunk pos err 0.050 m (max 0.087) | max xy drift 0.071 m | max foot drift 0.129 m | max spacing err 0.139 m (width 0.240 vs ref 0.360 at 17.42s) | FOOT DRIFT 0.129 m > 0.050 m"
+    },
+    {
+      "delay_steps": 8,
+      "gain": 1.0,
+      "result": "foot_drift",
+      "max_xy_drift_m": 0.064,
+      "max_foot_drift_m": 0.082,
+      "max_spacing_err_m": 0.11,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.208 rad | mean trunk pos err 0.044 m (max 0.093) | max xy drift 0.064 m | max foot drift 0.082 m | max spacing err 0.110 m (width 0.254 vs ref 0.360 at 17.42s) | FOOT DRIFT 0.082 m > 0.050 m"
+    },
+    {
+      "delay_steps": 8,
+      "gain": 1.1,
+      "result": "foot_drift",
+      "max_xy_drift_m": 0.061,
+      "max_foot_drift_m": 0.077,
+      "max_spacing_err_m": 0.098,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.207 rad | mean trunk pos err 0.047 m (max 0.093) | max xy drift 0.061 m | max foot drift 0.077 m | max spacing err 0.098 m (width 0.234 vs ref 0.331 at 17.40s) | FOOT DRIFT 0.077 m > 0.050 m"
+    }
+  ],
+  "finished_utc": "2026-12-09T03:42:36.956332+00:00"
+}

@@ -1,0 +1,117 @@
+{
+  "checkpoint": "/home/cx/k1_supermimic_ws/supermimic/logs/SuperMimic-GenCoord-K1/2026-12-09_08-47-09/policy_motion.onnx",
+  "exit": 0,
+  "counts": {
+    "pass": 15,
+    "drift": 0,
+    "fall": 0
+  },
+  "cases": [
+    {
+      "delay_steps": 0,
+      "gain": 0.9,
+      "result": "pass",
+      "max_xy_drift_m": 0.105,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.077 rad | mean trunk pos err 0.053 m (max 0.106) | max xy drift 0.105 m | no fall"
+    },
+    {
+      "delay_steps": 0,
+      "gain": 1.0,
+      "result": "pass",
+      "max_xy_drift_m": 0.108,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.077 rad | mean trunk pos err 0.050 m (max 0.109) | max xy drift 0.108 m | no fall"
+    },
+    {
+      "delay_steps": 0,
+      "gain": 1.1,
+      "result": "pass",
+      "max_xy_drift_m": 0.11,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.079 rad | mean trunk pos err 0.052 m (max 0.111) | max xy drift 0.110 m | no fall"
+    },
+    {
+      "delay_steps": 2,
+      "gain": 0.9,
+      "result": "pass",
+      "max_xy_drift_m": 0.1,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.077 rad | mean trunk pos err 0.051 m (max 0.101) | max xy drift 0.100 m | no fall"
+    },
+    {
+      "delay_steps": 2,
+      "gain": 1.0,
+      "result": "pass",
+      "max_xy_drift_m": 0.104,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.076 rad | mean trunk pos err 0.049 m (max 0.105) | max xy drift 0.104 m | no fall"
+    },
+    {
+      "delay_steps": 2,
+      "gain": 1.1,
+      "result": "pass",
+      "max_xy_drift_m": 0.106,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.050 m (max 0.107) | max xy drift 0.106 m | no fall"
+    },
+    {
+      "delay_steps": 4,
+      "gain": 0.9,
+      "result": "pass",
+      "max_xy_drift_m": 0.099,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.077 rad | mean trunk pos err 0.051 m (max 0.100) | max xy drift 0.099 m | no fall"
+    },
+    {
+      "delay_steps": 4,
+      "gain": 1.0,
+      "result": "pass",
+      "max_xy_drift_m": 0.104,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.053 m (max 0.105) | max xy drift 0.104 m | no fall"
+    },
+    {
+      "delay_steps": 4,
+      "gain": 1.1,
+      "result": "pass",
+      "max_xy_drift_m": 0.143,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.068 m (max 0.143) | max xy drift 0.143 m | no fall"
+    },
+    {
+      "delay_steps": 6,
+      "gain": 0.9,
+      "result": "pass",
+      "max_xy_drift_m": 0.101,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.055 m (max 0.102) | max xy drift 0.101 m | no fall"
+    },
+    {
+      "delay_steps": 6,
+      "gain": 1.0,
+      "result": "pass",
+      "max_xy_drift_m": 0.098,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.077 rad | mean trunk pos err 0.050 m (max 0.100) | max xy drift 0.098 m | no fall"
+    },
+    {
+      "delay_steps": 6,
+      "gain": 1.1,
+      "result": "pass",
+      "max_xy_drift_m": 0.128,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.065 m (max 0.128) | max xy drift 0.128 m | no fall"
+    },
+    {
+      "delay_steps": 8,
+      "gain": 0.9,
+      "result": "pass",
+      "max_xy_drift_m": 0.099,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.054 m (max 0.101) | max xy drift 0.099 m | no fall"
+    },
+    {
+      "delay_steps": 8,
+      "gain": 1.0,
+      "result": "pass",
+      "max_xy_drift_m": 0.135,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.077 rad | mean trunk pos err 0.068 m (max 0.135) | max xy drift 0.135 m | no fall"
+    },
+    {
+      "delay_steps": 8,
+      "gain": 1.1,
+      "result": "pass",
+      "max_xy_drift_m": 0.142,
+      "detail": "ran 21.46s / 21.46s | mean joint err 0.081 rad | mean trunk pos err 0.067 m (max 0.142) | max xy drift 0.142 m | no fall"
+    }
+  ],
+  "finished_utc": "2026-12-09T01:33:06.845562+00:00"
+}

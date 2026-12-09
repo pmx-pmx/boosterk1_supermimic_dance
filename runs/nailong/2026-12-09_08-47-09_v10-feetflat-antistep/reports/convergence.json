@@ -1,0 +1,35 @@
+{
+  "Episode_Reward/feet_lin_vel": {
+    "converged_iteration": 5980,
+    "final_value": 0.6622195963144303,
+    "start_value": 0.0072923616061598305,
+    "range": 0.6769848462452501,
+    "tail_slope_per_1k_iter": 0.013981435017796211,
+    "tail_drift": 0.01384162066761825,
+    "still_moving": false,
+    "last_iteration": 9990,
+    "points": 1000
+  },
+  "Metrics/motion/error_anchor_pos": {
+    "converged_iteration": 4370,
+    "final_value": 0.19783767234981064,
+    "start_value": 0.26834911137819295,
+    "range": 0.5318369486927986,
+    "tail_slope_per_1k_iter": -0.014447774974176056,
+    "tail_drift": -0.014303297224434295,
+    "still_moving": false,
+    "last_iteration": 9990,
+    "points": 1000
+  },
+  "Train/mean_reward": {
+    "converged_iteration": 5240,
+    "final_value": 52.428122637920026,
+    "start_value": 1.1370316573321817,
+    "range": 51.57016559404563,
+    "tail_slope_per_1k_iter": 0.34269524469085944,
+    "tail_drift": 0.3358413397970422,
+    "still_moving": false,
+    "last_iteration": 9990,
+    "points": 998
+  }
+}

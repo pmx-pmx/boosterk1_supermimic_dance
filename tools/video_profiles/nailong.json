@@ -1,0 +1,22 @@
+{
+  "name": "nailong",
+  "run_root": "supermimic/logs/SuperMimic-GenCoord-K1",
+  "supermimic_dir": "supermimic",
+  "supermimic_python": "supermimic/.venv/bin/python",
+  "wandb_dir": "supermimic/wandb",
+  "backends": {
+    "mjlab": {
+      "task": "SuperMimic-GenCoord-K1",
+      "device": "cuda:0",
+      "width": 1280,
+      "height": 720,
+      "fps": 25
+    },
+    "mujoco": {
+      "driver": "supermimic",
+      "play": "k1_supermimic/training/sim2sim_mujoco.py",
+      "xml": "mjlab_research/src/mjlab/asset_zoo/robots/booster_k1/xmls/k1_22dof_mjlab.xml",
+      "options": ["--delay_steps", "4", "--max_drift", "0.20", "--max_foot_drift", "0.05", "--max_spacing_err", "0.03"]
+    }
+  }
+}

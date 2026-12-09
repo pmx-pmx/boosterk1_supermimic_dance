@@ -1,0 +1,30 @@
+{
+  "name": "k1-backflip",
+  "run_root": "/home/cx/k1_backflip/deps/booster_train/logs/rsl_rl/k1_backflip",
+  "backends": {
+    "isaac": {
+      "task": "Booster-K1-Backflip-SoftLanding-v0-Play",
+      "task_module": "booster_train.tasks",
+      "workdir": "/home/cx/k1_backflip/deps/booster_train",
+      "server_env": "/home/cx/k1_backflip/server.env",
+      "motion": "/home/cx/k1_backflip/deps/booster_assets/motions/K1/k1_backflip_full_vlim_hold.npz",
+      "overrides": ["env.commands.motion.debug_vis=false", "env.commands.motion.start_frame_prob=1.0"],
+      "steps": 500,
+      "control_hz": 50,
+      "width": 1280,
+      "height": 720
+    },
+    "mujoco": {
+      "driver": "backflip",
+      "python": "/mnt/data/cx/k1_backflip/venv/bin/python",
+      "workdir": "/home/cx/k1_backflip/deps/booster_deploy",
+      "evaluator": "/home/cx/k1_backflip/project/k1_backflip_train/scripts/mujoco_backflip_eval.py",
+      "motion": "/home/cx/k1_backflip/deps/booster_assets/motions/K1/k1_backflip_full_vlim_hold.npz",
+      "episodes": 1,
+      "width": 640,
+      "height": 360,
+      "fps": 50,
+      "options": ["--torque-speed-curve"]
+    }
+  }
+}

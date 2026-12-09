@@ -1,0 +1,16 @@
+delay=0 steps ( 0 ms)  gain=0.9 : ran 21.46s / 21.46s | mean joint err 0.052 rad | mean trunk pos err 0.075 m (max 0.177) | max xy drift 0.177 m | no fall
+delay=0 steps ( 0 ms)  gain=1.0 : ran 21.46s / 21.46s | mean joint err 0.052 rad | mean trunk pos err 0.046 m (max 0.124) | max xy drift 0.124 m | no fall
+delay=0 steps ( 0 ms)  gain=1.1 : ran 21.46s / 21.46s | mean joint err 0.051 rad | mean trunk pos err 0.036 m (max 0.092) | max xy drift 0.091 m | no fall
+delay=2 steps (10 ms)  gain=0.9 : ran 21.46s / 21.46s | mean joint err 0.051 rad | mean trunk pos err 0.094 m (max 0.159) | max xy drift 0.159 m | no fall
+delay=2 steps (10 ms)  gain=1.0 : ran 21.46s / 21.46s | mean joint err 0.050 rad | mean trunk pos err 0.102 m (max 0.230) | max xy drift 0.230 m | DRIFT 0.23 m > 0.20 m
+delay=2 steps (10 ms)  gain=1.1 : ran 21.46s / 21.46s | mean joint err 0.052 rad | mean trunk pos err 0.031 m (max 0.088) | max xy drift 0.088 m | no fall
+delay=4 steps (20 ms)  gain=0.9 : ran 21.46s / 21.46s | mean joint err 0.052 rad | mean trunk pos err 0.118 m (max 0.215) | max xy drift 0.215 m | DRIFT 0.21 m > 0.20 m
+delay=4 steps (20 ms)  gain=1.0 : ran 21.46s / 21.46s | mean joint err 0.051 rad | mean trunk pos err 0.078 m (max 0.160) | max xy drift 0.160 m | no fall
+delay=4 steps (20 ms)  gain=1.1 : ran 21.46s / 21.46s | mean joint err 0.053 rad | mean trunk pos err 0.084 m (max 0.220) | max xy drift 0.220 m | DRIFT 0.22 m > 0.20 m
+delay=6 steps (30 ms)  gain=0.9 : ran 21.46s / 21.46s | mean joint err 0.054 rad | mean trunk pos err 0.172 m (max 0.342) | max xy drift 0.339 m | DRIFT 0.34 m > 0.20 m
+delay=6 steps (30 ms)  gain=1.0 : ran 21.46s / 21.46s | mean joint err 0.052 rad | mean trunk pos err 0.110 m (max 0.217) | max xy drift 0.217 m | DRIFT 0.22 m > 0.20 m
+delay=6 steps (30 ms)  gain=1.1 : ran 21.46s / 21.46s | mean joint err 0.053 rad | mean trunk pos err 0.125 m (max 0.241) | max xy drift 0.241 m | DRIFT 0.24 m > 0.20 m
+delay=8 steps (40 ms)  gain=0.9 : ran 21.46s / 21.46s | mean joint err 0.057 rad | mean trunk pos err 0.207 m (max 0.426) | max xy drift 0.426 m | DRIFT 0.43 m > 0.20 m
+delay=8 steps (40 ms)  gain=1.0 : ran 21.46s / 21.46s | mean joint err 0.053 rad | mean trunk pos err 0.148 m (max 0.287) | max xy drift 0.283 m | DRIFT 0.28 m > 0.20 m
+delay=8 steps (40 ms)  gain=1.1 : ran 21.46s / 21.46s | mean joint err 0.054 rad | mean trunk pos err 0.151 m (max 0.265) | max xy drift 0.263 m | DRIFT 0.26 m > 0.20 m
+FAIL: 9 / 15 cases fell, drifted or errored -> do not deploy

@@ -1,0 +1,31 @@
+{
+  "host": "192.168.9.11",
+  "workspace": "/home/cx/k1_supermimic_ws",
+  "pid": 327586,
+  "gpu": 1,
+  "gpu_uuid": "GPU-3a8619e1-7783-76e8-4157-68badaf50af6",
+  "run_name": "k1_nailong_laugh_v10_20000",
+  "task": "SuperMimic-GenCoord-K1",
+  "max_iterations": 20000,
+  "num_envs": 8192,
+  "save_interval": 2000,
+  "motion_file": "/home/cx/k1_supermimic_ws/motions/nailong_laugh_v10_k1_stand.npz",
+  "motion_sha256": "0aa78fee83cba52338cd4de012fff0bd565e97f6fcb83af4e84dc9153117c6e9",
+  "log_file": "/home/cx/k1_supermimic_ws/runlogs/k1_nailong_laugh_v10_20000_20261206T160504Z.log",
+  "pid_file": "/home/cx/k1_supermimic_ws/runlogs/k1_nailong_laugh_v10_20000_20261206T160504Z.pid",
+  "started_at_utc": "2026-12-06T16:05:05.224483+00:00",
+  "command": [
+    "bash",
+    "/home/cx/k1_supermimic_ws/train_nailong_laugh_v8.sh"
+  ],
+  "environment": {
+    "GPU": "1",
+    "CUDA_VISIBLE_DEVICES": "1",
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    "WANDB_MODE": "offline",
+    "MAX_ITERATIONS": "20000",
+    "NUM_ENVS": "8192",
+    "RUN_NAME": "k1_nailong_laugh_v10_20000",
+    "MOTION_FILE": "/home/cx/k1_supermimic_ws/motions/nailong_laugh_v10_k1_stand.npz"
+  }
+}
