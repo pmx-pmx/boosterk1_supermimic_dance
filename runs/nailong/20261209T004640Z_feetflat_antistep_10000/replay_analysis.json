@@ -1,0 +1,94 @@
+{
+  "inputs": {
+    "actor": {
+      "path": "/home/cx/k1_supermimic_ws/supermimic/logs/SuperMimic-GenCoord-K1/2026-12-09_08-47-09/actor.pt",
+      "sha256": "560ce8dd477ebb241bec23654409818464bd8ea552fa7cba4e1a309511262b0c"
+    },
+    "motion": {
+      "path": "/home/cx/k1_supermimic_ws/motions/nailong_laugh_v10_k1_stand_feetflat.npz",
+      "sha256": "3784442c34802cb4a79550741511dc2ab3f8b19e4de6bbdd79403e4a4acd0a04"
+    }
+  },
+  "checkpoint_iteration": 9999,
+  "mode": "MuJoCo-Warp play configuration, fixed camera, seed 0, no random external pushes",
+  "delay_ms": 20.0,
+  "foot_friction": {
+    "left": 1.0,
+    "right": 1.0
+  },
+  "reference_frames": 1073,
+  "reference_seconds": 21.46,
+  "video_frames": 537,
+  "video_seconds": 21.48,
+  "first_fall_threshold_crossing": null,
+  "maximum_nonfoot_ground_load_n": 0.0,
+  "whole_clip": {
+    "samples": 1073,
+    "trunk_height_min_m": 0.48459115624427795,
+    "peak_policy_pitch": 60.73759078979492,
+    "peak_policy_pitch_time_s": 14.82,
+    "peak_reference_pitch": 63.29975983475691,
+    "feet": {
+      "left": {
+        "loaded_samples": 1069,
+        "center_net_displacement_cm": 13.88102135723687,
+        "center_max_displacement_cm": 13.88102135723687,
+        "loaded_slip_median_cm_s": 0.45841762107109485,
+        "loaded_slip_p95_cm_s": 0.9318805472500474
+      },
+      "right": {
+        "loaded_samples": 1071,
+        "center_net_displacement_cm": 2.9946466589821203,
+        "center_max_displacement_cm": 7.003751882994195,
+        "loaded_slip_median_cm_s": 0.4757639951182798,
+        "loaded_slip_p95_cm_s": 1.3714221844581032
+      }
+    }
+  },
+  "first_2s": {
+    "samples": 101,
+    "trunk_height_min_m": 0.5460363626480103,
+    "peak_policy_pitch": 2.110337495803833,
+    "peak_policy_pitch_time_s": 0.08,
+    "peak_reference_pitch": 2.2106354002143243,
+    "feet": {
+      "left": {
+        "loaded_samples": 101,
+        "center_net_displacement_cm": 0.560335048460114,
+        "center_max_displacement_cm": 0.5628681933881281,
+        "loaded_slip_median_cm_s": 0.3311923486496105,
+        "loaded_slip_p95_cm_s": 0.5346471449914859
+      },
+      "right": {
+        "loaded_samples": 101,
+        "center_net_displacement_cm": 0.26118294770855843,
+        "center_max_displacement_cm": 0.3273136771116859,
+        "loaded_slip_median_cm_s": 0.21206191244610365,
+        "loaded_slip_p95_cm_s": 0.4756253870774931
+      }
+    }
+  },
+  "first_bow_2_8_to_4_5s": {
+    "samples": 86,
+    "trunk_height_min_m": 0.4919595420360565,
+    "peak_policy_pitch": 60.51992416381836,
+    "peak_policy_pitch_time_s": 3.64,
+    "peak_reference_pitch": 63.271965272356425,
+    "feet": {
+      "left": {
+        "loaded_samples": 86,
+        "center_net_displacement_cm": 1.0308260661591244,
+        "center_max_displacement_cm": 1.0308260661591244,
+        "loaded_slip_median_cm_s": 0.7104710132769289,
+        "loaded_slip_p95_cm_s": 1.0667915922571325
+      },
+      "right": {
+        "loaded_samples": 86,
+        "center_net_displacement_cm": 1.3676201922234998,
+        "center_max_displacement_cm": 1.3676201922234998,
+        "loaded_slip_median_cm_s": 0.7542619476841446,
+        "loaded_slip_p95_cm_s": 1.2363582084560139
+      }
+    }
+  }
+}

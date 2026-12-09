@@ -1,0 +1,16 @@
+delay=0 steps ( 0 ms)  gain=0.9 : ran 21.46s / 21.46s | mean joint err 0.077 rad | mean trunk pos err 0.053 m (max 0.106) | max xy drift 0.105 m | no fall
+delay=0 steps ( 0 ms)  gain=1.0 : ran 21.46s / 21.46s | mean joint err 0.077 rad | mean trunk pos err 0.050 m (max 0.109) | max xy drift 0.108 m | no fall
+delay=0 steps ( 0 ms)  gain=1.1 : ran 21.46s / 21.46s | mean joint err 0.079 rad | mean trunk pos err 0.052 m (max 0.111) | max xy drift 0.110 m | no fall
+delay=2 steps (10 ms)  gain=0.9 : ran 21.46s / 21.46s | mean joint err 0.077 rad | mean trunk pos err 0.051 m (max 0.101) | max xy drift 0.100 m | no fall
+delay=2 steps (10 ms)  gain=1.0 : ran 21.46s / 21.46s | mean joint err 0.076 rad | mean trunk pos err 0.049 m (max 0.105) | max xy drift 0.104 m | no fall
+delay=2 steps (10 ms)  gain=1.1 : ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.050 m (max 0.107) | max xy drift 0.106 m | no fall
+delay=4 steps (20 ms)  gain=0.9 : ran 21.46s / 21.46s | mean joint err 0.077 rad | mean trunk pos err 0.051 m (max 0.100) | max xy drift 0.099 m | no fall
+delay=4 steps (20 ms)  gain=1.0 : ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.053 m (max 0.105) | max xy drift 0.104 m | no fall
+delay=4 steps (20 ms)  gain=1.1 : ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.068 m (max 0.143) | max xy drift 0.143 m | no fall
+delay=6 steps (30 ms)  gain=0.9 : ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.055 m (max 0.102) | max xy drift 0.101 m | no fall
+delay=6 steps (30 ms)  gain=1.0 : ran 21.46s / 21.46s | mean joint err 0.077 rad | mean trunk pos err 0.050 m (max 0.100) | max xy drift 0.098 m | no fall
+delay=6 steps (30 ms)  gain=1.1 : ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.065 m (max 0.128) | max xy drift 0.128 m | no fall
+delay=8 steps (40 ms)  gain=0.9 : ran 21.46s / 21.46s | mean joint err 0.078 rad | mean trunk pos err 0.054 m (max 0.101) | max xy drift 0.099 m | no fall
+delay=8 steps (40 ms)  gain=1.0 : ran 21.46s / 21.46s | mean joint err 0.077 rad | mean trunk pos err 0.068 m (max 0.135) | max xy drift 0.135 m | no fall
+delay=8 steps (40 ms)  gain=1.1 : ran 21.46s / 21.46s | mean joint err 0.081 rad | mean trunk pos err 0.067 m (max 0.142) | max xy drift 0.142 m | no fall
+PASS: no fall and no drift in all 15 cases (delay 0-8 steps x gain 0.9/1.0/1.1)

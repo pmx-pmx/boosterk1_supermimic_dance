@@ -1,0 +1,90 @@
+{
+  "run_name": "k1_nailong_laugh_v10_feetflat_antistep_10000",
+  "task": "SuperMimic-GenCoord-K1",
+  "code_commit": "24f07593fa090fec1cc7d997c0cd4d1b66faf9f2",
+  "gpu": 0,
+  "num_envs": 4096,
+  "motion": "motions/nailong_laugh_v10_k1_stand_feetflat.npz",
+  "started_utc": "2026-12-09T00:46:42.626324+00:00",
+  "finished_utc": "2026-12-09T01:32:44.046987+00:00",
+  "max_iterations": 10000,
+  "log_interval": 10,
+  "logged_progress_rows": 1000,
+  "save_interval": 1111,
+  "last_checkpoint_index": 9999,
+  "training_exit": 0,
+  "wandb_offline_run_id": "zl5f0ca0",
+  "baseline_run": "../20261208T161220Z_feetflat_robust",
+  "sim2sim": {
+    "baseline": {
+      "pass": 6,
+      "drift": 9,
+      "fall": 0
+    },
+    "new": {
+      "pass": 15,
+      "drift": 0,
+      "fall": 0
+    },
+    "max_xy_drift_m": {
+      "baseline": 0.426,
+      "new": 0.143
+    }
+  },
+  "training_root_error_m": {
+    "baseline": 0.13891513428464533,
+    "new": 0.19783767234981064
+  },
+  "replay_forward_displacement_cm": {
+    "baseline": {
+      "left": {
+        "net_forward_cm": 26.497061145517453,
+        "maximum_forward_cm": 26.497061145517453
+      },
+      "right": {
+        "net_forward_cm": 20.46992291764118,
+        "maximum_forward_cm": 26.225025944998144
+      }
+    },
+    "new": {
+      "left": {
+        "net_forward_cm": 7.131242679624799,
+        "maximum_forward_cm": 7.131242679624799
+      },
+      "right": {
+        "net_forward_cm": -2.7952191610204262,
+        "maximum_forward_cm": 0.0
+      }
+    }
+  },
+  "files": {
+    "training.log": {
+      "sha256": "48bdb722dbd30f237ac5722a995f39d8a06205b1bf72dd24389752869ce29c05",
+      "bytes": 4436512
+    },
+    "run-zl5f0ca0.wandb": {
+      "sha256": "8f0964a2089d24679fe5454fd0fea13ceac5a989449364de668493903e8b0eaf",
+      "bytes": 7316508
+    },
+    "convergence.json": {
+      "sha256": "12d892a6b388313eac33c07332637d1befa3beda7b7a22a01cdbbec30169a93a",
+      "bytes": 1047
+    },
+    "replay_analysis.json": {
+      "sha256": "9f88f612e3dad8af44105db4186f060b93eb04da573c3d230a72b7d889858a1c",
+      "bytes": 3221
+    },
+    "replay_rollout.csv": {
+      "sha256": "6c3fe54ce7ff14b6d875d1a5f4530bf7d687842fbdc3b41e0e1574ab2ef257bf",
+      "bytes": 266622
+    },
+    "sim2sim_sweep.log": {
+      "sha256": "492e5c1117765dd61d5850b6f1a3e994c6e52ac35b3b446d0ef1aa189e2739db",
+      "bytes": 2405
+    },
+    "baseline_sim2sim_sweep.log": {
+      "sha256": "2029db28de62d07a65c029dadb5058a3fef61146dd68a5c541aa0e6aa1643d55",
+      "bytes": 2512
+    }
+  }
+}
