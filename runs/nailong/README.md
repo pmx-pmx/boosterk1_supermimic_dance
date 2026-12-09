@@ -1,6 +1,6 @@
 # Nailong 训练档案
 
-当前已归档 **8 次 Nailong 训练**，其中 **7 次完成，1 次失败或中断**。以下时间为训练机时间（UTC+8）。
+当前已归档 **9 次 Nailong 训练**，其中 **8 次完成，1 次失败或中断**。以下时间为训练机时间（UTC+8）。
 
 | 启动时间 | 版本 | 状态 | 配置轮数 | 最新保存轮次 | 原训练环境回放 |
 | --- | --- | --- | ---: | ---: | --- |
@@ -33,6 +33,7 @@ SuperMimic 每 10 轮输出一条训练指标，训练按固定间隔覆盖 `act
 
 | 启动时间 | 版本 | 状态 | 保存轮次 | 日志 | 训练环境 | 原生 MuJoCo |
 | --- | --- | --- | ---: | --- | --- | --- |
+| 12-10 01:27:50 | [v10_sym_balanced_r1](20261209T172750.090401Z_v10_sym_balanced_r1/run.json) | 完成 | 19999 | [日志](20261209T172750.090401Z_v10_sym_balanced_r1/train.log) | [MP4](20261209T172750.090401Z_v10_sym_balanced_r1/videos/mjlab/mjlab.mp4) | [MP4](20261209T172750.090401Z_v10_sym_balanced_r1/videos/mujoco/mujoco.mp4) |
 | 12-09 23:43:59 | [v10_sym_balanced](20261209T154359.778437Z_v10_sym_balanced/run.json) | 完成 | 19999 | [日志](20261209T154359.778437Z_v10_sym_balanced/train.log) | [MP4](20261209T154359.778437Z_v10_sym_balanced/videos/mjlab/mjlab.mp4) | [MP4](20261209T154359.778437Z_v10_sym_balanced/videos/mujoco/mujoco.mp4) |
 | 12-09 18:42:41 | [v10_balanced](20261209T104241.046383Z_v10_balanced/run.json) | 完成 | 9999 | [日志](20261209T104241.046383Z_v10_balanced/train.log) | [MP4](20261209T104241.046383Z_v10_balanced/videos/mjlab/mjlab.mp4) | [MP4](20261209T104241.046383Z_v10_balanced/videos/mujoco/mujoco.mp4) |
 <!-- /nailong-training-sync -->

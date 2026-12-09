@@ -1,0 +1,15 @@
+{
+  "simulator": "mjlab (MuJoCo Warp)",
+  "play_configuration": true,
+  "seed": 0,
+  "steps": 1072,
+  "requested_steps": 1072,
+  "simulated_seconds": 21.44,
+  "reference_frames": 1073,
+  "final_reference_frame": 1072,
+  "completed_full_motion": true,
+  "termination": [],
+  "min_trunk_height_m": 0.47185495495796204,
+  "video_frames": 537,
+  "video_fps": 25
+}
