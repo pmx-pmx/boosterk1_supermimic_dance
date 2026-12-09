@@ -1,0 +1,68 @@
+{
+  "Episode_Reward/feet_lin_vel": {
+    "converged_iteration": 4100,
+    "final_value": 0.5859833132028581,
+    "start_value": 0.007818852037707984,
+    "range": 0.5861812836224637,
+    "tail_slope_per_1k_iter": -0.005407717908211903,
+    "tail_drift": -0.005353640729129783,
+    "still_moving": false,
+    "last_iteration": 9990,
+    "points": 1000
+  },
+  "Episode_Reward/feet_pos": {
+    "converged_iteration": 6820,
+    "final_value": 0.5296696047782898,
+    "start_value": 0.004341655627358705,
+    "range": 0.5850711217964999,
+    "tail_slope_per_1k_iter": -0.007020240843635721,
+    "tail_drift": -0.006950038435199363,
+    "still_moving": false,
+    "last_iteration": 9990,
+    "points": 1000
+  },
+  "Episode_Reward/feet_slip": {
+    "converged_iteration": 7990,
+    "final_value": -0.08144645122140645,
+    "start_value": -0.02250431010266766,
+    "range": 0.1257273740158417,
+    "tail_slope_per_1k_iter": -0.0013549686543154141,
+    "tail_drift": -0.00134141896777226,
+    "still_moving": false,
+    "last_iteration": 9990,
+    "points": 1000
+  },
+  "Episode_Reward/feet_spacing": {
+    "converged_iteration": 5860,
+    "final_value": 0.520917797023058,
+    "start_value": 0.010394852578174324,
+    "range": 0.574355345547665,
+    "tail_slope_per_1k_iter": 0.010627439435165826,
+    "tail_drift": 0.010521165040814167,
+    "still_moving": false,
+    "last_iteration": 9990,
+    "points": 1000
+  },
+  "Metrics/motion/error_anchor_pos": {
+    "converged_iteration": 8000,
+    "final_value": 0.24214173682034015,
+    "start_value": 0.27645169720053675,
+    "range": 0.4641640749573708,
+    "tail_slope_per_1k_iter": 0.013663673475451795,
+    "tail_drift": 0.013527036740697279,
+    "still_moving": false,
+    "last_iteration": 9990,
+    "points": 1000
+  },
+  "Train/mean_reward": {
+    "converged_iteration": 5480,
+    "final_value": 58.301617930387096,
+    "start_value": 0.9283629939560875,
+    "range": 57.513232012164124,
+    "tail_slope_per_1k_iter": -0.04250222835468687,
+    "tail_drift": -0.04165218378759313,
+    "still_moving": false,
+    "last_iteration": 9990,
+    "points": 998
+  }
+}

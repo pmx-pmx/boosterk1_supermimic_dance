@@ -1,0 +1,172 @@
+{
+  "run_name": "k1_nailong_laugh_v10_feetflat_stance",
+  "task": "SuperMimic-GenCoord-K1",
+  "code_commit": "265a944d3ebcaf7719b2a57227a7850a3778b729",
+  "gpu": 0,
+  "num_envs": 4096,
+  "motion": "motions/nailong_laugh_v10_k1_stand_feetflat.npz",
+  "started_utc": "2026-12-09T02:48:13.865176+00:00",
+  "finished_utc": "2026-12-09T03:42:03.976219+00:00",
+  "max_iterations": 10000,
+  "log_interval": 10,
+  "logged_progress_rows": 1000,
+  "save_interval": 1111,
+  "last_checkpoint_index": 9999,
+  "training_exit": 0,
+  "wandb_offline_run_id": "wkx4i3my",
+  "checkpoint_checksums": {
+    "actor.pt": "0526ec6a4a6782405cdcad445f79e679484f13455e2a619a0db4fa2f532860bc",
+    "policy_motion.onnx": "4634fbda10984409230a07182a3bc397739616fe3f381429cfc56bbbaa457733"
+  },
+  "baseline_run": "../20261209T004640Z_feetflat_antistep_10000",
+  "sim2sim": {
+    "baseline": {
+      "counts": {
+        "pass": 0,
+        "trunk_drift": 0,
+        "foot_drift": 15,
+        "spacing": 0,
+        "fall": 0
+      },
+      "peak_trunk_drift_m": 0.143,
+      "peak_foot_drift_m": 0.212,
+      "peak_spacing_err_m": 0.229,
+      "foot_drift_violations": 15,
+      "spacing_violations": 15
+    },
+    "new": {
+      "counts": {
+        "pass": 0,
+        "trunk_drift": 0,
+        "foot_drift": 8,
+        "spacing": 7,
+        "fall": 0
+      },
+      "peak_trunk_drift_m": 0.071,
+      "peak_foot_drift_m": 0.129,
+      "peak_spacing_err_m": 0.139,
+      "foot_drift_violations": 8,
+      "spacing_violations": 15
+    }
+  },
+  "training_metrics": {
+    "Episode_Reward/feet_lin_vel": 0.5859833132028581,
+    "Episode_Reward/feet_pos": 0.5296696047782898,
+    "Episode_Reward/feet_slip": -0.08144645122140645,
+    "Episode_Reward/feet_spacing": 0.520917797023058,
+    "Metrics/motion/error_anchor_pos": 0.24214173682034015,
+    "Train/mean_reward": 58.301617930387096
+  },
+  "reference_fk": {
+    "frames": 1073,
+    "fps": 50.0,
+    "xml_sha256": "5f46e77116d4d2d4c314fbe717151ba3db43edb259e7ca11b35de77e16ae6184",
+    "motion_sha256": "3784442c34802cb4a79550741511dc2ab3f8b19e4de6bbdd79403e4a4acd0a04",
+    "spacing_before_17s_m": {
+      "ankle_spacing_xy_m": [
+        0.19239728871703832,
+        0.19240196626436268
+      ],
+      "collision_center_spacing_xy_m": [
+        0.192787012480816,
+        0.19279104994704108
+      ]
+    }
+  },
+  "replay_comparison": {
+    "samples": [
+      {
+        "t_s": 0.0,
+        "reference_ankle_spacing_m": 0.1924002250923753,
+        "reference_lateral_ankle_spacing_m": 0.19240007698332984,
+        "reference_mesh_spacing_m": 0.19278915515435563,
+        "previous_mesh_spacing_m": 0.19278915252307907,
+        "previous_lateral_mesh_spacing_m": 0.1927890032529831,
+        "new_mesh_spacing_m": 0.19278915252307907,
+        "new_lateral_mesh_spacing_m": 0.1927890032529831,
+        "new_ankle_spacing_m": 0.1924002236005128
+      },
+      {
+        "t_s": 5.0,
+        "reference_ankle_spacing_m": 0.19239996478514976,
+        "reference_lateral_ankle_spacing_m": 0.19239981628797836,
+        "reference_mesh_spacing_m": 0.19278885860690503,
+        "previous_mesh_spacing_m": 0.16163071161513085,
+        "previous_lateral_mesh_spacing_m": 0.1614234372973442,
+        "new_mesh_spacing_m": 0.17376788019557624,
+        "new_lateral_mesh_spacing_m": 0.17374850064516068,
+        "new_ankle_spacing_m": 0.179646726407317
+      },
+      {
+        "t_s": 10.0,
+        "reference_ankle_spacing_m": 0.19239931707345614,
+        "reference_lateral_ankle_spacing_m": 0.1923991702526788,
+        "reference_mesh_spacing_m": 0.19278845072023412,
+        "previous_mesh_spacing_m": 0.11305795729019805,
+        "previous_lateral_mesh_spacing_m": 0.11010797321796417,
+        "new_mesh_spacing_m": 0.1706208944850617,
+        "new_lateral_mesh_spacing_m": 0.17040829360485077,
+        "new_ankle_spacing_m": 0.1775245180465625
+      },
+      {
+        "t_s": 17.0,
+        "reference_ankle_spacing_m": 0.19239983666782123,
+        "reference_lateral_ankle_spacing_m": 0.19239968879724892,
+        "reference_mesh_spacing_m": 0.19278883143550027,
+        "previous_mesh_spacing_m": 0.08547561735754429,
+        "previous_lateral_mesh_spacing_m": 0.08203480020165443,
+        "new_mesh_spacing_m": 0.16964389101751734,
+        "new_lateral_mesh_spacing_m": 0.1696120873093605,
+        "new_ankle_spacing_m": 0.1772533982871664
+      },
+      {
+        "t_s": 21.44,
+        "reference_ankle_spacing_m": 0.3991822583913996,
+        "reference_lateral_ankle_spacing_m": 0.38051223282712143,
+        "reference_mesh_spacing_m": 0.4185144426146137,
+        "previous_mesh_spacing_m": 0.3375515340596617,
+        "previous_lateral_mesh_spacing_m": 0.32274919003248215,
+        "new_mesh_spacing_m": 0.37344034683525323,
+        "new_lateral_mesh_spacing_m": 0.34785762429237366,
+        "new_ankle_spacing_m": 0.37799321170285927
+      }
+    ],
+    "max_stance_vector_error_before_17s_m": 0.01867853907760097,
+    "first_bow": {
+      "video_seconds": 21.48,
+      "first_fall_threshold": null,
+      "policy_first_bow_peak_deg": 28.529172897338867,
+      "reference_first_bow_peak_deg": 63.271965272356425
+    }
+  },
+  "files": {
+    "training.log": {
+      "sha256": "29f698b34402fd1691668cab5276987e1c439f7d4ae3a85bbec1fe8138282825",
+      "bytes": 4908963
+    },
+    "run-wkx4i3my.wandb": {
+      "sha256": "f9405f3ac90202c598757f19830fa6f597ea252d201b044d872e3d7b235ffa52",
+      "bytes": 7513394
+    },
+    "convergence.json": {
+      "sha256": "638b5434c92d280c415595fbad973b41a1b29da7bbaaca5367de7119d8cc424c",
+      "bytes": 2104
+    },
+    "replay_analysis.json": {
+      "sha256": "97c2bdb8f233d2ab6c4cdaf2ae979e110ec0d28a37ae0425d8731cbb7fdd85a6",
+      "bytes": 3217
+    },
+    "replay_rollout.csv": {
+      "sha256": "6343926dc71b44504112e7649977d4f0889855e21c30dc77fb06c4b58c977dbc",
+      "bytes": 352938
+    },
+    "sim2sim_sweep.log": {
+      "sha256": "df422cb2a6f9c5bd57c31d1e619471003d42bcfe2c1522a1175ed7d254430fdb",
+      "bytes": 4001
+    },
+    "baseline_sim2sim_sweep.log": {
+      "sha256": "7aa414c40b8945a8c740f020b71323cd4f1dc8ce50243bc13a12e73cfffd7daa",
+      "bytes": 4022
+    }
+  }
+}
