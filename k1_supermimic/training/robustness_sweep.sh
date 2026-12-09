@@ -23,7 +23,7 @@ for d in 0 2 4 6 8; do
   done
 done
 if [[ $fails -eq 0 ]]; then
-  echo "PASS: no fall and no drift in all 15 cases (delay 0-8 steps x gain 0.9/1.0/1.1)"
+  echo "PASS: no fall, no trunk/foot drift, stance spacing kept in all 15 cases (delay 0-8 steps x gain 0.9/1.0/1.1)"
   exit 0
 fi
 echo "FAIL: $fails / 15 cases fell, drifted or errored -> do not deploy"

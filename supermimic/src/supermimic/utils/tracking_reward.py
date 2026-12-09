@@ -50,6 +50,16 @@ class TrackingRewardParams:
   ``feet_idx`` (tracked-body rows) enables the feet linear-velocity term: the feet
   must move like the reference feet in the world, so a stance foot that the
   reference keeps still cannot step or slide (std in m/s).
+  The other feet terms (all need ``feet_idx`` = (left, right)):
+  * ``feet_pos``: feet position relative to the root (re-anchored like body_pos)
+    with its own, tight std (m), so the feet stay under the trunk as in the
+    reference;
+  * ``feet_spacing``: horizontal left-minus-right foot vector vs the reference
+    (std m); invariant to the root anchor, keeps stance width and relative
+    fore-aft offset (anti feet-inward / stance-rotation creep);
+  * ``feet_slip``: penalty weight on the norm of the horizontal feet velocity
+    error (m/s). Unlike a Gaussian kernel it has a constant gradient at small
+    errors, so slow sub-cm/s slides that ratchet over a clip are still pushed back.
   """
 
   root_pos: tuple[float, float] = (0.5, 0.3)
@@ -62,6 +72,9 @@ class TrackingRewardParams:
   joint_limit: float = 2.0
   feet_idx: tuple[int, ...] = ()
   feet_lin_vel: tuple[float, float] = (0.0, 0.1)
+  feet_pos: tuple[float, float] = (0.0, 0.05)
+  feet_spacing: tuple[float, float] = (0.0, 0.03)
+  feet_slip: float = 0.0
 
 
 DEFAULT_TRACKING_REWARD = TrackingRewardParams()
@@ -76,6 +89,11 @@ _ENV_TERMS = {
   "motion_body_ang_vel": "body_ang_vel",
 }
 FEET_LIN_VEL_TERM = "feet_lin_vel"
+FEET_POS_TERM = "feet_pos"
+FEET_SPACING_TERM = "feet_spacing"
+FEET_SLIP_TERM = "feet_slip"
+_FEET_KERNEL_TERMS = (FEET_LIN_VEL_TERM, FEET_POS_TERM, FEET_SPACING_TERM)
+SLIP_EPS = 1e-3  # m/s, smooths the norm at zero
 
 
 def tracking_reward_params_from_env(env) -> TrackingRewardParams:
@@ -91,18 +109,37 @@ def tracking_reward_params_from_env(env) -> TrackingRewardParams:
     kw["action_rate"] = -float(rewards["action_rate_l2"].weight)
   if "joint_limit" in rewards:
     kw["joint_limit"] = -float(rewards["joint_limit"].weight)
-  feet = rewards.get(FEET_LIN_VEL_TERM)
-  if feet is not None and feet.weight != 0.0:
+  feet_idx: tuple[int, ...] | None = None
+  for name in (*_FEET_KERNEL_TERMS, FEET_SLIP_TERM):
+    term = rewards.get(name)
+    if term is None or term.weight == 0.0:
+      continue
     body_names = list(env.command_manager.get_term("motion").cfg.body_names)
-    names = feet.params["body_names"]
+    names = term.params["body_names"]
     missing = [n for n in names if n not in body_names]
     if missing:
-      raise ValueError(f"{FEET_LIN_VEL_TERM}: {missing} are not tracked bodies {body_names}")
-    kw["feet_idx"] = tuple(body_names.index(n) for n in names)
-    kw["feet_lin_vel"] = (float(feet.weight), float(feet.params["std"]))
+      raise ValueError(f"{name}: {missing} are not tracked bodies {body_names}")
+    idx = tuple(body_names.index(n) for n in names)
+    if feet_idx is not None and idx != feet_idx:
+      raise ValueError(f"{name}: feet {names} differ from the other feet terms")
+    if name == FEET_SPACING_TERM and len(idx) != 2:
+      raise ValueError(f"{name} needs exactly (left, right) feet, got {names}")
+    feet_idx = idx
+    if name == FEET_SLIP_TERM:
+      kw["feet_slip"] = -float(term.weight)
+    else:
+      kw[name] = (float(term.weight), float(term.params["std"]))
+  if feet_idx is not None:
+    kw["feet_idx"] = feet_idx
   params = TrackingRewardParams(**kw)
   print(f"[INFO] WM tracking reward: {params}")
   return params
+
+
+def feet_slip_error(vel: torch.Tensor, tgt_vel: torch.Tensor) -> torch.Tensor:
+  """Mean over feet of the smoothed norm of the horizontal velocity error (m/s)."""
+  err = torch.sum((vel[..., :2] - tgt_vel[..., :2]) ** 2, dim=-1)
+  return (torch.sqrt(err + SLIP_EPS**2) - SLIP_EPS).mean(-1)
 
 
 def tracking_reward(
@@ -150,7 +187,18 @@ def tracking_reward(
     feet = list(p.feet_idx)
     err = torch.sum((pred_lin_vel[..., feet, :] - tgt_lin_vel[..., feet, :]) ** 2, dim=-1)
     terms.append((err.mean(-1), *p.feet_lin_vel))
+  feet = list(p.feet_idx)
+  if feet and p.feet_pos[0] != 0.0:
+    err = torch.sum((pred_pos[..., feet, :] - tgt_pos[..., feet, :]) ** 2, dim=-1)
+    terms.append((err.mean(-1), *p.feet_pos))
+  if feet and p.feet_spacing[0] != 0.0:
+    l, r = feet
+    pred_d = pred_pos[..., l, :2] - pred_pos[..., r, :2]
+    tgt_d = tgt_pos[..., l, :2] - tgt_pos[..., r, :2]
+    terms.append((torch.sum((pred_d - tgt_d) ** 2, dim=-1), *p.feet_spacing))
   reward = sum(w * torch.exp(-err / std**2) for err, w, std in terms)
+  if feet and p.feet_slip != 0.0:
+    reward = reward - p.feet_slip * feet_slip_error(pred_lin_vel[..., feet, :], tgt_lin_vel[..., feet, :])
   action_rate = torch.sum((action - last_action) ** 2, dim=-1)
   joint_pos, _ = joint_state.chunk(2, dim=-1)
   lo, hi = soft_joint_pos_limits.unbind(-1)

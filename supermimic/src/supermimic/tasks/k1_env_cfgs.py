@@ -9,13 +9,16 @@ Same overrides SuperMimic applies to G1 in supermimic/tasks/env_cfgs.py
     command delay 2-8 physics steps, kp/kd x U(0.9, 1.1) ("pd_gains") and random
     pushes ("push_robot", scaled to K1)
   * base_com x range widened to +-4 cm (mjlab default +-2.5 cm)
-  * anti-creep: feet linear-velocity tracking term ("feet_lin_vel") and a tighter
-    global root position kernel; SuperMimic's imagined policy reward reads these
+  * anti-creep: feet linear-velocity tracking ("feet_lin_vel"), root-relative feet
+    position ("feet_pos"), stance width / relative foot offset ("feet_spacing"),
+    an L2-norm feet slip penalty ("feet_slip") and a tighter global root kernel; SuperMimic's imagined policy reward reads these
     from cfg.rewards (supermimic.utils.tracking_reward)
   * no self-collision reward, joint-limit weight -2, no end-effector termination
 """
 
 from __future__ import annotations
+
+import torch
 
 from mjlab.envs import ManagerBasedRlEnvCfg
 from mjlab.managers import ObservationGroupCfg, ObservationTermCfg
@@ -69,7 +72,43 @@ SM_BASE_COM_X_RANGE: tuple[float, float] = (-0.04, 0.04)  # m, trunk COM offset 
 #    +-5 cm, so 0.15 still leaves room for them).
 FEET_BODIES: tuple[str, ...] = ("left_ankle_roll_link", "right_ankle_roll_link")
 SM_FEET_LIN_VEL: tuple[float, float] = (1.0, 0.1)  # (weight, std m/s); weight 0 disables
-SM_GLOBAL_ROOT_POS_STD: float = 0.15
+SM_GLOBAL_ROOT_POS_STD: float = 0.10
+
+# Anti feet-inward / residual creep. Run 20261209T004640Z (feetflat_antistep_10000):
+# no more steps, but the stance narrowed monotonically from 0.193 m to 0.082 m over
+# 0-17 s (reference: constant 0.192 m) while loaded feet slid ~0.5 cm/s; the left
+# foot also ended 1-3 cm ahead of the right (stance rotation). The Gaussian
+# feet_lin_vel kernel (std 0.1 m/s) has ~zero gradient at such slow slides and the
+# root-relative body_pos kernel (std 0.3 m) hardly notices 5 cm, so:
+#  * feet_pos: root-relative feet position, tight std (m)
+#  * feet_spacing: left-minus-right foot vector (xy) vs reference, std (m)
+#  * feet_slip: penalty weight on the norm of the feet xy velocity error (m/s)
+SM_FEET_POS: tuple[float, float] = (1.0, 0.05)
+SM_FEET_SPACING: tuple[float, float] = (1.0, 0.03)
+SM_FEET_SLIP: float = -2.0
+
+
+def _feet_rows(command, body_names: tuple[str, ...]) -> list[int]:
+  return [list(command.cfg.body_names).index(n) for n in body_names]
+
+
+def feet_spacing_error_exp(env, command_name: str, std: float, body_names: tuple[str, ...]) -> torch.Tensor:
+  """exp(-|d_robot - d_ref|^2 / std^2), d = left - right foot position (xy)."""
+  command = env.command_manager.get_term(command_name)
+  l, r = _feet_rows(command, body_names)
+  ref = command.body_pos_relative_w[:, l, :2] - command.body_pos_relative_w[:, r, :2]
+  rob = command.robot_body_pos_w[:, l, :2] - command.robot_body_pos_w[:, r, :2]
+  return torch.exp(-torch.sum((rob - ref) ** 2, dim=-1) / std**2)
+
+
+def feet_slip_norm(env, command_name: str, body_names: tuple[str, ...]) -> torch.Tensor:
+  """Mean smoothed norm of the feet xy velocity error vs the reference (m/s)."""
+  from supermimic.utils.tracking_reward import feet_slip_error
+
+  command = env.command_manager.get_term(command_name)
+  idx = _feet_rows(command, body_names)
+  ref = command.to_robot_heading(command.body_lin_vel_w[:, idx])
+  return feet_slip_error(command.robot_body_lin_vel_w[:, idx], ref)
 
 
 def k1_gencoord_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
@@ -110,6 +149,19 @@ def k1_gencoord_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
       weight=SM_FEET_LIN_VEL[0],
       params={"command_name": "motion", "std": SM_FEET_LIN_VEL[1], "body_names": FEET_BODIES},
     )
+  feet = {"command_name": "motion", "body_names": FEET_BODIES}
+  if SM_FEET_POS[0] != 0.0:
+    cfg.rewards["feet_pos"] = RewardTermCfg(
+      func=tracking_mdp.motion_relative_body_position_error_exp,
+      weight=SM_FEET_POS[0],
+      params={**feet, "std": SM_FEET_POS[1]},
+    )
+  if SM_FEET_SPACING[0] != 0.0:
+    cfg.rewards["feet_spacing"] = RewardTermCfg(
+      func=feet_spacing_error_exp, weight=SM_FEET_SPACING[0], params={**feet, "std": SM_FEET_SPACING[1]}
+    )
+  if SM_FEET_SLIP != 0.0:
+    cfg.rewards["feet_slip"] = RewardTermCfg(func=feet_slip_norm, weight=SM_FEET_SLIP, params=dict(feet))
   cfg.terminations.pop("ee_body_pos", None)
   return cfg
 
